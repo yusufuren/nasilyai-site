@@ -87,8 +87,8 @@ test("logolar yalnızca kuralı kontrol edilmiş araçlarda; diğerleri metin", 
   for (const t of raw) { assert.match(t.logo.src, /^https:\/\//); assert.strictEqual(t.logo.checked, "2026-12-12"); }
 });
 
-test("affiliate linki: yalnızca https kabul edilir, şimdilik hiçbir araçta yok", () => {
-  assert.ok(Object.values(D.tools).every(t => t.aff === ""));
+test("affiliate linki: yalnızca https kabul edilir, şimdilik yalnız ElevenLabs'te var", () => {
+  assert.deepStrictEqual(Object.values(D.tools).filter(t => t.aff).map(t => t.name), ["ElevenLabs"]);
   const n = normalize({ tools: [{ id: "x", name: "X", plans: [], affiliate: { url: "javascript:alert(1)" } }, { id: "y", name: "Y", plans: [], affiliate: { url: "https://ornek.com/?ref=1" } }] }, {});
   assert.strictEqual(n.tools.x.aff, ""); assert.strictEqual(n.tools.y.aff, "https://ornek.com/?ref=1");
 });
@@ -117,4 +117,17 @@ test("komisyonlu link: 'Reklam' etiketi bağlantının önünde ve rel=sponsored
   assert.ok(line.indexOf('class="ad"') < line.indexOf("<a href"), "etiket bağlantıdan önce gelmeli");
   assert.ok(line.includes('rel="sponsored'));
   assert.ok(html.includes('id="seffaflik"') && html.includes("Nasıl para kazanıyoruz?"));
+});
+
+test("eğitim videosu: yalnızca https kabul edilir, Faceless ücretsiz kartında var ve kartın üstünde görünür", () => {
+  const fl = D.intents.find(i => i.id === "faceless").cards.find(c => c.id === "fl-free");
+  assert.ok(fl.tutorial && /^https:\/\//.test(fl.tutorial.url) && fl.tutorial.checked);
+  const flow = read("flow.json"); flow.intents[0].cards[0].tutorial = { url: "javascript:alert(1)" };
+  assert.strictEqual(normalize(read("tools.json"), flow).intents[0].cards[0].tutorial, null);
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.indexOf('class="tut"') > 0 && html.indexOf('class="tut"') < html.indexOf("<ol>${c.steps"), "eğitim düğmesi adımlardan önce olmalı");
+});
+
+test("ElevenLabs ücretsiz plan notu atıf şartını söylüyor", () => {
+  assert.match(D.tools.elevenlabs.plans.free.note, /elevenlabs\.io/);
 });
