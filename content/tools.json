@@ -53,7 +53,7 @@
           "label": "Ücretsiz sürüm",
           "price": 0,
           "checked": "2026-12-12",
-          "note": "kazanç amaçlı videoda kullanılamaz"
+          "note": "kazanç amaçlı videoda kullanılamaz; paylaşırken başlığa “elevenlabs.io” yazılmalı"
         },
         {
           "id": "starter",
@@ -63,7 +63,10 @@
           "note": "Ayda yaklaşık 30 dk ses"
         }
       ],
-      "role": "seslendirir"
+      "role": "seslendirir",
+      "affiliate": {
+        "url": "https://try.elevenlabs.io/jkz1mbwugxr5"
+      }
     },
     {
       "id": "runway",

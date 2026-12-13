@@ -119,7 +119,7 @@
               "tool": "elevenlabs",
               "plan": "free",
               "text": "Metni Türkçe seslendir",
-              "how": "Ücretsiz hesap aç, Text to Speech bölümüne metni yapıştır.\nTürkçe konuşabilen bir ses seç, dinle, beğenince MP3 indir.\nÜcretsiz ses kazanç amaçlı videoda kullanılamıyor; para kazanmaya başlarsan ücretli plana geç."
+              "how": "Ücretsiz hesap aç, Text to Speech bölümüne metni yapıştır.\nTürkçe konuşabilen bir ses seç, dinle, beğenince MP3 indir.\nÜcretsiz ses kazanç amaçlı videoda kullanılamıyor ve paylaşırken başlığa “elevenlabs.io” yazman gerekiyor; para kazanmaya başlarsan ücretli plana geç."
             },
             {
               "tool": "capcut",
@@ -150,6 +150,11 @@
             "kind": "",
             "owner": "",
             "checked": ""
+          },
+          "tutorial": {
+            "url": "https://youtu.be/4t-zsV8uiVg",
+            "length": "4:32",
+            "checked": "2026-12-13"
           }
         },
         {
@@ -321,6 +326,11 @@
             "kind": "",
             "owner": "",
             "checked": ""
+          },
+          "tutorial": {
+            "url": "https://youtu.be/4t-zsV8uiVg",
+            "length": "4:32",
+            "checked": "2026-12-13"
           }
         },
         {

@@ -169,6 +169,9 @@ details.sd[open] summary .ac::after{content:" ▴"}
 .how .open{display:inline-block;margin-top:2px;color:var(--acc2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .ex{display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:#2a2420;color:var(--ink);font-weight:600}
 .ex small{color:var(--mute);font-weight:400}
+.tut{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:var(--acc);color:#211714;font-weight:800;text-decoration:none}
+.tut .pl{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#211714;color:var(--acc);font-size:13px;flex:none}
+.tut small{display:block;font-weight:600;font-size:12px;opacity:.8}
 details.askd{margin:4px 0 0;border:0;padding:0}
 details.askd>summary{color:var(--ink);font-weight:600;padding:4px 6px;border-radius:12px}
 details.askd[open]>summary{margin-bottom:8px}
@@ -397,6 +400,7 @@ function cardHtml(c, i, top, other) {
     ${top ? `<span class="rank ${i ? "alt" : ""}">${i === 0 ? "★ Önerimiz" : (k.total === 0 && !k.unknown && topPaid ? "Ücretsiz başlamak istersen" : "Alternatif " + i)}</span>` : ""}
     <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>${other ? `<span class="fit warn">${esc(other)}</span>` : ""}
     <div class="price"><b>${price}</b>${meta}</div>
+    ${c.tutorial ? `<a class="tut" href="${esc(c.tutorial.url)}" target="_blank" rel="noopener noreferrer"><span class="pl" aria-hidden="true">▶</span><span>Eğitim videosu: bu yolu adım adım izle<small>Bizim testimiz${c.tutorial.length ? " · " + esc(c.tutorial.length) : ""} · YouTube'da açılır</small></span></a>` : ""}
     <div class="chain">${chain}</div>
     <div class="meter"><span class="cnt">${done}/${all} adım</span><div class="track"><b style="width:${Math.round(done / all * 100)}%"></b></div></div>
     <ol>${c.steps.map(([t, p, a, how], n) => { const tool = toolOf(t), pl = planOf(t, p);
