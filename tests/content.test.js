@@ -82,7 +82,7 @@ test("2. soru sonucu değiştirir: her işte alt seçimlerin kart kümeleri fark
 
 test("logolar yalnızca kuralı kontrol edilmiş araçlarda; diğerleri metin", () => {
   const withLogo = Object.entries(D.tools).filter(([, t]) => t.logo).map(([id]) => id).sort();
-  assert.deepStrictEqual(withLogo, ["elevenlabs", "ghpages", "itchio"]);
+  assert.deepStrictEqual(withLogo, ["ghpages", "itchio"]); // ElevenLabs logosu küçükte "duraklat" simgesine benzediği için kaldırıldı
   const raw = read("tools.json").tools.filter(t => t.logo);
   for (const t of raw) { assert.match(t.logo.src, /^https:\/\//); assert.strictEqual(t.logo.checked, "2026-12-12"); }
 });
