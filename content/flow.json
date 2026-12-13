@@ -1,0 +1,2472 @@
+{
+  "presets": [
+    {
+      "id": "faceless-shorts",
+      "title": "Faceless YouTube Shorts",
+      "desc": "Videolarda gördüğün o işi ücretsiz dene",
+      "icon": "🎬",
+      "intent": "faceless",
+      "detail": "text",
+      "budget": "free"
+    },
+    {
+      "id": "oyun",
+      "title": "1 saatte kendi oyununu yap",
+      "desc": "Kod yok, ücretsiz",
+      "icon": "🎮",
+      "intent": "game",
+      "detail": "share",
+      "budget": "free"
+    },
+    {
+      "id": "uygulama",
+      "title": "İşin için küçük bir uygulama",
+      "desc": "Randevu listesi, hesaplayıcı…",
+      "icon": "📱",
+      "intent": "app",
+      "detail": "mine",
+      "budget": "free"
+    },
+    {
+      "id": "ai-karakter",
+      "title": "AI karakter hesabı aç",
+      "desc": "Kurallara uygun şekilde",
+      "icon": "🤖",
+      "intent": "aichar",
+      "detail": "photo",
+      "budget": "free"
+    },
+    {
+      "id": "altyazi",
+      "title": "Videona Türkçe altyazı",
+      "desc": "Telefonundan, 10 dakikada",
+      "icon": "💬",
+      "intent": "captions",
+      "detail": "subs",
+      "budget": "free"
+    },
+    {
+      "id": "etsy",
+      "title": "Etsy'de ilk dijital ürününü listele",
+      "desc": "Planlayıcı tasarla, ücretsiz başla",
+      "intent": "digital",
+      "detail": "etsy",
+      "budget": "free",
+      "icon": "🛍️"
+    }
+  ],
+  "budgets": [
+    {
+      "id": "free",
+      "title": "Hayır, ücretsiz başlayayım",
+      "desc": "Hiç para ödemeden dene",
+      "max": 0,
+      "icon": "🌱"
+    },
+    {
+      "id": "low",
+      "title": "Ayda 20 dolara kadar olur",
+      "desc": "Bir uygulamaya üyelik",
+      "max": 20,
+      "icon": "💵"
+    },
+    {
+      "id": "mid",
+      "title": "Ayda 50 dolara kadar olur",
+      "desc": "Daha iyi sonuç için öderim",
+      "max": 50,
+      "icon": "🚀"
+    }
+  ],
+  "intents": [
+    {
+      "id": "faceless",
+      "icon": "🎬",
+      "title": "Faceless kısa video",
+      "desc": "YouTube Shorts, Instagram Reels, TikTok",
+      "notice": "YouTube Temmuz 2026'dan beri şablon, tekrarlı AI videolara para ödemiyor. Kendi bakış açını ve emeğini kat. Kazanç garantisi yok.",
+      "detail": {
+        "title": "Elinde ne var?",
+        "options": [
+          {
+            "id": "text",
+            "title": "Sadece bir fikrim var",
+            "icon": "✍️"
+          },
+          {
+            "id": "media",
+            "title": "Telefonumda fotoğraf / video var",
+            "icon": "📸"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "fl-free",
+          "title": "Bedavaya ilk videonu çıkar",
+          "fits": [
+            "text"
+          ],
+          "desc": "Yazıyı yapay zekâ yazar, sesi yapay zekâ okur, sen birleştirirsin.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Konunu seç, metni yazdır",
+              "how": "“Kediler hakkında 30 saniyelik, merak uyandıran bir Shorts metni yaz” gibi sor.\nİlk cümle izleyiciyi tutmalı; beğenmezsen “daha merak uyandırıcı yap” de."
+            },
+            {
+              "tool": "elevenlabs",
+              "plan": "free",
+              "text": "Metni Türkçe seslendir",
+              "how": "Ücretsiz hesap aç, Text to Speech bölümüne metni yapıştır.\nTürkçe konuşabilen bir ses seç, dinle, beğenince MP3 indir.\nÜcretsiz ses kazanç amaçlı videoda kullanılamıyor; para kazanmaya başlarsan ücretli plana geç."
+            },
+            {
+              "tool": "capcut",
+              "plan": "free",
+              "text": "Görüntüleri bul ve sese diz",
+              "how": "Yeni proje aç, sesi ekle.\nUygulamanın kendi stok video kütüphanesinden konuya uygun kısa görüntüler seç, sesin üstüne diz."
+            },
+            {
+              "tool": "capcut",
+              "plan": "free",
+              "text": "Altyazıyı ekle, dikey kaydet",
+              "how": "“Otomatik altyazı”ya dokun, dili Türkçe seç.\nYanlış kelimeleri düzelt; 9:16 dikey olarak dışa aktar."
+            },
+            {
+              "tool": "youtube",
+              "plan": "free",
+              "text": "Shorts olarak yükle",
+              "how": "YouTube uygulamasında + → Short yükle.\nBaşlığa konuyu yaz; yapay zekâ sesi kullandığını açıklamada belirt."
+            }
+          ],
+          "upgrade": {
+            "when": "Videodan para kazanmaya başlayınca: ücretsiz ses kazanç amaçlı videoda kullanılamıyor",
+            "tool": "elevenlabs",
+            "plan": "starter"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "fl-media",
+          "title": "Telefonundaki görüntülerle video",
+          "fits": [
+            "media"
+          ],
+          "desc": "Kendi fotoğraf ve videolarını sırala, yazı ekle.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Ne anlatacağını kısaca yazdır",
+              "how": "Elindeki görüntüleri anlat, “bunlarla 30 saniyelik Shorts için kısa metin yaz” de."
+            },
+            {
+              "tool": "capcut",
+              "plan": "free",
+              "text": "Görüntüleri sırala, sesini ekle",
+              "how": "Fotoğraf ve videolarını ekle, sırala.\nMetni kendi sesinle oku ya da sadece yazı olarak kullan."
+            },
+            {
+              "tool": "capcut",
+              "plan": "free",
+              "text": "Altyazıyı ekle, dikey kaydet",
+              "how": "“Otomatik altyazı” → Türkçe; yanlışları düzelt.\n9:16 olarak dışa aktar."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Kapak görseli hazırla (isteğe bağlı)",
+              "how": "“YouTube Shorts kapağı” şablonu seç, kısa bir başlık yaz."
+            },
+            {
+              "tool": "youtube",
+              "plan": "free",
+              "text": "Shorts olarak yükle",
+              "how": "Kapak olarak hazırladığın görseli seç, başlığı yaz."
+            }
+          ],
+          "upgrade": {
+            "when": "Kendi logon, yazı tipin ve daha çok şablon gerekince",
+            "tool": "canva",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "fl-ai",
+          "title": "Görüntüleri yapay zekâ üretsin",
+          "fits": [
+            "text"
+          ],
+          "desc": "Elinde hiç görüntü yoksa sahneleri yapay zekâ çizer.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Metni ve sahne tariflerini yazdır",
+              "how": "“30 saniyelik metin yaz ve her 5 saniye için bir sahne tarifi ver” de."
+            },
+            {
+              "tool": "runway",
+              "plan": "standard",
+              "text": "Sahneleri üret",
+              "how": "Her tarifi ayrı ayrı yapıştır, 5 saniyelik video üret.\nHer deneme aylık kredinden düşer; önce en önemli 2-3 sahneyle başla."
+            },
+            {
+              "tool": "elevenlabs",
+              "plan": "starter",
+              "text": "Metni Türkçe seslendir",
+              "how": "Starter planı ticari kullanıma izin verir; Türkçe ses seç, MP3 indir."
+            },
+            {
+              "tool": "capcut",
+              "plan": "free",
+              "text": "Sahneleri, sesi ve altyazıyı birleştir",
+              "how": "Sahneleri sırayla diz, sesi ekle, otomatik Türkçe altyazıyı düzelt."
+            },
+            {
+              "tool": "youtube",
+              "plan": "free",
+              "text": "Yükle, yapay zekâ ile yapıldığını belirt",
+              "how": "YouTube gerçekçi yapay zekâ içeriğini işaretlemeni istiyor; yükleme ekranındaki soruyu doğru cevapla."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "fl-avatar",
+          "title": "Yapay zekâ sunucu anlatsın",
+          "fits": [
+            "text"
+          ],
+          "desc": "Ekranda hazır bir sanal kişi konuşur. Gerçek birinin yüzünü kullanma.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Sunucunun metnini yazdır",
+              "how": "Konuşur gibi, kısa cümlelerle 30-45 saniyelik metin iste."
+            },
+            {
+              "tool": "heygen",
+              "plan": "creator",
+              "text": "Sanal sunucuyu seç, videoyu üret",
+              "how": "Hazır sunuculardan birini seç (gerçek bir kişiyi taklit etme).\nMetni yapıştır, Türkçe sesi seç, dikey video üret."
+            },
+            {
+              "tool": "youtube",
+              "plan": "free",
+              "text": "Yükle, yapay zekâ ile yapıldığını belirt",
+              "how": "Açıklamaya sanal sunucu kullandığını yaz."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "fl-voice-pro",
+          "title": "Para kazanmaya uygun sesle",
+          "fits": [
+            "text"
+          ],
+          "desc": "Aynı ücretsiz yol, ama ses ticari kullanıma izinli; ayda daha çok ses.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Konunu seç, metni yazdır",
+              "how": "Konuyu ve süreyi söyle; ilk cümle merak uyandırsın."
+            },
+            {
+              "tool": "elevenlabs",
+              "plan": "starter",
+              "text": "Metni Türkçe seslendir",
+              "how": "Starter planı ticari kullanıma izin verir, ayda yaklaşık 30 dakika ses.\nTürkçe ses seç, MP3 indir."
+            },
+            {
+              "tool": "capcut",
+              "plan": "free",
+              "text": "Görüntüleri diz, altyazıyı ekle",
+              "how": "Stok görüntüleri sesin üstüne diz, otomatik Türkçe altyazıyı düzelt."
+            },
+            {
+              "tool": "youtube",
+              "plan": "free",
+              "text": "Shorts olarak yükle",
+              "how": "Yapay zekâ sesi kullandığını açıklamada belirt."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "fl-media-pro",
+          "title": "Markalı kapak ve şablonlarla",
+          "fits": [
+            "media"
+          ],
+          "desc": "Kendi görüntülerin, her videoda aynı logo ve yazı tipiyle.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Ne anlatacağını yazdır",
+              "how": "Görüntülerini anlat, kısa metin iste."
+            },
+            {
+              "tool": "canva",
+              "plan": "pro",
+              "text": "Marka setini ve kapak şablonunu kur",
+              "how": "Logo, renk ve yazı tipini marka setine kaydet; Shorts kapak şablonunu bir kez hazırla."
+            },
+            {
+              "tool": "capcut",
+              "plan": "free",
+              "text": "Görüntüleri sırala, altyazıyı ekle",
+              "how": "Otomatik Türkçe altyazıyı düzelt, 9:16 kaydet."
+            },
+            {
+              "tool": "youtube",
+              "plan": "free",
+              "text": "Kapakla birlikte yükle",
+              "how": "Her videoda aynı kapak şablonunu kullan."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "aichar",
+      "icon": "🤖",
+      "title": "AI karakter / sanal influencer hesabı",
+      "desc": "Yüzün görünmeden bir karakterle içerik",
+      "notice": "Gerçek birinin yüzünü ya da sesini izinsiz kullanma. Profilde ve gönderilerde AI ile üretildiğini belirt; reklam yaparsan Türkiye'de AI karakter açıkça yazılmalı. Bu not hukuki danışmanlık değildir.",
+      "detail": {
+        "title": "Karakterin ne yapacak?",
+        "options": [
+          {
+            "id": "photo",
+            "title": "Fotoğraf paylaşacak",
+            "icon": "📸"
+          },
+          {
+            "id": "talk",
+            "title": "Videoda konuşacak",
+            "icon": "🗣️"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "ai-photo",
+          "title": "Karakterini tasarla, fotoğraf paylaş",
+          "fits": [
+            "photo"
+          ],
+          "desc": "Hep aynı tarifi kullanarak karakterin tutarlı görünsün.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Karakterini tasarla",
+              "how": "Yaş, tarz, ortam, renkleri yaz; gerçek bir kişiye benzetme.\nBeğendiğin tarifi bir yere kaydet, her görselde aynısını kullan."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "İlk 3 görseli üret",
+              "how": "Aynı tarifle farklı sahneler iste (kafede, sahilde)."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Yazı ve AI notunu ekle",
+              "how": "Köşeye küçük “AI ile üretildi” notu koy."
+            },
+            {
+              "tool": "instagram",
+              "plan": "free",
+              "text": "Hesabı aç, paylaş",
+              "how": "Profil açıklamasına sanal karakter olduğunu yaz; paylaşırken “AI etiketi”ni aç."
+            }
+          ],
+          "upgrade": {
+            "when": "Günde birkaç görselden fazlası gerekince",
+            "tool": "chatgpt",
+            "plan": "plus"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "ai-photo-plus",
+          "title": "Daha çok görsel",
+          "fits": [
+            "photo"
+          ],
+          "desc": "Ücretsiz sınır yetmezse.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "plus",
+              "text": "Karakterini farklı sahnelerde çizdir",
+              "how": "Aynı tarifi kullan; ücretli planda günlük sınır daha yüksek."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Yazı ve AI notunu ekle",
+              "how": "Seri gönderiler için aynı yazı stilini kullan."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "ai-talk-free",
+          "title": "Konuşan karakteri bedava dene",
+          "fits": [
+            "talk"
+          ],
+          "desc": "Hazır sanal kişiyle, logolu kısa video.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Karakterin konuşmasını yazdır",
+              "how": "15-30 saniyelik, samimi bir konuşma metni iste."
+            },
+            {
+              "tool": "heygen",
+              "plan": "free",
+              "text": "Hazır sanal sunucuyla video üret",
+              "how": "Hazır sunuculardan birini seç, metni yapıştır, Türkçe sesi seç.\nÜcretsiz sürümde ayda 3 video var ve üzerinde logo olur."
+            },
+            {
+              "tool": "instagram",
+              "plan": "free",
+              "text": "Reels olarak paylaş",
+              "how": "AI ile üretildiğini belirt; gerçek kişi gibi sunma."
+            }
+          ],
+          "upgrade": {
+            "when": "Logosuz ve ayda 3'ten fazla video gerekince",
+            "tool": "heygen",
+            "plan": "creator"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "ai-talk",
+          "title": "Konuşan karakter, logosuz",
+          "fits": [
+            "talk"
+          ],
+          "desc": "Kendi sesini seçtiğin, logosuz videolar.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Metni yazdır",
+              "how": "Karakterin konuşma tarzını tarif et, metni ona göre iste."
+            },
+            {
+              "tool": "elevenlabs",
+              "plan": "starter",
+              "text": "Karakterin sesini oluştur",
+              "how": "Hazır seslerden birini seç ya da Voice Design ile yeni ses tasarla; gerçek bir kişinin sesini izinsiz kopyalama."
+            },
+            {
+              "tool": "heygen",
+              "plan": "creator",
+              "text": "Sanal sunucuyla videoyu üret",
+              "how": "Sesi yükle, sunucuyu seç; logosuz dikey video al."
+            },
+            {
+              "tool": "instagram",
+              "plan": "free",
+              "text": "Reels olarak paylaş",
+              "how": "AI ile üretildiğini belirt."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "digital",
+      "icon": "🛍️",
+      "title": "Dijital ürün sat",
+      "desc": "E-kitap, planlayıcı, poster",
+      "notice": "Etsy 22 Ekim 2026'dan beri yapay zekâyla yazılmış tarif, desen ve talimat satışını yasaklıyor; yapay zekâ kullandıysan ilanda söylemelisin. Etsy'de her satıştan yaklaşık %15 kesinti var. Gumroad'da Türkiye'den ödeme almayı başlamadan kontrol et. Satış başlayınca vergi için mali müşavire sor. Kazanç garantisi yok.",
+      "detail": {
+        "title": "Nerede satacaksın?",
+        "options": [
+          {
+            "id": "etsy",
+            "title": "Etsy'de (planlayıcı, poster)",
+            "icon": "🧡"
+          },
+          {
+            "id": "own",
+            "title": "Kendi linkimle (e-kitap, şablon)",
+            "icon": "🔗"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "et-free",
+          "title": "Canva'da hazırla, Etsy'de listele",
+          "fits": [
+            "etsy"
+          ],
+          "desc": "Planlayıcıyı sen tasarlarsın, yapay zekâ fikir ve metinde yardım eder.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Ürün fikrini netleştir",
+              "how": "“Öğretmenler için haftalık planlayıcı: hangi sayfalar olmalı?” gibi sor; Etsy'de benzerlerine bak."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Planlayıcıyı tasarla",
+              "how": "A4 doküman aç, sayfaları kendin düzenle; PDF olarak indir."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Önizleme görsellerini hazırla",
+              "how": "Etsy gerçek içerik önizlemesi istiyor: sayfalarının ekran görüntülerini koy."
+            },
+            {
+              "tool": "etsy",
+              "plan": "free",
+              "text": "Mağaza aç, ürünü listele",
+              "how": "Dijital ürün seç, PDF'i yükle, başlık ve fiyatı yaz.\nYapay zekâ kullandıysan açıklamada söyle; satış başlayınca vergi için mali müşavire sor."
+            }
+          ],
+          "upgrade": {
+            "when": "Kendi logon, yazı tipin ve daha çok şablon gerekince",
+            "tool": "canva",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "et-art",
+          "title": "Kendi fikrinle dijital poster",
+          "fits": [
+            "etsy"
+          ],
+          "desc": "Görseli yapay zekâ çizer ama fikir ve seçim senin; Etsy'de bunu açıkça yazarsın.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Fikrini anlat, görselleri üret",
+              "how": "Kendi fikrini ayrıntılı tarif et; birkaç deneme yap, en iyisini seç."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Baskı boyutlarına yerleştir",
+              "how": "A4, A3, 30x40 gibi boyutlarda ayrı dosyalar hazırla; PDF/JPG indir."
+            },
+            {
+              "tool": "etsy",
+              "plan": "free",
+              "text": "Yükle, yapay zekâyı belirt",
+              "how": "Açıklamaya “yapay zekâ yardımıyla üretildi” yaz; başkasının tarzını ya da markasını kopyalama."
+            }
+          ],
+          "upgrade": {
+            "when": "Günde birkaç görselden fazlası gerekince",
+            "tool": "chatgpt",
+            "plan": "plus"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "et-pro",
+          "title": "Profesyonel planlayıcı seti",
+          "fits": [
+            "etsy"
+          ],
+          "desc": "Hazır premium şablonlar ve marka setiyle daha düzenli bir mağaza.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Set içeriğini planla",
+              "how": "Kaç sayfa, hangi bölümler, kime yönelik; ürün açıklamasını da yazdır."
+            },
+            {
+              "tool": "canva",
+              "plan": "pro",
+              "text": "Seti tasarla",
+              "how": "Premium şablonlar ve marka setiyle tüm sayfaları aynı tarzda yap; boyutları tek tıkla değiştir."
+            },
+            {
+              "tool": "canva",
+              "plan": "pro",
+              "text": "Önizleme görsellerini hazırla",
+              "how": "Gerçek sayfalardan önizleme hazırla."
+            },
+            {
+              "tool": "etsy",
+              "plan": "free",
+              "text": "Ürünü listele",
+              "how": "PDF'i yükle; yapay zekâ kullandıysan açıklamada söyle."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "et-plus",
+          "title": "Çok sayıda poster tasarla",
+          "fits": [
+            "etsy"
+          ],
+          "desc": "Daha çok görsel denemesi; yine her ürünün fikri sende olmalı.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "plus",
+              "text": "Seri için görselleri üret",
+              "how": "Aynı tarzda 5-10 görsel üret; beğenmediklerini yeniden dene."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Baskı boyutlarına yerleştir",
+              "how": "Her görsel için A4/A3 dosyalarını hazırla."
+            },
+            {
+              "tool": "etsy",
+              "plan": "free",
+              "text": "Yükle, yapay zekâyı belirt",
+              "how": "Her ilanda AI kullandığını açıklamaya yaz."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "dg-ebook",
+          "title": "Bildiğin konuyu e-kitaba çevir",
+          "fits": [
+            "own"
+          ],
+          "desc": "Bilgi senden, düzen ve tasarım yapay zekâdan.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Bölüm başlıklarını çıkar",
+              "how": "Konunu ve kime yazdığını söyle, 6-8 bölüm iste."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Bölümleri kendi bilginle yazdır",
+              "how": "Her bölüm için kendi notlarını ver; çıkan metni oku, düzelt, kendi örneklerini ekle."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "E-kitabı PDF yap",
+              "how": "“E-kitap” şablonu seç, metni yerleştir, kapak yap, PDF indir."
+            },
+            {
+              "tool": "gumroad",
+              "plan": "free",
+              "text": "Gumroad'a yükle, fiyat koy",
+              "how": "Hesap aç, PDF'i yükle, kısa açıklama ve fiyat yaz; linki Instagram profiline koy.\nTürkiye'den ödeme almayı başlamadan kontrol et."
+            }
+          ],
+          "upgrade": {
+            "when": "Kendi logon, yazı tipin ve hazır kapak şablonları gerekince",
+            "tool": "canva",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "dg-template",
+          "title": "Planlayıcı / şablon tasarla",
+          "fits": [
+            "own"
+          ],
+          "desc": "Sayfaları planla, şablonla tasarla.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Sayfaları listele",
+              "how": "Planlayıcı kimin için, hangi sayfalar olmalı; listeyi iste."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Sayfaları tasarla, PDF indir",
+              "how": "Planlayıcı şablonundan başla, kendine göre değiştir."
+            },
+            {
+              "tool": "gumroad",
+              "plan": "free",
+              "text": "Gumroad'a yükle, fiyat koy",
+              "how": "Hesap aç, PDF'i yükle, kısa açıklama ve fiyat yaz; linki Instagram profiline koy.\nTürkiye'den ödeme almayı başlamadan kontrol et."
+            }
+          ],
+          "upgrade": {
+            "when": "Kendi logon, yazı tipin ve daha çok şablon gerekince",
+            "tool": "canva",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "dg-pro",
+          "title": "Profesyonel görünüm",
+          "fits": [
+            "own"
+          ],
+          "desc": "Hazır premium şablonlar ve marka renklerin.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "İçeriği hazırla",
+              "how": "Metinleri ve sayfa listesini yazdır."
+            },
+            {
+              "tool": "canva",
+              "plan": "pro",
+              "text": "Premium şablonla tasarla",
+              "how": "Marka setine renk ve yazı tipini kaydet; tüm sayfaları aynı tarzda yap."
+            },
+            {
+              "tool": "canva",
+              "plan": "pro",
+              "text": "Farklı boyutlara çevir",
+              "how": "Tek tıkla A4, US Letter gibi boyutlara çevir."
+            },
+            {
+              "tool": "gumroad",
+              "plan": "free",
+              "text": "Gumroad'a yükle, fiyat koy",
+              "how": "Hesap aç, PDF'i yükle, kısa açıklama ve fiyat yaz; linki Instagram profiline koy.\nTürkiye'den ödeme almayı başlamadan kontrol et."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "pod",
+      "icon": "👕",
+      "title": "Tişört ve kupa baskısıyla sat",
+      "desc": "Tasarımını yap, stoksuz sat",
+      "notice": "Marka, film/dizi karakteri, ünlü yüzü veya başkasının çizimini kullanma; telif ve marka ihlali mağazanı kapattırır. Etsy'de baskı firması kullandığını ilanda yazmalısın. Ürünler yurt dışında basılıp gönderilir; kâr = satış fiyatı − ürün ve kargo − Etsy kesintisi. Kazanç garantisi yok.",
+      "detail": {
+        "title": "Tasarımın ne olacak?",
+        "options": [
+          {
+            "id": "text",
+            "title": "Yazı / slogan",
+            "icon": "🔤"
+          },
+          {
+            "id": "art",
+            "title": "Çizim / görsel",
+            "icon": "🎨"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "pd-text",
+          "title": "Slogan tişörtü, bedava başla",
+          "fits": [
+            "text"
+          ],
+          "desc": "Kendi sloganını yaz, tasarla, Etsy'de sat; ürün sipariş gelince basılır.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Slogan fikirlerini çıkar",
+              "how": "Kime satacağını söyle (öğretmenler, kedi sahipleri…), 20 slogan iste, en iyi 3'ünü seç.\nMarka adı veya ünlü söz içeren sloganı kullanma."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Baskı dosyasını hazırla",
+              "how": "Şeffaf arka planlı büyük bir tasarım yap (en az 4500x5400 piksel), PNG indir."
+            },
+            {
+              "tool": "printify",
+              "plan": "free",
+              "text": "Ürünü seç, tasarımı yerleştir",
+              "how": "Tişört veya kupa seç, tasarımı yükle, maliyeti ve kargo süresini gör."
+            },
+            {
+              "tool": "etsy",
+              "plan": "free",
+              "text": "Etsy'ye bağla, yayınla",
+              "how": "Printify'ı Etsy mağazana bağla; ilanda baskı firması kullandığını yaz.\nFiyatı maliyet + kargo + Etsy kesintisinin üstüne koy."
+            }
+          ],
+          "upgrade": {
+            "when": "Kendi logon, yazı tipin ve daha çok şablon gerekince",
+            "tool": "canva",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "pd-art",
+          "title": "Kendi fikrinle görselli tişört",
+          "fits": [
+            "art"
+          ],
+          "desc": "Görseli yapay zekâ çizer, fikir ve seçim senin.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Görseli üret",
+              "how": "Kendi fikrini ayrıntılı anlat; başka bir sanatçının tarzını veya karakteri isteme.\nBirkaç deneme yap, baskıya uygun sade olanı seç."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Arka planı temizle, büyüt",
+              "how": "Baskı için büyük PNG hazırla; küçük görsel baskıda bulanık çıkar."
+            },
+            {
+              "tool": "printify",
+              "plan": "free",
+              "text": "Ürüne yerleştir",
+              "how": "Önizlemede renklerin ve boyutun doğru durduğunu kontrol et."
+            },
+            {
+              "tool": "etsy",
+              "plan": "free",
+              "text": "Yayınla, yapay zekâyı belirt",
+              "how": "İlanda yapay zekâ kullandığını ve baskı firmasını yaz."
+            }
+          ],
+          "upgrade": {
+            "when": "Günde birkaç görselden fazlası gerekince",
+            "tool": "chatgpt",
+            "plan": "plus"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "pd-pro",
+          "title": "Seri tasarım, markalı mağaza",
+          "fits": [
+            "text",
+            "art"
+          ],
+          "desc": "Aynı tarzda çok sayıda ürün; marka seti ve hazır şablonlarla.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Seri fikri çıkar",
+              "how": "Tek bir kitleye 10 tasarımlık bir seri planla."
+            },
+            {
+              "tool": "canva",
+              "plan": "pro",
+              "text": "Marka setiyle tasarla",
+              "how": "Renk, yazı tipi ve logo kaydet; arka plan silmeyi tek tıkla yap."
+            },
+            {
+              "tool": "printify",
+              "plan": "free",
+              "text": "Ürünleri oluştur",
+              "how": "Her tasarımı 2-3 ürüne uygula."
+            },
+            {
+              "tool": "etsy",
+              "plan": "free",
+              "text": "Yayınla",
+              "how": "Baskı firmasını ilanda belirt."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "pd-plus",
+          "title": "Çok sayıda görselli tasarım",
+          "fits": [
+            "art"
+          ],
+          "desc": "Daha çok görsel denemesi; fikir yine senin olmalı.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "plus",
+              "text": "Görselleri üret",
+              "how": "Seri için aynı tarzda görseller iste; beğenmediklerini yeniden dene."
+            },
+            {
+              "tool": "printify",
+              "plan": "free",
+              "text": "Ürünlere yerleştir",
+              "how": "Baskıya uygun büyüklükte olduğunu kontrol et."
+            },
+            {
+              "tool": "etsy",
+              "plan": "free",
+              "text": "Yayınla, yapay zekâyı belirt",
+              "how": "Her ilanda AI kullandığını yaz."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "fiverr",
+      "icon": "🧑‍💻",
+      "title": "Fiverr'da AI ile hizmet sat",
+      "desc": "Yazı, çeviri, tasarım işleri",
+      "notice": "Fiverr her siparişten %20 keser. Müşteri senden iş bekler, yapay zekâdan değil: çıktıyı kontrol edip düzeltmeden teslim etme ve AI kullandığını sor ya da söyle. Başlangıçta sipariş gelmesi haftalar sürebilir. PayPal Türkiye'de yok; para çekme yöntemini başlamadan kontrol et. Kazanç garantisi yok.",
+      "detail": {
+        "title": "Ne iş yapacaksın?",
+        "options": [
+          {
+            "id": "write",
+            "title": "Yazı, çeviri, metin",
+            "icon": "✍️"
+          },
+          {
+            "id": "design",
+            "title": "Sosyal medya görseli, tasarım",
+            "icon": "🎨"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "fv-write",
+          "title": "Metin ve çeviri hizmeti",
+          "fits": [
+            "write"
+          ],
+          "desc": "Bildiğin bir konuda yazı veya Türkçe-İngilizce çeviri sat.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Hizmetini netleştir",
+              "how": "“Etsy mağazaları için Türkçe ürün açıklaması” gibi dar bir iş seç; rakip ilanlara bak."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Örnek işler hazırla",
+              "how": "2-3 örnek metin yaz, kendin düzelt; bunlar portföyün olur."
+            },
+            {
+              "tool": "fiverr",
+              "plan": "free",
+              "text": "İlanını (gig) aç",
+              "how": "Başlık, 3 paket fiyatı, teslim süresi ve örneklerini ekle."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Siparişi teslim et",
+              "how": "Taslağı yapay zekâyla hazırla ama her cümleyi kontrol et; müşteri bilgisini gerekmedikçe yapay zekâya yapıştırma."
+            }
+          ],
+          "upgrade": {
+            "when": "Çok sipariş gelince ve günlük sınıra takılınca",
+            "tool": "chatgpt",
+            "plan": "plus"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "fv-design",
+          "title": "Sosyal medya tasarım hizmeti",
+          "fits": [
+            "design"
+          ],
+          "desc": "Küçük işletmelere Instagram gönderisi tasarla.",
+          "steps": [
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "3 örnek tasarım yap",
+              "how": "Hayali bir kafe veya butik için gönderi hazırla; portföyün olsun."
+            },
+            {
+              "tool": "fiverr",
+              "plan": "free",
+              "text": "İlanını (gig) aç",
+              "how": "“5 Instagram gönderisi, 2 günde” gibi net paketler yaz."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Metinleri hazırla",
+              "how": "Gönderi yazılarını taslak olarak al, müşterinin diline göre düzelt."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Teslim et",
+              "how": "Müşterinin logosunu ve renklerini kullan; telifli görsel kullanma."
+            }
+          ],
+          "upgrade": {
+            "when": "Müşteri başına marka seti ve hazır şablon gerekince",
+            "tool": "canva",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "fv-design-pro",
+          "title": "Profesyonel tasarım paketi",
+          "fits": [
+            "design"
+          ],
+          "desc": "Marka setleri ve premium şablonlarla daha hızlı teslim.",
+          "steps": [
+            {
+              "tool": "canva",
+              "plan": "pro",
+              "text": "Müşteri başına marka seti kur",
+              "how": "Her müşterinin logo ve renklerini ayrı kaydet."
+            },
+            {
+              "tool": "fiverr",
+              "plan": "free",
+              "text": "Paketlerini güncelle",
+              "how": "Premium şablonlarla daha büyük paketler sun."
+            },
+            {
+              "tool": "canva",
+              "plan": "pro",
+              "text": "Teslim et",
+              "how": "Tasarımları tek tıkla farklı boyutlara çevir."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "fv-write-pro",
+          "title": "Uzun metin ve çok sipariş",
+          "fits": [
+            "write"
+          ],
+          "desc": "Uzun belgeler ve çok sipariş için daha yüksek sınır.",
+          "steps": [
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Uzun işleri böl",
+              "how": "Uzun metinleri bölüm bölüm hazırla, kontrol et."
+            },
+            {
+              "tool": "fiverr",
+              "plan": "free",
+              "text": "Daha büyük paket sun",
+              "how": "Uzun belge ve hızlı teslim paketleri ekle."
+            },
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Kontrol ve teslim",
+              "how": "Son okumayı kendin yap; hataları düzelt."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "icon": "🎵",
+      "title": "AI ile şarkı yap",
+      "desc": "Söz yaz, şarkıya çevir",
+      "notice": "Ücretsiz Suno şarkıları yalnızca kişisel kullanım içindir, para kazanamazsın; sonradan üye olmak eski şarkılara hak vermez. Ücretli planda üyeyken ürettiğin şarkılara ticari kullanım hakkı verilir; sahiplik ve telif ayrı konudur, Suno'nun hak sayfasını oku. Bilinen bir şarkıcının sesini veya şarkısını taklit etme. Spotify gibi yerlere yüklemeden önce dağıtım şirketinin AI kurallarına bak. Kazanç garantisi yok.",
+      "detail": {
+        "title": "Şarkı ne için?",
+        "options": [
+          {
+            "id": "fun",
+            "title": "Kendim, sevdiklerim için",
+            "icon": "🎁"
+          },
+          {
+            "id": "earn",
+            "title": "Videolarımda kullanacağım, para kazanabilir",
+            "icon": "💼"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "mu-free",
+          "title": "Bedava şarkı, hediye için",
+          "fits": [
+            "fun"
+          ],
+          "desc": "Sözleri yaz, şarkıya çevir, linkle paylaş.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Sözleri yazdır",
+              "how": "“Annemin doğum günü için neşeli, Türkçe, 2 kıtalık şarkı sözü yaz” gibi sor; kendi anılarını ekle."
+            },
+            {
+              "tool": "suno",
+              "plan": "free",
+              "text": "Şarkıyı üret",
+              "how": "Sözleri yapıştır, tarzı yaz (pop, akustik); birkaç deneme yap.\nGünde 50 kredi var; her deneme kredi harcar."
+            },
+            {
+              "tool": "suno",
+              "plan": "free",
+              "text": "Linkle paylaş",
+              "how": "Şarkının Suno linkini gönder; para kazanılan bir yerde kullanma."
+            }
+          ],
+          "upgrade": {
+            "when": "Şarkıyı para kazanılan bir videoda kullanmak istersen",
+            "tool": "suno",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "mu-pro",
+          "title": "Videolarında kullanılacak şarkı",
+          "fits": [
+            "earn",
+            "fun"
+          ],
+          "desc": "Ticari kullanım hakkıyla şarkı üret.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Sözleri yazdır",
+              "how": "Videonun konusuna göre söz iste; ünlü şarkılardan satır kullanma."
+            },
+            {
+              "tool": "suno",
+              "plan": "pro",
+              "text": "Üye ol, sonra üret",
+              "how": "Ticari hak yalnızca üyeyken ürettiğin şarkılarda geçerli; önce üye ol, sonra üret."
+            },
+            {
+              "tool": "suno",
+              "plan": "pro",
+              "text": "İndir, videoya ekle",
+              "how": "Şarkıyı indir, video düzenleyicide kullan; açıklamada AI ile üretildiğini belirt."
+            },
+            {
+              "tool": "youtube",
+              "plan": "free",
+              "text": "Yükle",
+              "how": "YouTube telif bildirimi gelirse Suno'nun ticari hak belgesini sakla."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "game",
+      "icon": "🎮",
+      "title": "Basit bir oyun yap",
+      "desc": "Kod bilmeden, telefonda oynanan",
+      "notice": "Bu bir eğlence ve öğrenme işi; para kazandırma sözü yok. Oyunda kullandığın resim ve seslerin kullanım iznine bak.",
+      "detail": {
+        "title": "Oyunu nasıl paylaşacaksın?",
+        "options": [
+          {
+            "id": "share",
+            "title": "Linkle (arkadaşım, çocuğum oynasın)",
+            "icon": "🔗"
+          },
+          {
+            "id": "publish",
+            "title": "Herkese açık bir oyun sitesinde",
+            "icon": "🌍"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "gm-claude",
+          "title": "Tarif et, oyunun hazır",
+          "fits": [
+            "share"
+          ],
+          "desc": "Oyunu yazıyla anlatırsın, yapay zekâ oynanır hâle getirir.",
+          "steps": [
+            {
+              "tool": "claude",
+              "plan": "free",
+              "text": "Oyununu tarif et",
+              "how": "“Göktaşlarından kaçan bir uzay gemisi oyunu yap, telefonda dokunarak oynansın” gibi yaz."
+            },
+            {
+              "tool": "claude",
+              "plan": "free",
+              "text": "Oyna, düzelttir",
+              "how": "Oyun sağ tarafta açılır; zor, yavaş ya da renksiz gelen yeri söyle, düzeltsin."
+            },
+            {
+              "tool": "claude",
+              "plan": "free",
+              "text": "Linkini al, gönder",
+              "how": "“Yayınla / Paylaş” ile link oluştur, arkadaşına gönder."
+            }
+          ],
+          "upgrade": {
+            "when": "Oyun büyüyüp günlük sohbet sınırına takılınca",
+            "tool": "claude",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "gm-gemini",
+          "title": "Aynısını Gemini ile dene",
+          "fits": [
+            "share"
+          ],
+          "desc": "Google hesabınla, ücretsiz.",
+          "steps": [
+            {
+              "tool": "gemini",
+              "plan": "free",
+              "text": "Canvas'ı aç, oyunu tarif et",
+              "how": "Mesaj kutusunun altındaki Canvas'ı seç, oyununu anlat."
+            },
+            {
+              "tool": "gemini",
+              "plan": "free",
+              "text": "Oyna, düzelttir, paylaş",
+              "how": "Önizlemede oyna; değişiklik iste; Paylaş ile link al."
+            }
+          ],
+          "upgrade": {
+            "when": "Günlük kullanım sınırına takılınca",
+            "tool": "gemini",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "gm-rosebud",
+          "title": "Oyun yapma sitesinde",
+          "fits": [
+            "publish"
+          ],
+          "desc": "Oyun için hazırlanmış bir site; karakter ve görseller de seçilebilir.",
+          "steps": [
+            {
+              "tool": "rosebud",
+              "plan": "free",
+              "text": "Oyununu Türkçe tarif et",
+              "how": "Ücretsiz hesap aç, “yeni oyun”a oyununu anlat."
+            },
+            {
+              "tool": "rosebud",
+              "plan": "free",
+              "text": "Dene, değiştirt",
+              "how": "Karakter, hız veya görselleri sohbetle değiştir."
+            },
+            {
+              "tool": "rosebud",
+              "plan": "free",
+              "text": "Linkini paylaş",
+              "how": "Oyunun kendi sayfası olur; linki kopyala."
+            }
+          ],
+          "upgrade": {
+            "when": "Ücretsiz haftalık kredi yetmeyince",
+            "tool": "rosebud",
+            "plan": "indie"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "gm-itch",
+          "title": "Oyununu herkese aç",
+          "fits": [
+            "publish"
+          ],
+          "desc": "Yaptığın oyunu bağımsız oyun sitesinde yayınla.",
+          "steps": [
+            {
+              "tool": "claude",
+              "plan": "free",
+              "text": "Oyunu tek dosya olarak yazdır",
+              "how": "“Tek bir HTML dosyası olarak yaz” de, dosyayı indir; adını index.html yap."
+            },
+            {
+              "tool": "itchio",
+              "plan": "free",
+              "text": "Oyun sayfanı aç",
+              "how": "itch.io'da hesap aç → Upload new project; türü HTML seç."
+            },
+            {
+              "tool": "itchio",
+              "plan": "free",
+              "text": "Dosyayı yükle, yayınla",
+              "how": "index.html dosyasını zip'leyip yükle, “Play in browser”ı işaretle, sayfayı Public yap."
+            }
+          ],
+          "upgrade": {
+            "when": "Oyunu geliştirmeye devam edip sohbet sınırına takılınca",
+            "tool": "claude",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "gm-gdevelop",
+          "title": "Daha büyük oyun",
+          "fits": [
+            "publish"
+          ],
+          "desc": "Sürükle-bırak oyun programı. Daha çok emek ister.",
+          "steps": [
+            {
+              "tool": "gdevelop",
+              "plan": "free",
+              "text": "Hazır şablondan başla",
+              "how": "Uygulamayı indir ya da tarayıcıda aç; platform oyunu gibi bir şablon seç."
+            },
+            {
+              "tool": "gdevelop",
+              "plan": "free",
+              "text": "Karakterleri ve bölümleri değiştir",
+              "how": "Görselleri değiştir, bölüm ekle; yapay zekâ yardımcısına ne istediğini sor."
+            },
+            {
+              "tool": "gdevelop",
+              "plan": "free",
+              "text": "Test et",
+              "how": "Telefonunda önizle; zorluk ve kontrolleri ayarla."
+            },
+            {
+              "tool": "itchio",
+              "plan": "free",
+              "text": "itch.io'da yayınla",
+              "how": "GDevelop'un dışa aktarma menüsünden web sürümünü al, itch.io'ya yükle."
+            }
+          ],
+          "upgrade": {
+            "when": "Daha çok bulut kaydı ve yayın seçeneği gerekince",
+            "tool": "gdevelop",
+            "plan": "paid"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "gm-pro",
+          "title": "Daha uzun oyun, daha çok deneme",
+          "fits": [
+            "share",
+            "publish"
+          ],
+          "desc": "Aynı yol, ama günlük sınıra takılmadan daha büyük bir oyun.",
+          "steps": [
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Oyunun bölümlerini planla",
+              "how": "Karakterler, bölümler, puanlama; önce listeyi çıkarın."
+            },
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Bölüm bölüm yazdır, oyna",
+              "how": "Her bölümü ayrı iste, dene, düzelttir; ücretli planda sınır daha yüksek."
+            },
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Linkini al ya da tek dosya indir",
+              "how": "Paylaşma linki al; itch.io'ya koyacaksan tek HTML dosyası iste."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "icon": "📱",
+      "title": "Basit bir uygulama yap",
+      "desc": "İşin için küçük bir araç",
+      "notice": "Uygulaman isim, telefon gibi kişisel bilgi topluyorsa KVKK aydınlatma metni gerekir. Şifre ve kart bilgisi isteme.",
+      "detail": {
+        "title": "Kim kullanacak?",
+        "options": [
+          {
+            "id": "mine",
+            "title": "Sadece ben (hesaplayıcı, liste)",
+            "icon": "🙋"
+          },
+          {
+            "id": "client",
+            "title": "Başkaları da; kayıtlar saklanmalı",
+            "icon": "👥"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "ap-claude",
+          "title": "Tarif et, ekranda çalışsın",
+          "fits": [
+            "mine"
+          ],
+          "desc": "Basit araçlar için en hızlı yol; hesap ve kayıt tutmaz.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Uygulamanın ne yapacağını yazdır",
+              "how": "“Kuaför randevu listesi: isim, saat, not; günlük görünüm” gibi 5 maddede iste."
+            },
+            {
+              "tool": "claude",
+              "plan": "free",
+              "text": "Çalışan uygulamaya çevirt",
+              "how": "Maddeleri yapıştır, “bunu telefonda çalışan bir uygulama yap” de."
+            },
+            {
+              "tool": "claude",
+              "plan": "free",
+              "text": "Dene, eksikleri söyle",
+              "how": "Uygulama sağda açılır; düğme, renk veya alan iste. Kişisel veri girmeden dene."
+            }
+          ],
+          "upgrade": {
+            "when": "Uygulama büyüyüp günlük sohbet sınırına takılınca",
+            "tool": "claude",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "ap-gemini",
+          "title": "Aynısını Gemini ile dene",
+          "fits": [
+            "mine"
+          ],
+          "desc": "Google hesabınla, ücretsiz.",
+          "steps": [
+            {
+              "tool": "gemini",
+              "plan": "free",
+              "text": "Canvas'ı aç, uygulamanı tarif et",
+              "how": "Ne yapacağını, kim kullanacağını, hangi ekranlar olacağını yaz."
+            },
+            {
+              "tool": "gemini",
+              "plan": "free",
+              "text": "Dene, düzelttir",
+              "how": "Önizlemede dene, eksikleri söyle; beğenince Paylaş ile link al."
+            }
+          ],
+          "upgrade": {
+            "when": "Günlük kullanım sınırına takılınca",
+            "tool": "gemini",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "ap-lovable",
+          "title": "Kayıt tutan uygulama, sınırsız çalış",
+          "fits": [
+            "client"
+          ],
+          "desc": "Aynı yol, ücretli planla daha çok düzeltme ve yayın.",
+          "steps": [
+            {
+              "tool": "lovable",
+              "plan": "free",
+              "text": "Uygulamanı tarif et",
+              "how": "Ücretsiz hesapla “randevu kayıt uygulaması” gibi anlat; ilk sürüm birkaç dakikada çıkar."
+            },
+            {
+              "tool": "lovable",
+              "plan": "free",
+              "text": "Kayıt tutma özelliğini ekle",
+              "how": "“Girilen randevular kaydedilsin” de; giriş/hesap eklemeyi isteyebilirsin."
+            },
+            {
+              "tool": "lovable",
+              "plan": "paid",
+              "text": "Sınır dolunca ücretli plana geç",
+              "how": "Ücretsiz sürüm günde birkaç mesaj verir; müşterine teslim edeceksen ücretli plan gerekebilir."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "ap-pro",
+          "title": "Müşteri işi, uzun çalışma",
+          "fits": [
+            "client"
+          ],
+          "desc": "Çok sayıda düzeltme ve büyük dosyalar için.",
+          "steps": [
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "İhtiyaçları müşteriyle netleştir",
+              "how": "Müşterinin istediklerini maddele, Claude'a “eksik soru var mı?” diye sor."
+            },
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Uygulamayı parça parça yazdır",
+              "how": "Önce ana ekran, sonra kayıt, sonra ayarlar; her parçayı dene."
+            },
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Test et, düzelttir",
+              "how": "Telefonda ve bilgisayarda dene; hataları olduğu gibi yapıştır."
+            },
+            {
+              "tool": "ghpages",
+              "plan": "free",
+              "text": "Ücretsiz yayınla",
+              "how": "GitHub'da depo aç, dosyaları yükle, Settings → Pages'i aç."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "ap-claude-pro",
+          "title": "Daha kapsamlı uygulama",
+          "fits": [
+            "mine"
+          ],
+          "desc": "Aynı yol, ama daha çok ekran ve düzeltme için daha yüksek sınır.",
+          "steps": [
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Ekranları ve özellikleri listele",
+              "how": "Ne yapacağını, hangi ekranlar olacağını birlikte çıkarın."
+            },
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Ekran ekran yazdır",
+              "how": "Her ekranı dene, eksikleri söyle; kişisel veri girmeden test et."
+            },
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Paylaş",
+              "how": "Paylaşma linki al ya da tek dosya olarak indir."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "ap-lovable-free",
+          "title": "Kayıt tutan uygulamayı bedava dene",
+          "fits": [
+            "client"
+          ],
+          "desc": "İlk sürümü ücretsiz kur; başkalarına açmadan önce sınırları gör.",
+          "steps": [
+            {
+              "tool": "lovable",
+              "plan": "free",
+              "text": "Uygulamanı tarif et",
+              "how": "“Randevu kayıt uygulaması: isim, saat, not; herkes kendi kaydını görsün” gibi anlat."
+            },
+            {
+              "tool": "lovable",
+              "plan": "free",
+              "text": "Kayıt ve giriş ekle",
+              "how": "“Kayıtlar saklansın, giriş olsun” de; gerçek müşteri verisiyle deneme."
+            },
+            {
+              "tool": "lovable",
+              "plan": "free",
+              "text": "Birkaç kişiyle dene",
+              "how": "Ücretsiz sürümün günlük sınırı var; müşteriye teslimden önce ücretli planı düşün.\nKişisel veri saklayacaksan KVKK aydınlatma metni gerekir."
+            }
+          ],
+          "upgrade": {
+            "when": "Günlük sınır yetmeyince veya müşteriye teslim edeceğinde",
+            "tool": "lovable",
+            "plan": "paid"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "icon": "🖼️",
+      "title": "Instagram gönderisi tasarla",
+      "desc": "Tek görsel veya kaydırmalı",
+      "notice": "",
+      "detail": {
+        "title": "Nasıl bir gönderi?",
+        "options": [
+          {
+            "id": "single",
+            "title": "Tek görsel",
+            "icon": "🖼️"
+          },
+          {
+            "id": "carousel",
+            "title": "Kaydırmalı (birkaç sayfa)",
+            "icon": "📚"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "sc-canva",
+          "title": "Hazır şablonla hızlı tasarım",
+          "fits": [
+            "carousel"
+          ],
+          "desc": "Beğendiğin şablonu seç, yazıyı değiştir.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Gönderi yazısını yazdır",
+              "how": "Konuyu ve hedef kişiyi söyle, kısa başlık + açıklama iste."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Instagram şablonu seç, yerleştir",
+              "how": "“Instagram gönderisi” şablonlarından birini seç, yazıları koy, indir."
+            }
+          ],
+          "upgrade": {
+            "when": "Her gönderide aynı logo, renk ve yazı tipi gerekince",
+            "tool": "canva",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "sc-ai",
+          "title": "Görseli yapay zekâ çizsin",
+          "fits": [
+            "single"
+          ],
+          "desc": "Resmi yapay zekâ çizer, yazıyı sen eklersin.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Görseli tarif et, çizdir",
+              "how": "Ne istediğini, renkleri ve tarzı yaz; ücretsiz sürümde günlük sınır var."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Başlık ve logonu ekle",
+              "how": "Görseli 4:5 boyutuna yerleştir, kısa başlık ekle."
+            }
+          ],
+          "upgrade": {
+            "when": "Günde birkaç görselden fazlası gerekince",
+            "tool": "chatgpt",
+            "plan": "plus"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "sc-pro",
+          "title": "Hep aynı tarzda seri gönderi",
+          "fits": [
+            "carousel"
+          ],
+          "desc": "Renklerini ve logonu kaydet, her gönderi aynı görünsün.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Kaydırmalı gönderinin yazısını yazdır",
+              "how": "“10 sayfalık kaydırmalı gönderi: her sayfa tek fikir” iste."
+            },
+            {
+              "tool": "canva",
+              "plan": "pro",
+              "text": "Marka setini kaydet",
+              "how": "Renk, yazı tipi ve logonu marka setine ekle."
+            },
+            {
+              "tool": "canva",
+              "plan": "pro",
+              "text": "Sayfaları hazırla",
+              "how": "Bir sayfayı tasarla, çoğalt, yazıları değiştir; hepsini birlikte indir."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "sc-plus",
+          "title": "Daha çok yapay zekâ görseli",
+          "fits": [
+            "single"
+          ],
+          "desc": "Ücretsiz sınır yetmezse.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "plus",
+              "text": "Görselleri çizdir",
+              "how": "Aynı tarzda birden çok görsel iste; ücretli planda sınır daha yüksek."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Yazıları ekle, kaydet",
+              "how": "Her görsele başlık ekle, 4:5 olarak indir."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "icon": "🌐",
+      "title": "Kendi web sayfanı yap",
+      "desc": "İşini anlatan tek sayfa",
+      "notice": "",
+      "detail": {
+        "title": "Kodla aran nasıl?",
+        "options": [
+          {
+            "id": "nocode",
+            "title": "Kod görmek istemiyorum",
+            "icon": "🧩"
+          },
+          {
+            "id": "code",
+            "title": "Yapay zekâ yazsın, ben yapıştırırım",
+            "icon": "💻"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "st-canva",
+          "title": "Kod yok, şablondan sayfa",
+          "fits": [
+            "nocode"
+          ],
+          "desc": "Şablonu seç, yazılarını değiştir, yayınla.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Sayfanın yazılarını yazdır",
+              "how": "İşini, hizmetlerini, iletişim yolunu anlat; kısa bölümler iste."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Web sitesi şablonu seç",
+              "how": "“Web sitesi” şablonlarından birini seç, yazıları ve fotoğraflarını koy."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Yayınla",
+              "how": "“Web sitesi olarak yayınla” ile ücretsiz Canva adresinde yayına al."
+            }
+          ],
+          "upgrade": {
+            "when": "Kendi logon, yazı tipin ve daha çok şablon gerekince",
+            "tool": "canva",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "st-code",
+          "title": "Yapay zekâ sayfayı yazsın",
+          "fits": [
+            "code"
+          ],
+          "desc": "Sayfanın kodunu yapay zekâ yazar, sen yükler yayınlarsın.",
+          "steps": [
+            {
+              "tool": "claude",
+              "plan": "free",
+              "text": "Sayfayı yazdır",
+              "how": "“İşimi anlatan tek sayfalık, telefonda düzgün görünen site yaz” de, bilgilerini ekle."
+            },
+            {
+              "tool": "claude",
+              "plan": "free",
+              "text": "Dosyayı indir",
+              "how": "Beğenince kodu index.html adıyla kaydet."
+            },
+            {
+              "tool": "ghpages",
+              "plan": "free",
+              "text": "Ücretsiz yayınla",
+              "how": "GitHub hesabı aç, yeni depo oluştur, dosyayı yükle, Settings → Pages'i aç."
+            }
+          ],
+          "upgrade": {
+            "when": "Site büyüyüp günlük sohbet sınırına takılınca",
+            "tool": "claude",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "st-pro",
+          "title": "Daha büyük site",
+          "fits": [
+            "code"
+          ],
+          "desc": "Birkaç sayfalı site ve çok sayıda düzeltme için.",
+          "steps": [
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Sayfaları planla",
+              "how": "Hangi sayfalar ve bölümler olacak; listeyi birlikte çıkarın."
+            },
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Siteyi parça parça yazdır",
+              "how": "Her sayfayı tek tek yazdır, telefonda dene, düzelttir."
+            },
+            {
+              "tool": "ghpages",
+              "plan": "free",
+              "text": "Yayınla",
+              "how": "Dosyaları GitHub deposuna yükle, Pages'i aç; istersen kendi alan adını bağla."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "st-canvapro",
+          "title": "Kod yok, kendi adresinle",
+          "fits": [
+            "nocode"
+          ],
+          "desc": "Siten seninisim.com gibi kendi adresinde açılır. Adres ayrıca ücretli.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Sayfanın yazılarını yazdır",
+              "how": "İşini ve hizmetlerini anlat."
+            },
+            {
+              "tool": "canva",
+              "plan": "pro",
+              "text": "Sayfayı kur",
+              "how": "Web sitesi şablonuyla sayfanı hazırla."
+            },
+            {
+              "tool": "canva",
+              "plan": "pro",
+              "text": "Kendi adresini bağla",
+              "how": "Satın aldığın alan adını Canva'daki yayın ayarlarından bağla."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "icon": "🔎",
+      "title": "Bir konuyu araştır",
+      "desc": "Özet, karşılaştırma, fikir",
+      "notice": "",
+      "detail": {
+        "title": "Nereden başlıyorsun?",
+        "options": [
+          {
+            "id": "web",
+            "title": "İnternetten bulsun",
+            "icon": "🌍"
+          },
+          {
+            "id": "docs",
+            "title": "Elimdeki dosyaları okusun",
+            "icon": "📄"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "rs-free",
+          "title": "Kaynaklarıyla bedava araştırma",
+          "fits": [
+            "web"
+          ],
+          "desc": "Cevabın nereden geldiğini de gösterir.",
+          "steps": [
+            {
+              "tool": "perplexity",
+              "plan": "free",
+              "text": "Soruyu yaz",
+              "how": "Sorunu net yaz: “Türkiye'de e-ihracat için 2026'da hangi destekler var?” gibi."
+            },
+            {
+              "tool": "perplexity",
+              "plan": "free",
+              "text": "Kaynaklara göz at",
+              "how": "Cevabın altındaki 2-3 kaynağı aç, bilgi gerçekten orada mı bak."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "1 sayfada özetlet",
+              "how": "Bulduklarını yapıştır, “madde madde 1 sayfada özetle” de."
+            }
+          ],
+          "upgrade": {
+            "when": "Daha uzun ve sık araştırma yapınca",
+            "tool": "chatgpt",
+            "plan": "plus"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "rs-docs",
+          "title": "Dosyalarını yapay zekâ okusun",
+          "fits": [
+            "docs"
+          ],
+          "desc": "Sadece senin verdiğin dosyalardan cevap verir.",
+          "steps": [
+            {
+              "tool": "notebooklm",
+              "plan": "free",
+              "text": "Dosyalarını ekle",
+              "how": "Yeni defter aç, PDF, Google Doküman ya da linklerini ekle; kişisel veri içeren dosya yükleme."
+            },
+            {
+              "tool": "notebooklm",
+              "plan": "free",
+              "text": "Soru sor, özet iste",
+              "how": "Cevaplar dosyandaki yere işaret eder; tıklayıp kontrol et. İstersen sesli özet oluştur."
+            }
+          ],
+          "upgrade": {
+            "when": "Daha çok defter ve sesli özet gerekince",
+            "tool": "notebooklm",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "rs-chat",
+          "title": "Sohbet ederek araştır",
+          "fits": [
+            "web"
+          ],
+          "desc": "Hızlı, ama bazen yanlış bilgi verebilir; kontrol et.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Konuyu sor",
+              "how": "“Kaynaklarını da yaz” de; gerekirse web aramasını aç."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Önemli bilgileri kontrol et",
+              "how": "Rakam ve tarihleri verdiği kaynaktan kendin doğrula."
+            }
+          ],
+          "upgrade": {
+            "when": "Daha uzun ve sık araştırma yapınca",
+            "tool": "chatgpt",
+            "plan": "plus"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "rs-pro",
+          "title": "Uzun dosyaları derinlemesine incele",
+          "fits": [
+            "docs",
+            "web"
+          ],
+          "desc": "Çok sayfalı dosyaları tek seferde okur.",
+          "steps": [
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Dosyaları ekle",
+              "how": "Uzun raporları veya sözleşmeleri yükle; ne aradığını söyle."
+            },
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Karşılaştırma iste",
+              "how": "“Bu üç dosyadaki farkları tablo yap” gibi sor."
+            },
+            {
+              "tool": "claude",
+              "plan": "pro",
+              "text": "Kısa rapora çevirt",
+              "how": "Sonucu 1 sayfalık özet ve yapılacaklar listesi yap."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "captions",
+      "icon": "💬",
+      "title": "Videoma altyazı veya ses ekle",
+      "desc": "Elindeki videoyu güzelleştir",
+      "notice": "",
+      "detail": {
+        "title": "Ne eklemek istiyorsun?",
+        "options": [
+          {
+            "id": "subs",
+            "title": "Sadece yazı (altyazı)",
+            "icon": "💬"
+          },
+          {
+            "id": "voice",
+            "title": "Yazı + yapay zekâ sesi",
+            "icon": "🎙️"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "cp-phone",
+          "title": "Telefonda otomatik altyazı",
+          "fits": [
+            "subs"
+          ],
+          "desc": "En hızlı yol. Yanlış yazılan kelimeleri sen düzeltirsin.",
+          "steps": [
+            {
+              "tool": "capcut",
+              "plan": "free",
+              "text": "Otomatik altyazıyı aç",
+              "how": "Videoyu aç → Metin → Otomatik altyazı; dili Türkçe seç."
+            },
+            {
+              "tool": "capcut",
+              "plan": "free",
+              "text": "Yanlışları düzelt, kaydet",
+              "how": "Özel isimleri kontrol et; yazı boyutunu büyüt, videoyu kaydet."
+            }
+          ],
+          "upgrade": {
+            "when": "Ücretsiz sürümün sınırına takılınca",
+            "tool": "capcut",
+            "plan": "pro"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "cp-pc",
+          "title": "Bilgisayarda altyazı",
+          "fits": [
+            "subs"
+          ],
+          "desc": "Windows bilgisayarlarda hazır gelen programla.",
+          "steps": [
+            {
+              "tool": "clipchamp",
+              "plan": "free",
+              "text": "Otomatik altyazıyı aç",
+              "how": "Videoyu ekle → sağdaki Altyazılar → Otomatik altyazı; Türkçe seç."
+            },
+            {
+              "tool": "clipchamp",
+              "plan": "free",
+              "text": "Yanlışları düzelt, kaydet",
+              "how": "Metni düzelt, 1080p dışa aktar."
+            }
+          ],
+          "upgrade": {
+            "when": "Ücretsiz sürümün sınırına takılınca",
+            "tool": "clipchamp",
+            "plan": "premium"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "cp-voice-free",
+          "title": "Ücretsiz seslendirme denemesi",
+          "fits": [
+            "voice"
+          ],
+          "desc": "Denemek için. Bu sesle kazanç amaçlı video yayınlayamazsın.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Söyleyeceklerini yazdır",
+              "how": "Videonun süresini söyle, “bu sürede okunacak kısa metin yaz” de."
+            },
+            {
+              "tool": "elevenlabs",
+              "plan": "free",
+              "text": "Türkçe seslendir",
+              "how": "Metni yapıştır, ses seç, MP3 indir. Ücretsiz ses kazanç amaçlı videoda kullanılamaz."
+            },
+            {
+              "tool": "capcut",
+              "plan": "free",
+              "text": "Sesi ekle, altyazıyı oluştur",
+              "how": "Videonun orijinal sesini kıs, yeni sesi ekle, otomatik Türkçe altyazıyı düzelt."
+            }
+          ],
+          "upgrade": {
+            "when": "Videodan para kazanmaya başlayınca: ücretsiz ses kazanç amaçlı videoda kullanılamıyor",
+            "tool": "elevenlabs",
+            "plan": "starter"
+          },
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        },
+        {
+          "id": "cp-voice",
+          "title": "Seslendirme + altyazı",
+          "fits": [
+            "voice"
+          ],
+          "desc": "Yayınlayabileceğin Türkçe yapay zekâ sesi.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Söyleyeceklerini yazdır",
+              "how": "Videonun süresini söyle, kısa metin iste."
+            },
+            {
+              "tool": "elevenlabs",
+              "plan": "starter",
+              "text": "Türkçe seslendir",
+              "how": "Starter planı ticari kullanıma izin verir; MP3 indir."
+            },
+            {
+              "tool": "capcut",
+              "plan": "free",
+              "text": "Sesi ekle, altyazıyı oluştur",
+              "how": "Orijinal sesi kıs, yeni sesi ekle, altyazıyı düzelt, kaydet."
+            }
+          ],
+          "example": {
+            "url": "",
+            "kind": "",
+            "owner": "",
+            "checked": ""
+          }
+        }
+      ]
+    }
+  ]
+}
