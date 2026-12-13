@@ -141,15 +141,16 @@ details .card{opacity:.8}
 .pick{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:6px 6px 8px;margin-bottom:14px}
 .pick header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 12px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .pick header h2{margin:0;font-size:21px}.pick header span{color:var(--mute);font-size:13px;white-space:nowrap}
-.row{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:8px 10px;border:0;border-radius:16px;background:none;color:inherit;text-align:left;cursor:pointer;transition:background .15s,transform .15s}
-.row:hover,.row:focus-visible{background:var(--card2);outline:none}
-.row:hover b,.row:focus-visible b{box-shadow:inset 0 -2px 0 var(--acc)}
-.row .emo{width:46px;height:46px;font-size:24px;flex:none;border-radius:14px}
-.row .rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.row b{font:700 15px/1.25 Manrope,sans-serif;align-self:flex-start}
-.row small{color:var(--mute);font-size:12px}.row small.tl2{color:var(--ink);opacity:.75}
-.ra{color:var(--acc);font-size:18px;flex:none;width:14px}
-.row.picked{background:var(--card2)}.row.picked::after{display:none}
+/* iş ızgarası: mobilde 2, geniş ekranda 3 sütun */
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px 4px 2px}
+@media(min-width:620px){.jobs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+.job{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:112px;padding:11px 12px;border:1px solid var(--line);border-radius:16px;background:#1e1b19;color:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.job:hover,.job:focus-visible{border-color:var(--acc);background:var(--card2);outline:none;transform:translateY(-2px)}
+.job .emo{width:40px;height:40px;font-size:22px;flex:none;border-radius:13px}
+.job b{font:700 14.5px/1.25 Manrope,sans-serif;hyphens:auto;overflow-wrap:anywhere}
+.job .jf{margin-top:auto;display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--mute);font-size:12px}
+.job .ra{color:var(--acc);font-size:17px}
+.job.picked{background:var(--card2)}.job.picked::after{display:none}
 .more{display:block;margin:4px 10px 4px;background:none;border:0;color:var(--acc2);font-weight:700;font-size:15px;min-height:44px;cursor:pointer;padding:0}
 /* v7 sadeleştirme */
 .head{margin:2px 0 12px}.head h2{margin:4px 0 4px}.head p{margin:0;color:var(--mute);font-size:14px}
@@ -257,7 +258,7 @@ const opt = (act, o) => `<button class="opt" data-${act}="${esc(o.id)}">${emo(o.
 const back = `<button class="back" data-back>← Geri</button>`;
 
 
-// İlk ekran: tek kart içinde iş listesi. Altta o işte en çok kullanılan 3 aracın adı düz metin (logo yok).
+// İlk ekran: tek kart içinde iş ızgarası (mobilde 2, geniş ekranda 3 sütun). İlk 6 iş görünür, gerisi "Bütün işler" ile açılır.
 const SHOW = 6;
 function toolsOfIntent(i) {
   const n = {};
@@ -266,10 +267,10 @@ function toolsOfIntent(i) {
 }
 function listHtml() {
   const rows = (s.all ? D.intents : D.intents.slice(0, SHOW)).map((i, n) => {
-    return `<button class="row c${n % 6}" data-intent="${esc(i.id)}">${emo(i.icon)}<span class="rt"><b>${esc(i.title)}</b><small>${i.cards.length} yol</small></span><span class="ra" aria-hidden="true">→</span></button>`;
+    return `<button class="job c${n % 6}" data-intent="${esc(i.id)}">${emo(i.icon)}<b>${esc(i.title)}</b><span class="jf"><small>${i.cards.length} yol</small><span class="ra" aria-hidden="true">→</span></span></button>`;
   }).join("");
   const more = D.intents.length > SHOW ? `<button class="more" data-all>${s.all ? "Daha az göster ↑" : `Bütün işler (${D.intents.length}) →`}</button>` : "";
-  return `<section class="pick"><header><h2>Ne yapmak istiyorsun?</h2><span>${D.intents.length} iş</span></header>${rows}${more}</section>`;
+  return `<section class="pick"><header><h2>Ne yapmak istiyorsun?</h2><span>${D.intents.length} iş</span></header><div class="jobs">${rows}</div>${more}</section>`;
 }
 const askHtml = () => `<form class="ask" id="ask"><label for="askt">✍️ Kendi cümlenle anlat</label>
   <textarea id="askt" maxlength="300" placeholder="Örn: Kedimle ilgili yüzümü göstermeden komik kısa videolar yapmak istiyorum, para harcamak istemiyorum.">${esc(s.draft)}</textarea>
