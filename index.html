@@ -170,7 +170,11 @@ details.askd{margin:4px 0 0;border:0;padding:0}
 details.askd>summary{color:var(--ink);font-weight:600;padding:4px 6px;border-radius:12px}
 details.askd[open]>summary{margin-bottom:8px}
 .note{display:none}body.res .note{display:block}
-.ad{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:6px;background:#3a3222;color:#e3b27a;font-size:11px;font-weight:700;text-decoration:none}
+.legal{margin:28px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.legal details{border:0;padding:0;margin:0 0 6px}
+.legal summary{cursor:pointer;color:var(--ink);font-weight:600;padding:6px 0;min-height:32px}
+.legal p{margin:0 0 8px}
+.ad{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:6px;background:#3a3222;color:#e3b27a;font-size:11px;font-weight:700;text-decoration:none}
 .how .open a{color:var(--acc2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .num{width:32px;height:32px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mute)}
 li.ok .num{background:var(--ok);border-color:var(--ok);color:#1b2a1b}
@@ -184,7 +188,17 @@ li.ok .how .tick{background:#22301f}
   <p class="hook">Sosyal medyada sana bir sürü fikir pazarlanıyor ama <em>nereden başlayacağını bilmiyor musun?</em></p>
   <p class="sub">Yapay zekâyla ne yapmak istiyorsan sana uygun yolu adım adım gösteriyoruz: video, oyun, uygulama, dijital ürün, web sitesi ya da araştırma için hangi aracı hangi sırayla kullanacağını ve ne kadar tutacağını. Bütçene göre en uygun yolu öne çıkarıyoruz, ücretsiz seçenek varsa onu da gösteriyoruz. Kazanç sözü yok.</p>
   <main id="app" aria-live="polite"></main>
-  <p class="note">Fiyatlar uygulamaların kendi sitelerindeki fiyatlardır; dolar fiyatları vergi hariçtir, TL yazanlar Türkiye fiyatıdır. Türkiye'de ödeme ekranında tutar farklı çıkabilir; üye olmadan önce son fiyata bak. Bazı araç adlarının yanındaki logolar ilgili şirketlerin markasıdır; yalnızca aracı tanıtmak için kullanılır, ortaklık veya onay anlamına gelmez. <span id="adnote">Bu sayfada reklam veya komisyonlu link yok.</span></p>
+  <p class="note">Fiyatlar uygulamaların kendi sitelerindeki fiyatlardır; dolar fiyatları vergi hariçtir, TL yazanlar Türkiye fiyatıdır. Türkiye'de ödeme ekranında tutar farklı çıkabilir; üye olmadan önce son fiyata bak. Bazı araç adlarının yanındaki logolar ilgili şirketlerin markasıdır; yalnızca aracı tanıtmak için kullanılır, ortaklık veya onay anlamına gelmez. <span id="adnote">Bu sayfada reklam veya komisyonlu link yok.</span> <a href="#seffaflik">Nasıl para kazanıyoruz?</a></p>
+  <footer class="legal" id="seffaflik">
+    <details><summary>Nasıl para kazanıyoruz?</summary>
+      <p><span id="earnnow">Şu an hiçbir bağlantıdan komisyon almıyoruz; ileride bazı araçların ortaklık (affiliate) programlarına katılabiliriz.</span> Komisyonlu bir bağlantının hemen önünde, tıklamadan önce “Reklam · Marka adı” etiketi görürsün. O bağlantıdan ücretli plan alırsan araç şirketi bize komisyon öder; senin ödediğin fiyat değişmez.</p>
+      <p>Öneri sırası yalnızca seçtiğin işe, durumuna ve bütçene göre belirlenir. Komisyon bu sırayı değiştirmez; ücretsiz yol işini görüyorsa onu da gösteririz. Sponsorlu içerik olursa ayrıca “Reklam” diye işaretlenir.</p>
+    </details>
+    <details><summary>Gizlilik</summary>
+      <p>Bu site form, hesap, çerez veya ziyaretçi ölçümü (analitik) kullanmaz; senden kişisel bilgi istemez. “Bu adımı yaptım” işaretlerin yalnızca kendi tarayıcında saklanır, bize gönderilmez; tarayıcı verilerini silince kaybolur.</p>
+      <p>Site GitHub Pages üzerinde barındırılır ve yazı tipleri Google Fonts’tan yüklenir; bu hizmetler sayfayı sana ulaştırırken teknik olarak IP adresini görebilir. Bir araç bağlantısına tıkladığında o şirketin sitesine geçersin; oradaki çerez ve gizlilik kuralları o şirkete aittir.</p>
+    </details>
+  </footer>
 </div>
 <script src="content.js"></script>
 <script>
@@ -193,7 +207,7 @@ const app = document.getElementById("app");
 let D;
 try { D = window.NY2_INLINE || await NY2Content.load(""); }
 catch (e) { app.innerHTML = `<p class="sub">İçerik yüklenemedi. Sayfayı bir sunucu üzerinden aç (ör. <code>python3 -m http.server</code>); dosyayı çift tıklayarak açınca tarayıcı içerik dosyalarını okumaz.</p>`; console.error(e); return; }
-if (Object.values(D.tools).some(t => t.aff)) { const n = document.getElementById("adnote"); if (n) n.textContent = "“Reklam” etiketli bağlantılardan komisyon kazanabiliriz; bu, öneri sırasını değiştirmez."; }
+if (Object.values(D.tools).some(t => t.aff)) { const n = document.getElementById("adnote"); if (n) n.textContent = "“Reklam” etiketli bağlantılardan komisyon kazanabiliriz; bu, öneri sırasını değiştirmez."; const e = document.getElementById("earnnow"); if (e) e.textContent = "Bazı araç bağlantıları komisyonludur ve “Reklam” etiketiyle işaretlidir."; }
 const problems = NY2Content.check(D); if (problems.length) console.warn("İçerik uyarıları:", problems);
 const NOPLAN = { label: "?", price: null, checked: null, note: "" };
 const toolOf = t => D.tools[t] || { name: t || "?", url: "#", credits: false, plans: {} };
@@ -397,9 +411,9 @@ function cardHtml(c, i, top, other) {
 }
 
 // Yalnızca ücretsiz kartlarda: ne zaman ücretliye geçilir, hangi plan, resmî fiyat ve kontrol tarihi. Düz resmî link, komisyon yok.
-// Araç linki: affiliate linki doluysa onu kullanır ve tıklamadan önce görünür "Reklam" etiketi ekler (Türkiye reklam açıklaması kuralı).
+// Araç linki: affiliate linki doluysa onu kullanır ve tıklamadan önce görünür "Reklam" etiketi ekler: etiket bağlantının önünde, tıklamadan önce görünür (Ticari Reklam Yönetmeliği m.23/A yaklaşımı).
 const toolLink = (tool, text) => tool.aff
-  ? `<a href="${esc(tool.aff)}" target="_blank" rel="sponsored noopener noreferrer">${esc(text)}</a> <span class="ad" title="Bu bağlantıdan komisyon kazanabiliriz">Reklam · ${esc(tool.name)}</span>`
+  ? `<span class="ad" title="Bu bağlantıdan ücretli plan alırsan komisyon kazanabiliriz; fiyatın değişmez">Reklam · ${esc(tool.name)}</span><a href="${esc(tool.aff)}" target="_blank" rel="sponsored noopener noreferrer">${esc(text)}</a>`
   : `<a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
 function upHtml(c, k) {
   const u = c.upgrade;
