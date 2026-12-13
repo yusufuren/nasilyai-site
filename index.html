@@ -147,7 +147,7 @@ details .card{opacity:.8}
 .row .emo{width:46px;height:46px;font-size:24px;flex:none;border-radius:14px}
 .row .rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .row b{font:700 15px/1.25 Manrope,sans-serif;align-self:flex-start}
-.row small{color:var(--mute);font-size:12px}.row small.free{color:var(--ok)}.row small.tl2{color:var(--ink);opacity:.75}
+.row small{color:var(--mute);font-size:12px}.row small.tl2{color:var(--ink);opacity:.75}
 .ra{color:var(--acc);font-size:18px;flex:none;width:14px}
 .row.picked{background:var(--card2)}.row.picked::after{display:none}
 .more{display:block;margin:4px 10px 4px;background:none;border:0;color:var(--acc2);font-weight:700;font-size:15px;min-height:44px;cursor:pointer;padding:0}
@@ -264,10 +264,9 @@ function toolsOfIntent(i) {
   for (const c of i.cards) for (const [t] of c.steps) n[t] = (n[t] || 0) + 1;
   return Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 3);
 }
-const freeStart = i => i.cards.some(c => { const k = cost(c); return k.total === 0 && !k.unknown; });
 function listHtml() {
   const rows = (s.all ? D.intents : D.intents.slice(0, SHOW)).map((i, n) => {
-    return `<button class="row c${n % 6}" data-intent="${esc(i.id)}">${emo(i.icon)}<span class="rt"><b>${esc(i.title)}</b><small class="${freeStart(i) ? "free" : ""}">${freeStart(i) ? "Ücretsiz başla · " : ""}${i.cards.length} yol</small></span><span class="ra" aria-hidden="true">→</span></button>`;
+    return `<button class="row c${n % 6}" data-intent="${esc(i.id)}">${emo(i.icon)}<span class="rt"><b>${esc(i.title)}</b><small>${i.cards.length} yol</small></span><span class="ra" aria-hidden="true">→</span></button>`;
   }).join("");
   const more = D.intents.length > SHOW ? `<button class="more" data-all>${s.all ? "Daha az göster ↑" : `Bütün işler (${D.intents.length}) →`}</button>` : "";
   return `<section class="pick"><header><h2>Ne yapmak istiyorsun?</h2><span>${D.intents.length} iş</span></header>${rows}${more}</section>`;
