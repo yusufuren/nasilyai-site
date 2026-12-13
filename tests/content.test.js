@@ -92,3 +92,29 @@ test("affiliate linki: yalnızca https kabul edilir, şimdilik hiçbir araçta y
   const n = normalize({ tools: [{ id: "x", name: "X", plans: [], affiliate: { url: "javascript:alert(1)" } }, { id: "y", name: "Y", plans: [], affiliate: { url: "https://ornek.com/?ref=1" } }] }, {});
   assert.strictEqual(n.tools.x.aff, ""); assert.strictEqual(n.tools.y.aff, "https://ornek.com/?ref=1");
 });
+
+// Affiliate hazırlığı: herkese açık repoda yalnızca bağlantı adresi durur; komisyon, başvuru durumu gibi iç bilgiler burada olmaz.
+test("araç kayıtlarında affiliate alanı yalnızca 'url' içerir", () => {
+  for (const t of read("tools.json").tools) {
+    if (t.affiliate == null) continue;
+    assert.deepStrictEqual(Object.keys(t.affiliate), ["url"], t.id);
+  }
+});
+
+test("affiliate linki doluysa normalize eder; http veya boşsa yok sayar", () => {
+  const tools = read("tools.json");
+  tools.tools[0].affiliate = { url: "https://ornek.com/ref" };
+  tools.tools[1].affiliate = { url: "http://ornek.com/ref" };
+  const N = normalize(tools, read("flow.json"));
+  assert.strictEqual(N.tools[tools.tools[0].id].aff, "https://ornek.com/ref");
+  assert.strictEqual(N.tools[tools.tools[1].id].aff, "");
+});
+
+test("komisyonlu link: 'Reklam' etiketi bağlantının önünde ve rel=sponsored", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const line = html.split("\n").find(l => l.includes("tool.aff)}"));
+  assert.ok(line, "affiliate link şablonu bulunamadı");
+  assert.ok(line.indexOf('class="ad"') < line.indexOf("<a href"), "etiket bağlantıdan önce gelmeli");
+  assert.ok(line.includes('rel="sponsored'));
+  assert.ok(html.includes('id="seffaflik"') && html.includes("Nasıl para kazanıyoruz?"));
+});
