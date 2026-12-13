@@ -63,12 +63,6 @@
           "note": "Ayda yaklaşık 30 dk ses"
         }
       ],
-      "logo": {
-        "svg": "M4.6035 0v24h4.9317V0zm9.8613 0v24h4.9317V0z",
-        "color": "#000000",
-        "src": "https://elevenlabs.io/brand",
-        "checked": "2026-12-12"
-      },
       "role": "seslendirir"
     },
     {
