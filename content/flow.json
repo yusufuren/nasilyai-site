@@ -1388,6 +1388,12 @@
             "tool": "claude",
             "plan": "pro"
           },
+          "tutorial": {
+            "url": "https://youtu.be/RRNdMPhXMh0",
+            "length": "2:01",
+            "checked": "2026-12-17",
+            "thumb": "content/media/oyun-egitim.jpg"
+          },
           "example": {
             "url": "",
             "kind": "",
