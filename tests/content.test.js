@@ -124,6 +124,9 @@ test("eğitim videosu: yalnızca https kabul edilir, Faceless ücretsiz kartınd
   assert.ok(fl.tutorial && /^https:\/\//.test(fl.tutorial.url) && fl.tutorial.checked);
   const flow = read("flow.json"); flow.intents[0].cards[0].tutorial = { url: "javascript:alert(1)" };
   assert.strictEqual(normalize(read("tools.json"), flow).intents[0].cards[0].tutorial, null);
+  const f2 = read("flow.json"); f2.intents[0].cards[0].tutorial.thumb = "https://evil.example/x.jpg";
+  assert.strictEqual(normalize(read("tools.json"), f2).intents[0].cards[0].tutorial.thumb, "");
+  assert.ok(require("fs").existsSync(require("path").join(__dirname, "..", fl.tutorial.thumb)));
   const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   assert.ok(html.indexOf('class="tut"') > 0 && html.indexOf('class="tut"') < html.indexOf("<ol>${c.steps"), "eğitim düğmesi adımlardan önce olmalı");
 });
