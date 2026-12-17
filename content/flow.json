@@ -1377,10 +1377,10 @@
               "how": "Oyun sağ tarafta açılır; zor, yavaş ya da renksiz gelen yeri söyle, düzeltsin."
             },
             {
-              "tool": "claude",
+              "tool": "itchio",
               "plan": "free",
-              "text": "Linkini al, gönder",
-              "how": "“Yayınla / Paylaş” ile link oluştur, arkadaşına gönder."
+              "text": "itch.io'ya koy, linki gönder",
+              "how": "Ücretsiz Claude oyunu linkle paylaştırmıyor. “Dışa aktar” ile oyunu aç, Cmd+S ile “Sayfa Kaynağı” olarak kaydet. itch.io'da yeni proje aç, türü HTML seç, dosyayı yükle, yapay zekâ sorusuna “Evet” de. Herkese açık yapınca oyunun linki hazır."
             }
           ],
           "upgrade": {
