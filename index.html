@@ -112,6 +112,7 @@ li.ok .ac{text-decoration:line-through;color:var(--mute)}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center}
 details .card{opacity:.8}
+.others{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}.others h2{margin:0 0 4px;font-size:20px}.others h2 span{display:inline-block;margin-left:6px;padding:0 9px;border-radius:20px;background:var(--card2);color:var(--acc);font-size:14px;vertical-align:middle}.others>p{margin:0 0 10px;color:var(--mute);font-size:14px}
 .note{margin-top:22px;font-size:12px;color:var(--mute);line-height:1.6}
 .restart{margin-top:16px;width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
 .restart:hover,.restart:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
@@ -461,7 +462,7 @@ function results() {
     ${mineHtml()}
     ${it.notice ? `<p class="notice">${esc(it.notice)}</p>` : ""}
     <div class="cards">${main.map((x, i) => cardHtml(x.c, i, true)).join("")}</div>
-    ${rest.length ? `<details ${main.length ? "" : "open"}><summary>Diğer seçenekler (${rest.length})</summary><div class="cards">${rest.map(x => cardHtml(x.c, 0, false, tag(x))).join("")}</div></details>` : ""}
+    ${rest.length ? `<section class="others"><h2>Başka yollar <span>${rest.length}</span></h2><p>Bütçen ya da durumun değişirse bu yollara da bakabilirsin.</p><div class="cards">${rest.map(x => cardHtml(x.c, 0, false, tag(x))).join("")}</div></section>` : ""}
     <p class="sub" style="margin-top:14px">Kazanç garantisi yok; amaç ilk işini bugün çıkarman.</p>
     <button class="restart" data-restart>Baştan başla</button>`;
 }
