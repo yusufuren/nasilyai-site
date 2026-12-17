@@ -27,7 +27,7 @@
         fits: c.fits || [],
         steps: (c.steps || []).map(s => [s.tool, s.plan, s.text || "", s.how || ""]),
         example: c.example && /^https:\/\//.test(c.example.url || "") ? { url: c.example.url, kind: c.example.kind || "", owner: c.example.owner || "", checked: c.example.checked || "" } : null,
-        tutorial: c.tutorial && /^https:\/\//.test(c.tutorial.url || "") ? { url: c.tutorial.url, length: c.tutorial.length || "", checked: c.tutorial.checked || "" } : null,
+        tutorial: c.tutorial && /^https:\/\//.test(c.tutorial.url || "") ? { url: c.tutorial.url, length: c.tutorial.length || "", checked: c.tutorial.checked || "", thumb: /^content\/media\/[\w.-]+\.(jpg|png|webp)$/.test(c.tutorial.thumb || "") ? c.tutorial.thumb : "" } : null,
         upgrade: c.upgrade && c.upgrade.tool ? { when: c.upgrade.when || "", tool: c.upgrade.tool, plan: c.upgrade.plan || "" } : null
       }))
     }));
