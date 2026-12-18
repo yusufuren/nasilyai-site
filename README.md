@@ -11,4 +11,4 @@ Site kişisel veri toplamaz; çerez, form, hesap veya analitik yoktur. Fiyatlar 
 
 ## Alan adı
 
-Site `nasilyai.com` alan adından yayınlanır (kök dizindeki `CNAME` dosyası). DNS'te `@` için GitHub Pages'in dört A kaydı (185.199.108–111.153) ve `www` için `yusufuren.github.io` CNAME kaydı bulunur. Eski `yusufuren.github.io/nasilyai-site/` adresi GitHub tarafından yeni alan adına yönlendirilir.
+Site `nasilyai.com` alan adından yayınlanır (kök dizindeki `CNAME` dosyası). DNS'te `@` için GitHub Pages'in dört A kaydı (185.199.108–111.153) ve `www` için `yusufuren.github.io` CNAME kaydı bulunur. Eski `yusufuren.github.io/nasilyai-site/` adresi GitHub tarafından yeni alan adına yönlendirilir. Site arama motorlarına açıktır (`robots.txt`, `sitemap.xml`).
