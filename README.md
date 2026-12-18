@@ -8,3 +8,7 @@ Mobil öncelikli, Türkçe bir AI araç öneri sihirbazı. Statik site: `index.h
 - Kontrol: `node --test tests/`
 
 Site kişisel veri toplamaz; çerez, form, hesap veya analitik yoktur. Fiyatlar sağlayıcıların resmî sayfalarından tarihli alınır; satın almadan önce sağlayıcı sayfasını kontrol edin.
+
+## Alan adı
+
+Site `nasilyai.com` alan adından yayınlanır (kök dizindeki `CNAME` dosyası). DNS'te `@` için GitHub Pages'in dört A kaydı (185.199.108–111.153) ve `www` için `yusufuren.github.io` CNAME kaydı bulunur. Eski `yusufuren.github.io/nasilyai-site/` adresi GitHub tarafından yeni alan adına yönlendirilir.
