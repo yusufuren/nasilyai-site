@@ -134,3 +134,11 @@ test("eğitim videosu: yalnızca https kabul edilir, Faceless ücretsiz kartınd
 test("ElevenLabs ücretsiz plan notu atıf şartını söylüyor", () => {
   assert.match(D.tools.elevenlabs.plans.free.note, /elevenlabs\.io/);
 });
+
+test("yasal alt bilgi: iletişim, gizlilik ve telif bölümleri var, Google Fonts'a istek yok", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.includes("mailto:nasilyaiofficial@gmail.com"));
+  for (const t of ["Nasıl para kazanıyoruz?", "Gizlilik", "İçerik, yapay zekâ ve telif", "İletişim"]) assert.ok(html.includes(`<summary>${t}</summary>`), t);
+  assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(html));
+  for (const f of ["inter-latin", "inter-latin-ext", "manrope-latin", "manrope-latin-ext"]) assert.ok(fs.existsSync(path.join(__dirname, "../fonts", f + ".woff2")), f);
+});

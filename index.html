@@ -6,9 +6,12 @@
 <meta name="description" content="İstediğin işi anlat, sana uygun AI yolunu bul. Faceless video, altyazı, oyun ve dijital ürün için araç sırası, fiyat ve adım adım eğitim.">
 <link rel="canonical" href="https://nasilyai.com/">
 <title>Nasıl YAI? prototip</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* Yazı tipleri sitede barındırılır (SIL OFL 1.1, fonts/ klasörü); Google'a istek gitmez. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{--bg:#191715;--card:#221f1c;--card2:#2a2420;--line:#38312b;--ink:#f3eee6;--mute:#b4a89d;--acc:#f2763c;--acc2:#ff9866;--ok:#9cc59a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -205,13 +208,24 @@ li.ok .how .tick{background:#22301f}
   <main id="app" aria-live="polite"></main>
   <p class="note">Fiyatlar uygulamaların kendi sitelerindeki fiyatlardır; dolar fiyatları vergi hariçtir, TL yazanlar Türkiye fiyatıdır. Türkiye'de ödeme ekranında tutar farklı çıkabilir; üye olmadan önce son fiyata bak. Bazı araç adlarının yanındaki logolar ilgili şirketlerin markasıdır; yalnızca aracı tanıtmak için kullanılır, ortaklık veya onay anlamına gelmez. <span id="adnote">Bu sayfada reklam veya komisyonlu link yok.</span> <a href="#seffaflik">Nasıl para kazanıyoruz?</a></p>
   <footer class="legal" id="seffaflik">
+    <p id="adline" hidden>Bazı araç bağlantıları “Reklam” etiketlidir; bunlardan ücretli plan alınırsa komisyon kazanabiliriz. Bu, öneri sırasını ve senin ödediğin fiyatı değiştirmez.</p>
     <details><summary>Nasıl para kazanıyoruz?</summary>
       <p><span id="earnnow">Şu an hiçbir bağlantıdan komisyon almıyoruz; ileride bazı araçların ortaklık (affiliate) programlarına katılabiliriz.</span> Komisyonlu bir bağlantının hemen önünde, tıklamadan önce “Reklam · Marka adı” etiketi görürsün. O bağlantıdan ücretli plan alırsan araç şirketi bize komisyon öder; senin ödediğin fiyat değişmez.</p>
       <p>Öneri sırası yalnızca seçtiğin işe, durumuna ve bütçene göre belirlenir. Komisyon bu sırayı değiştirmez; ücretsiz yol işini görüyorsa onu da gösteririz. Sponsorlu içerik olursa ayrıca “Reklam” diye işaretlenir.</p>
     </details>
     <details><summary>Gizlilik</summary>
       <p>Bu site form, hesap, çerez veya ziyaretçi ölçümü (analitik) kullanmaz; senden kişisel bilgi istemez. “Bu adımı yaptım” işaretlerin yalnızca kendi tarayıcında saklanır, bize gönderilmez; tarayıcı verilerini silince kaybolur.</p>
-      <p>Site GitHub Pages üzerinde barındırılır ve yazı tipleri Google Fonts’tan yüklenir; bu hizmetler sayfayı sana ulaştırırken teknik olarak IP adresini görebilir. Bir araç bağlantısına tıkladığında o şirketin sitesine geçersin; oradaki çerez ve gizlilik kuralları o şirkete aittir.</p>
+      <p>Site GitHub Pages (GitHub Inc., ABD) üzerinde barındırılır; yazı tipleri dahil tüm dosyalar oradan gelir. GitHub, sayfayı sana ulaştırırken güvenlik amacıyla IP adresi gibi teknik kayıtları kendi kurallarına göre tutabilir; biz bu kayıtlara erişmiyor ve kullanmıyoruz.</p>
+      <p>Bir araç bağlantısına ya da YouTube'daki eğitim videosuna tıkladığında o şirketin sitesine geçersin; oradaki çerez ve gizlilik kuralları o şirkete aittir. “Reklam” etiketli bağlantılar, satışın bize yazılabilmesi için araç şirketinin takip adresinden geçer.</p>
+      <p>Bize e-posta yazarsan adresini ve mesajını yalnızca sana cevap vermek için kullanırız, başkasıyla paylaşmayız; silinmesini istersen yine e-postayla iletebilirsin. Kişisel verilerinle ilgili KVKK kapsamındaki taleplerini aşağıdaki adrese gönderebilirsin.</p>
+    </details>
+    <details><summary>İçerik, yapay zekâ ve telif</summary>
+      <p>Sitedeki metinler ve eğitim videoları Nasıl YAI? tarafından hazırlanır. Videolarda kendi ekran kayıtlarımızı kullanırız; seslendirmeler yapay zekâ sesidir ve bazı görseller ile örnek videolar yapay zekâ araçlarıyla üretilmiştir. Örneklerdeki hazır klipler, kullanılan uygulamanın kütüphanesinden kendi lisans koşullarıyla alınır.</p>
+      <p>Araç adları ve logolar sahiplerinin markasıdır. Bir içeriğin sana ait olduğunu düşünüyorsan e-postayla yaz, inceleyip gerekirse kaldırırız.</p>
+    </details>
+    <details><summary>İletişim</summary>
+      <p>Nasıl YAI? · E-posta: <a href="mailto:nasilyaiofficial@gmail.com">nasilyaiofficial@gmail.com</a> · Instagram: <a href="https://www.instagram.com/nasilyaiofficial/" target="_blank" rel="noopener noreferrer">@nasilyaiofficial</a></p>
+      <p>Öneri, hata bildirimi, telif ve kişisel veri talepleri için bu adrese yazabilirsin. Bu sitedeki bilgiler genel rehberdir; hukuki, mali veya yatırım tavsiyesi değildir.</p>
     </details>
   </footer>
 </div>
@@ -222,7 +236,7 @@ const app = document.getElementById("app");
 let D;
 try { D = window.NY2_INLINE || await NY2Content.load(""); }
 catch (e) { app.innerHTML = `<p class="sub">İçerik yüklenemedi. Sayfayı bir sunucu üzerinden aç (ör. <code>python3 -m http.server</code>); dosyayı çift tıklayarak açınca tarayıcı içerik dosyalarını okumaz.</p>`; console.error(e); return; }
-if (Object.values(D.tools).some(t => t.aff)) { const n = document.getElementById("adnote"); if (n) n.textContent = "“Reklam” etiketli bağlantılardan komisyon kazanabiliriz; bu, öneri sırasını değiştirmez."; const e = document.getElementById("earnnow"); if (e) e.textContent = "Bazı araç bağlantıları komisyonludur ve “Reklam” etiketiyle işaretlidir."; }
+if (Object.values(D.tools).some(t => t.aff)) { const n = document.getElementById("adnote"); if (n) n.textContent = "“Reklam” etiketli bağlantılardan komisyon kazanabiliriz; bu, öneri sırasını değiştirmez."; const e = document.getElementById("earnnow"); if (e) e.textContent = "Bazı araç bağlantıları komisyonludur ve “Reklam” etiketiyle işaretlidir."; const l = document.getElementById("adline"); if (l) l.hidden = false; }
 const problems = NY2Content.check(D); if (problems.length) console.warn("İçerik uyarıları:", problems);
 const NOPLAN = { label: "?", price: null, checked: null, note: "" };
 const toolOf = t => D.tools[t] || { name: t || "?", url: "#", credits: false, plans: {} };
