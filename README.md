@@ -7,7 +7,7 @@ Mobil öncelikli, Türkçe bir AI araç öneri sihirbazı. Statik site: `index.h
 - Yerelde açmak: `python3 -m http.server 8765` → http://127.0.0.1:8765/
 - Kontrol: `node --test tests/*.js`
 
-Site kişisel veri toplamaz; çerez, form, hesap veya analitik yoktur. Yazı tipleri (Inter, Manrope; SIL OFL 1.1) `fonts/` klasöründe barındırılır, Google Fonts'a istek gitmez. Sayfa altında reklam/komisyon, gizlilik, içerik-telif ve iletişim bölümleri vardır. `tools.json` içindeki plan `url` alanı doluysa bağlantı o plana özel adrese gider: ücretsiz adım aracı, ücretli plan fiyat sayfasını açar. Fiyatlar sağlayıcıların resmî sayfalarından tarihli alınır; satın almadan önce sağlayıcı sayfasını kontrol edin.
+Site kişisel veri toplamaz; çerez ve hesap yoktur. Çerezsiz GoatCounter sayacı ziyareti, sonuç ekranını ve araç/video tıklamasını sayar (`kaynak/olay` adıyla; kaynak `?k=` değeridir). Yazı tipleri (Inter, Manrope; SIL OFL 1.1) `fonts/` klasöründe barındırılır, Google Fonts'a istek gitmez. Sayfa altında reklam/komisyon, gizlilik, içerik-telif ve iletişim bölümleri vardır. `tools.json` içindeki plan `url` alanı doluysa bağlantı o plana özel adrese gider: ücretsiz adım aracı, ücretli plan fiyat sayfasını açar. Fiyatlar sağlayıcıların resmî sayfalarından tarihli alınır; satın almadan önce sağlayıcı sayfasını kontrol edin.
 
 ## Alan adı
 

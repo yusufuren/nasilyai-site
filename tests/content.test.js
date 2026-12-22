@@ -177,3 +177,11 @@ test("Türkiye'de TL satan araçlarda resmî TL fiyatı ve kontrol tarihi var", 
   assert.strictEqual(D.tools.capcut.plans.pro.local, "399,99 TL");
   for (const p of [D.tools.canva.plans.pro, D.tools.suno.plans.pro, D.tools.capcut.plans.pro]) assert.ok(p.checked);
 });
+
+test("sayaç: araç bazında sayar, yalnızca canlı adreste çalışır, gizlilik metni anlatır", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.includes('location.hostname !== "nasilyai.com"'));
+  assert.ok(html.includes('data-count="arac/${esc(tool.id)}/'));
+  assert.ok(html.includes("GoatCounter hizmeti") && !html.includes("ziyaretçi ölçümü (analitik) kullanmaz"));
+  for (const [id, t] of Object.entries(D.tools)) assert.strictEqual(t.id, id);
+});
