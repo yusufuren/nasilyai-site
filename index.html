@@ -26,6 +26,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:4px
 .hook em{font-style:normal;color:var(--acc)}
 .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
 body.in .hook,body.in .wrap>.sub{display:none}
+/* 2. ve 3. soru ekranı: 22 Aralık öncesi görünümün aynısı */
+body.in:not(.res){--bg:#191715;--card:#221f1c;--card2:#2a2420;--line:#38312b;--ink:#f3eee6;--mute:#b4a89d;--acc2:#ff9866}body.in:not(.res) .gls{display:none}
 
 /* ilerleme */
 .stepper{display:flex;align-items:center;gap:6px;margin:10px 0 4px}
@@ -266,7 +268,7 @@ ol>li.ok:not(:last-child)::before{background:var(--ok)}.num{border-radius:50%;ba
 <body>
 <div class="wrap">
   <header><div class="logo">Nasıl <span>YAI?</span></div><div class="tag">Deneme sürümü</div></header>
-  <p class="hook">Video mu, oyun mu? İlkini birlikte yapalım.</p>
+  <p class="hook">Yapay zekâyla ne yapmak istiyorsun? İlkini birlikte yapalım.</p>
   <p class="sub">Nereden başlayacağını bilmiyorsan birini seç. Hangi siteyi açacağını, ne yazacağını ve karşına ne çıkacağını sırayla gösterelim.</p>
   <main id="app" aria-live="polite"></main>
   <p class="note">Fiyatlar uygulamaların kendi sitelerindeki fiyatlardır; dolar fiyatları vergi hariçtir, TL yazanlar Türkiye fiyatıdır. Türkiye'de ödeme ekranında tutar farklı çıkabilir; üye olmadan önce son fiyata bak. Bazı araç adlarının yanındaki logolar ilgili şirketlerin markasıdır; yalnızca aracı tanıtmak için kullanılır, ortaklık veya onay anlamına gelmez. <span id="adnote">Bu sayfada reklam veya komisyonlu link yok.</span> <a href="#seffaflik">Nasıl para kazanıyoruz?</a></p>
