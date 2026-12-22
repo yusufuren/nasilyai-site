@@ -25,13 +25,13 @@
       cards: (i.cards || []).map(c => ({
         ...c,
         fits: c.fits || [],
-        steps: (c.steps || []).map(s => [s.tool, s.plan, s.text || "", s.how || "", { copy: s.copy || "", see: s.see || "", stuck: s.stuck || "" }]),
+        steps: (c.steps || []).map(s => [s.tool, s.plan, s.text || "", s.how || ""]),
         example: c.example && /^https:\/\//.test(c.example.url || "") ? { url: c.example.url, kind: c.example.kind || "", owner: c.example.owner || "", checked: c.example.checked || "" } : null,
         tutorial: c.tutorial && /^https:\/\//.test(c.tutorial.url || "") ? { url: c.tutorial.url, length: c.tutorial.length || "", checked: c.tutorial.checked || "", thumb: /^content\/media\/[\w.-]+\.(jpg|png|webp)$/.test(c.tutorial.thumb || "") ? c.tutorial.thumb : "" } : null,
         upgrade: c.upgrade && c.upgrade.tool ? { when: c.upgrade.when || "", tool: c.upgrade.tool, plan: c.upgrade.plan || "" } : null
       }))
     }));
-    return { tools, presets: flow.presets || [], budgets, intents, glossary: (flow.glossary || []).filter(g => g && g.term && g.text) };
+    return { tools, presets: flow.presets || [], budgets, intents };
   }
 
   function check(D) {
