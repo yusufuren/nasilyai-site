@@ -12,9 +12,10 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root{--bg:#191715;--card:#221f1c;--card2:#2a2420;--line:#38312b;--ink:#f3eee6;--mute:#b4a89d;--acc:#f2763c;--acc2:#ff9866;--ok:#9cc59a}
+:root{--bg:#171513;--card:#26221e;--card2:#302a25;--in:#1d1a17;--field:#141210;--nt:#2c241e;--line:#463d35;--ink:#f6f0e7;--ink2:#ddd3c8;--mute:#b9ada1;--acc:#f2763c;--acc2:#ffa273;--link:#ffa273;--ok:#9cc59a;--okbg:#22301f;--warn:#e3b27a}
+:root[data-zemin=krem]{color-scheme:light;--bg:#f3e9db;--card:#fffaf2;--card2:#f6ecdf;--in:#f8f0e5;--field:#f3e9db;--nt:#f8e6d6;--line:#d8c7b1;--ink:#241d18;--ink2:#3d332b;--mute:#6a5c50;--acc:#f2763c;--acc2:#a33e0d;--link:#a33e0d;--ok:#2f6b3a;--okbg:#e3efdd;--warn:#87500f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;color:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
@@ -24,7 +25,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:4px
 .hook{margin:4px 0 2px;font:700 19px/1.2 Manrope,sans-serif;letter-spacing:-.02em}
 .hook em{font-style:normal;color:var(--acc)}
 .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
-body.res .hook,body.res .wrap>.sub{display:none}
+body.in .hook,body.in .wrap>.sub{display:none}
 
 /* ilerleme */
 .stepper{display:flex;align-items:center;gap:6px;margin:10px 0 4px}
@@ -51,13 +52,13 @@ h2{font:800 24px/1.15 Manrope,sans-serif;margin:8px 0 14px;letter-spacing:-.02em
 .emo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;line-height:1}
 .tile b{font:700 15px/1.25 Manrope,sans-serif}
 .tile small{color:var(--mute);font-size:12px;line-height:1.35}
-.c0 .emo{background:#3b2921}.c1 .emo{background:#2c3324}.c2 .emo{background:#26303a}.c3 .emo{background:#352838}.c4 .emo{background:#3a3222}.c5 .emo{background:#23332f}
+.c0 .emo{background:var(--in)}.c1 .emo{background:var(--in)}.c2 .emo{background:var(--in)}.c3 .emo{background:var(--in)}.c4 .emo{background:var(--in)}.c5 .emo{background:var(--in)}
 
 /* liste seçenekleri */
 .opts{display:grid;gap:10px}
 .opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-align:left;cursor:pointer;transition:transform .15s,border-color .15s}
 .opt:hover,.opt:focus-visible{border-color:var(--acc);outline:none;transform:translateY(-2px)}
-.opt .emo{width:46px;height:46px;font-size:24px;flex:none;background:#3b2921}
+.opt .emo{width:46px;height:46px;font-size:24px;flex:none;background:var(--in)}
 .opt b{display:block;font-weight:600}.opt small{color:var(--mute);font-size:13px}
 .picked{border-color:var(--acc)!important;background:var(--card2);animation:pop .25s ease}
 .picked::after{content:"✓";position:absolute;top:8px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#211714;display:grid;place-items:center;font-size:13px;font-weight:800}
@@ -74,7 +75,7 @@ h2{font:800 24px/1.15 Manrope,sans-serif;margin:8px 0 14px;letter-spacing:-.02em
 @media(min-width:700px){.prow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));overflow:visible}.pre{flex:none}}
 
 /* sonuç */
-.party{position:relative;overflow:hidden;margin:4px 0 14px;padding:18px 16px;border-radius:20px;background:linear-gradient(140deg,#3a2419,#2a211c 60%);border:1px solid #5a3a28;text-align:center}
+.party{position:relative;overflow:hidden;margin:4px 0 14px;padding:18px 16px;border-radius:20px;background:linear-gradient(140deg,#3a2419,var(--nt) 60%);border:1px solid #5a3a28;text-align:center}
 .party .big{font-size:40px;line-height:1}
 .party h2{margin:6px 0 2px}
 .party p{margin:0;color:var(--mute);font-size:14px}
@@ -82,7 +83,7 @@ h2{font:800 24px/1.15 Manrope,sans-serif;margin:8px 0 14px;letter-spacing:-.02em
 @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(160px) rotate(540deg)}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mute);background:none;cursor:pointer;min-height:36px}
-.notice{margin:0 0 14px;padding:12px 14px;border-left:3px solid var(--acc);background:#2a211c;border-radius:0 12px 12px 0;font-size:14px;color:#e8dccf}
+.notice{margin:0 0 14px;padding:12px 14px;border-left:3px solid var(--acc);background:var(--nt);border-radius:0 12px 12px 0;font-size:14px;color:var(--ink2)}
 .cards{display:grid;gap:14px}
 .card{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:16px;transition:border-color .3s}
 .card.top{border-color:#6b432c}
@@ -102,16 +103,16 @@ h2{font:800 24px/1.15 Manrope,sans-serif;margin:8px 0 14px;letter-spacing:-.02em
 .meter{display:flex;align-items:center;gap:8px;margin:12px 0 8px;font-size:12px;color:var(--mute)}
 .meter .track{height:6px}
 ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-li{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;padding:10px;border-radius:14px;background:#1e1b19}
+li{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;padding:10px;border-radius:14px;background:var(--in)}
 .tick{width:32px;height:32px;border-radius:10px;border:2px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mute);transition:all .2s}
 .tick:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 li.ok .tick{background:var(--ok);border-color:var(--ok);color:#1b2a1b}
 li.ok .ac{text-decoration:line-through;color:var(--mute)}
 .tl{font-weight:600;font-size:14px}.tl a{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
 .pl{display:block;font-size:12px;color:var(--mute)}
-.ac{font-size:14px;color:#e4dad0;margin-top:2px}
-.warn{color:#e3b27a}
-.trophy{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:#22301f;color:#cfe8cb;font-size:14px;font-weight:600}
+.ac{font-size:14px;color:var(--ink2);margin-top:2px}
+.warn{color:var(--warn)}
+.trophy{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--okbg);color:var(--ok);font-size:14px;font-weight:600}
 .card.won .trophy{display:block;animation:pop .4s ease}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center}
@@ -124,20 +125,20 @@ details .card{opacity:.8}
 /* işini anlat */
 .ask{margin:0 0 16px;padding:14px;border:1px solid #5a3a28;border-radius:18px;background:linear-gradient(150deg,#2c2420,#251f1b)}
 .ask label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
-.ask textarea{width:100%;min-height:76px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#1b1816;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;resize:vertical}
+.ask textarea{width:100%;min-height:76px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;resize:vertical}
 .ask textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 .askrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
 .askrow small{color:var(--mute);font-size:12px;flex:1 1 200px}
 .go{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:#211714;font:700 15px Manrope,sans-serif;cursor:pointer}
 .go[disabled]{opacity:.6;cursor:wait}
-.askmsg{margin:8px 0 0;font-size:13px;color:#e3b27a}
+.askmsg{margin:8px 0 0;font-size:13px;color:var(--warn)}
 .or2{margin:4px 0 10px;color:var(--mute);font-size:13px}
 .mine{margin:0 0 14px;padding:14px;border-radius:18px;border:1px solid var(--acc);background:#251d18}
 .mine h3{font:700 17px Manrope,sans-serif;margin:0 0 6px}
-.mine p{margin:0 0 10px;font-size:14px;color:#e4dad0}
-.mine pre{white-space:pre-wrap;margin:0 0 8px;padding:12px;border-radius:12px;background:#1b1816;border:1px solid var(--line);font:14px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+.mine p{margin:0 0 10px;font-size:14px;color:var(--ink2)}
+.mine pre{white-space:pre-wrap;margin:0 0 8px;padding:12px;border-radius:12px;background:var(--field);border:1px solid var(--line);font:14px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
 .mine .copy{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--acc);background:none;color:var(--acc);font-weight:600;cursor:pointer}
-.mine ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:#e4dad0}
+.mine ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--ink2)}
 .mine .ai{display:block;margin-top:10px;font-size:12px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .up{margin-top:10px;border:1px dashed rgba(242,118,60,.45);border-radius:12px;padding:8px 12px;font-size:13px}
@@ -150,7 +151,7 @@ details .card{opacity:.8}
 /* iş ızgarası: mobilde 2, geniş ekranda 3 sütun */
 .jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px 4px 2px}
 @media(min-width:620px){.jobs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
-.job{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:112px;padding:11px 12px;border:1px solid var(--line);border-radius:16px;background:#1e1b19;color:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.job{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:112px;padding:11px 12px;border:1px solid var(--line);border-radius:16px;background:var(--in);color:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
 .job:hover,.job:focus-visible{border-color:var(--acc);background:var(--card2);outline:none;transform:translateY(-2px)}
 .job .emo{width:40px;height:40px;font-size:22px;flex:none;border-radius:13px}
 .job b{font:700 14.5px/1.25 Manrope,sans-serif;hyphens:auto;overflow-wrap:anywhere}
@@ -169,13 +170,13 @@ details.sd summary::-webkit-details-marker{display:none}
 details.sd summary .ac{margin:0;font-weight:600;font-size:14.5px}
 details.sd summary .ac::after{content:" ▾";color:var(--acc);font-size:12px}
 details.sd[open] summary .ac::after{content:" ▴"}
-.paid{font-style:normal;color:#e3b27a}
-.how{margin-top:6px;font-size:13.5px;color:#d9cfc5}.how p{margin:0 0 6px}
+.paid{font-style:normal;color:var(--warn)}
+.how{margin-top:6px;font-size:13.5px;color:var(--ink2)}.how p{margin:0 0 6px}
 .how .open{display:inline-block;margin-top:2px;color:var(--acc2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .ex{display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:#2a2420;color:var(--ink);font-weight:600}
 .ex small{color:var(--mute);font-weight:400}
 .tut{display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:8px;border-radius:12px;text-decoration:none;color:var(--ink);background:var(--card2);border:1px solid var(--line);transition:border-color .2s,background .2s}
-.tut:hover,.tut:focus-visible{border-color:var(--acc);background:#30281f}
+.tut:hover,.tut:focus-visible{border-color:var(--acc);background:var(--card2)}
 .tut .th{display:block;position:relative;flex:none;width:112px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#2a2420,#3a2a20)}
 .tut .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tut .pl{display:grid;place-items:center;position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--acc);box-shadow:0 2px 8px rgba(0,0,0,.5)}
@@ -192,21 +193,84 @@ details.askd[open]>summary{margin-bottom:8px}
 .legal details{border:0;padding:0;margin:0 0 6px}
 .legal summary{cursor:pointer;color:var(--ink);font-weight:600;padding:6px 0;min-height:32px}
 .legal p{margin:0 0 8px}
-.ad{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:6px;background:#3a3222;color:#e3b27a;font-size:11px;font-weight:700;text-decoration:none}
+.ad{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:6px;background:#3a3222;color:var(--warn);font-size:11px;font-weight:700;text-decoration:none}
 .how .open a{color:var(--acc2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .num{width:32px;height:32px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mute)}
 li.ok .num{background:var(--ok);border-color:var(--ok);color:#1b2a1b}
 .how .tick{display:block;width:auto;height:auto;min-height:44px;margin-top:10px;padding:8px 14px;border-radius:12px;border:1px solid var(--ok);color:var(--ok);font-size:14px;font-weight:700;background:none}
-li.ok .how .tick{background:#22301f}
+li.ok .how .tick{background:var(--okbg)}
+/* yeni başlayan: ilk deneme kartı, adım ayrıntısı, sözlük */
+.start{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:16px;border:1px solid var(--acc);border-radius:20px;background:linear-gradient(140deg,#3a2419,var(--nt) 70%);text-align:left;cursor:pointer}
+.start:hover,.start:focus-visible{background:#3a2419;outline:2px solid var(--acc);outline-offset:2px}
+.start .emo{flex:none;background:#191715}.start b{display:block;font:700 17px/1.25 Manrope,sans-serif}.start small{color:var(--ink2);font-size:14px}.start .ra{margin-left:auto;color:var(--acc);font-size:20px}
+.job small.d{color:var(--mute);font-size:13px;line-height:1.35}
+.before{margin:12px 0 0!important;padding:10px 12px;border-radius:12px;background:var(--in);color:var(--ink2)!important}.before b{color:var(--ink)}
+.cp{margin:4px 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--field);overflow:hidden}
+.cp p{margin:0;padding:11px 12px;color:var(--ink);font-size:14.5px;line-height:1.5}
+.cp button{width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:var(--card2);color:var(--acc2);font-weight:700;font-size:14px;cursor:pointer}
+.how .see b{color:var(--ok)}.how .stuck b{color:var(--warn)}
+details.stp{margin:10px 0 0;padding:0;border:0}details.stp>summary{color:var(--acc2);font-weight:600;font-size:14px}
+.gls dl{margin:0}.gls dt{color:var(--ink);font-weight:600;margin-top:8px}.gls dd{margin:0 0 4px}
+
+/* sade düzen: turuncu dolgu yalnızca basılacak ana düğmede */
+.logo span{color:var(--acc)}:root[data-zemin=krem] .logo span{color:var(--acc2)}
+.hook{font-size:33px;line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:10px 0 6px}.sub{font-size:16px;color:var(--ink2);margin-bottom:18px}
+.big3{display:grid;gap:12px}
+.bigj{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:14px;width:100%;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-align:left;cursor:pointer}
+.bigj:hover,.bigj:focus-visible{border-color:var(--acc);outline:2px solid var(--acc)}
+.bigj img{width:104px;height:104px;border-radius:12px;object-fit:cover;display:block}
+.bigj b{display:block;font:700 18px/1.2 Manrope,sans-serif;margin-bottom:4px}.bigj small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.cred{margin:8px 2px 16px;font-size:13px;color:var(--mute)}
+.moreb{width:100%;min-height:52px;border:1px solid var(--line);border-radius:16px;background:none;color:var(--ink);font:600 16px Manrope,sans-serif;cursor:pointer}
+.rows{margin-top:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.row{display:block;width:100%;min-height:56px;padding:10px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.row:last-child{border:0}.row:hover,.row:focus-visible{background:var(--card2);outline:none}.row b{display:block;font-weight:600}.row small{color:var(--mute);font-size:13.5px}
+.qn{margin:14px 0 2px;color:var(--mute);font-size:14px}
+.opt .emo{display:none}.opt{min-height:64px;background:var(--card)}
+.sum{margin:12px 0 6px;color:var(--mute);font-size:14px}.sum button{border:0;background:none;min-height:44px;padding:0;color:var(--mute);cursor:pointer}
+.card.top.first{border-color:var(--line)}.card h3{font-size:24px;margin-top:2px}.card>p{font-size:16px;color:var(--ink2)}
+.price b{font-size:18px}.before{background:none!important;padding:0!important}
+.meter .track b{background:var(--ok)}
+li{background:var(--in)}details.sd summary .ac{font-size:16px}details.sd summary .ac::after{color:var(--mute)}.how{font-size:15.5px}.cp p{font-size:15.5px}
+.cp button{color:var(--ink)}
+.how .open a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--acc);color:#211714;font-weight:700;text-decoration:none}.how .open{display:block;margin-top:12px;text-decoration:none}.how .open .ad{margin:0 0 6px}
+.ad{background:var(--nt);border:1px solid var(--warn);color:var(--warn)}
+.up{border:1px solid var(--line)}.up summary{color:var(--ink)}
+.oth{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}.oth>details{margin:0;padding:0;border:0;border-bottom:1px solid var(--line)}.oth>details:last-child{border:0}
+.oth>details>summary{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 16px;color:var(--ink);list-style:none}.oth>details>summary::-webkit-details-marker{display:none}.oth summary b{font-weight:600}.oth summary span{color:var(--ink2)}.oth summary small{grid-column:1/-1;color:var(--mute);font-size:13.5px}
+.oth .card{border:0;border-radius:0;opacity:1}.oth details .card>h3{display:none}
+.others h2 span{display:none}.notice{border-left-color:var(--warn)}
+/* ilk ekran afişleri: gerçek görüntü, üstünde iş adı */
+.big3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bigj{position:relative;display:block;padding:0;overflow:hidden;aspect-ratio:1/1.12;border:0;background:#111;isolation:isolate}
+.bigj:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.bigj img,.bigj video{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:cover;object-position:50% 100%;transition:transform .5s}
+.bigj:hover video,.bigj:hover img{transform:scale(1.04)}
+.bigj::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,12,10,.86),rgba(15,12,10,.5) 42%,rgba(15,12,10,0) 72%)}
+.bigj>span{position:absolute;z-index:2;left:14px;right:14px;top:13px;color:#fff}
+.bigj b{font:800 17px/1.15 Manrope,sans-serif;letter-spacing:-.01em;margin-bottom:5px}.bigj:first-child b{font-size:25px;letter-spacing:-.03em}
+.bigj small{color:#eee4d8;font-size:13px;line-height:1.35}.bigj:first-child small{font-size:15px;max-width:30ch}
+.bigj:first-child::after{content:"→";position:absolute;z-index:2;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#211714;font-size:21px;font-weight:700}
+.bigj.picked{animation:none;outline:3px solid var(--acc)}
+.shot{position:relative;margin:4px 0 14px;border-radius:18px;overflow:hidden;aspect-ratio:16/8;background:#111}
+.shot img,.shot video{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+.shot span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;color:#fff;font:700 16px/1.25 Manrope,sans-serif;background:linear-gradient(0deg,rgba(15,12,10,.85),transparent)}
+.card .how p{color:var(--ink2)}.card .how .stuck,.card .how .see{color:var(--ink2)}.bigj:not(:first-child) b::after{content:" →"}
+/* rota çizgisi: adımları birbirine bağlar */
+ol{gap:0}ol>li{position:relative;background:none;padding:12px 0;border-radius:0}
+ol>li:not(:last-child)::before{content:"";position:absolute;left:15px;top:46px;bottom:-10px;width:2px;background:repeating-linear-gradient(180deg,var(--line) 0 6px,transparent 6px 11px)}
+ol>li.ok:not(:last-child)::before{background:var(--ok)}.num{border-radius:50%;background:var(--card);color:var(--ink)}
+@media(min-width:620px){.big3{grid-template-columns:1fr 1fr 1fr}.bigj,.bigj:first-child{grid-column:auto;aspect-ratio:1/1.1}.bigj:first-child b{font-size:17px;letter-spacing:-.01em}.bigj:first-child small{font-size:13px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header><div class="logo">Nasıl <span>YAI?</span></div><div class="tag">Deneme sürümü</div></header>
-  <p class="hook">Sosyal medyada sana bir sürü fikir pazarlanıyor ama <em>nereden başlayacağını bilmiyor musun?</em></p>
-  <p class="sub">Yapay zekâyla ne yapmak istiyorsan sana uygun yolu adım adım gösteriyoruz: video, oyun, uygulama, dijital ürün, web sitesi ya da araştırma için hangi aracı hangi sırayla kullanacağını ve ne kadar tutacağını. Bütçene göre en uygun yolu öne çıkarıyoruz, ücretsiz seçenek varsa onu da gösteriyoruz. Kazanç sözü yok.</p>
+  <p class="hook">Video mu, oyun mu? İlkini birlikte yapalım.</p>
+  <p class="sub">Nereden başlayacağını bilmiyorsan birini seç. Hangi siteyi açacağını, ne yazacağını ve karşına ne çıkacağını sırayla gösterelim.</p>
   <main id="app" aria-live="polite"></main>
   <p class="note">Fiyatlar uygulamaların kendi sitelerindeki fiyatlardır; dolar fiyatları vergi hariçtir, TL yazanlar Türkiye fiyatıdır. Türkiye'de ödeme ekranında tutar farklı çıkabilir; üye olmadan önce son fiyata bak. Bazı araç adlarının yanındaki logolar ilgili şirketlerin markasıdır; yalnızca aracı tanıtmak için kullanılır, ortaklık veya onay anlamına gelmez. <span id="adnote">Bu sayfada reklam veya komisyonlu link yok.</span> <a href="#seffaflik">Nasıl para kazanıyoruz?</a></p>
+  <section class="legal gls"><details><summary>Bu kelime ne demek? Kısa sözlük</summary><dl id="gls"></dl></details></section>
   <footer class="legal" id="seffaflik">
     <p id="adline" hidden>Bazı araç bağlantıları “Reklam” etiketlidir; bunlardan ücretli plan alınırsa komisyon kazanabiliriz. Bu, öneri sırasını ve senin ödediğin fiyatı değiştirmez.</p>
     <details><summary>Nasıl para kazanıyoruz?</summary>
@@ -252,6 +316,7 @@ const getAI = () => {
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const intent = () => D.intents.find(i => i.id === s.intent);
 const fmtDate = d => { const [y, m, g] = String(d).split("-"); if (!g) return String(d); return `${+g} ${["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"][m - 1]} ${y}`; };
+document.getElementById("gls").innerHTML = (D.glossary || []).map(g => `<dt>${esc(g.term)}</dt><dd>${esc(g.text)}</dd>`).join("");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PALETTE = ["#f2763c", "#9cc59a", "#e3b27a", "#8fb3d9", "#c9a0dc", "#e48f8f"];
 const hue = str => PALETTE[[...String(str)].reduce((n, c) => n + c.charCodeAt(0), 0) % PALETTE.length];
@@ -274,31 +339,21 @@ function cost(card) {
   return { total, unknown, soft, credits, date: [...dates].sort()[0] };
 }
 
-const LABELS = ["İş", "Durum", "Bütçe", "Yolun"];
-const stepper = () => {
-  const parts = LABELS.map((l, i) => `<div class="dot ${i < s.step ? "done" : i === s.step ? "on" : ""}"><i>${i < s.step ? "✓" : i === 3 ? "★" : i + 1}</i><span>${l}</span></div>`);
-  const out = []; parts.forEach((p, i) => { out.push(p); if (i < 3) out.push(`<div class="track ${i < s.step ? "done" : ""}"><b></b></div>`); });
-  const left = 3 - s.step;
-  return `<div class="stepper" aria-label="Adım ${s.step + 1} / 3">${out.join("")}</div><p class="left">${left <= 0 ? "" : left === 3 ? "" : left === 1 ? "Son bir dokunuş kaldı!" : left + " dokunuş kaldı"}</p>`;
-};
+const qNo = () => `<p class="qn">Soru ${s.step + 1} / ${intent().skipBudget ? 2 : 3}</p>`;
 const emo = (icon, cls = "") => `<span class="emo ${cls}" aria-hidden="true">${esc(icon || "•")}</span>`;
 const opt = (act, o) => `<button class="opt" data-${act}="${esc(o.id)}">${emo(o.icon)}<span><b>${esc(o.title)}</b>${o.desc ? `<small>${esc(o.desc)}</small>` : ""}</span></button>`;
 const back = `<button class="back" data-back>← Geri</button>`;
 
 
-// İlk ekran: tek kart içinde iş ızgarası (mobilde 2, geniş ekranda 3 sütun). İlk 6 iş görünür, gerisi "Bütün işler" ile açılır.
-const SHOW = 6;
-function toolsOfIntent(i) {
-  const n = {};
-  for (const c of i.cards) for (const [t] of c.steps) n[t] = (n[t] || 0) + 1;
-  return Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 3);
-}
+// İlk ekran: kendi denememizi yaptığımız üç iş resimle; diğerleri tek düğmenin arkasında.
+// Kendi denememizin kısa, sessiz görüntüsü; hareket istemeyen kullanıcıda yalnızca resim.
+const clip = i => calm ? `<img src="${esc(i.pic)}" alt="">` : `<video src="${esc(i.pic.replace(/\.jpg$/, ".mp4"))}" poster="${esc(i.pic)}" muted loop autoplay playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>`;
 function listHtml() {
-  const rows = (s.all ? D.intents : D.intents.slice(0, SHOW)).map((i, n) => {
-    return `<button class="job c${n % 6}" data-intent="${esc(i.id)}">${emo(i.icon)}<b>${esc(i.title)}</b><span class="jf"><small>${i.cards.length} yol</small><span class="ra" aria-hidden="true">→</span></span></button>`;
-  }).join("");
-  const more = D.intents.length > SHOW ? `<button class="more" data-all>${s.all ? "Daha az göster ↑" : `Bütün işler (${D.intents.length}) →`}</button>` : "";
-  return `<section class="pick"><header><h2>Ne yapmak istiyorsun?</h2><span>${D.intents.length} iş</span></header><div class="jobs">${rows}</div>${more}</section>`;
+  const big = D.intents.filter(i => i.pic), more = D.intents.filter(i => !i.pic);
+  return `<div class="big3">${big.map(i => `<button class="bigj" data-intent="${esc(i.id)}">${clip(i)}<span><b>${esc(i.lead || i.title)}</b><small>${esc(i.desc)}</small></span></button>`).join("")}</div>
+    <p class="cred">Görüntüler kendi denemelerimizden.</p>
+    <button class="moreb" data-all aria-expanded="${!!s.all}">${s.all ? "Diğer işleri gizle" : "Başka bir iş yapmak istiyorum"}</button>
+    ${s.all ? `<div class="rows">${more.map(i => `<button class="row" data-intent="${esc(i.id)}"><b>${esc(i.title)}</b><small>${esc(i.desc || "")}</small></button>`).join("")}</div>` : ""}`;
 }
 const askHtml = () => `<form class="ask" id="ask"><label for="askt">✍️ Kendi cümlenle anlat</label>
   <textarea id="askt" maxlength="300" placeholder="Örn: Kedimle ilgili yüzümü göstermeden komik kısa videolar yapmak istiyorum, para harcamak istemiyorum.">${esc(s.draft)}</textarea>
@@ -307,6 +362,7 @@ const askHtml = () => `<form class="ask" id="ask"><label for="askt">✍️ Kendi
 
 // Anahtar kelime yedeği (yapay zekâ yokken): metni işlere eşler
 const KEYS = {
+  first: ["hiç kullanmadım", "ilk kez", "chatgpt nedir", "yapay zekâ nedir", "yapay zeka nedir", "mesaj yaz"],
   faceless: ["video", "shorts", "reels", "tiktok", "youtube", "yüzsüz", "faceless", "kanal"],
   game: ["oyun", "game"],
   app: ["uygulama", "app", "araç", "hesaplay", "randevu", "form"],
@@ -399,12 +455,12 @@ function openPreset(id) {
 }
 
 function render(scroll = true) {
-  document.body.classList.toggle("res", s.step === 3);
+  document.body.classList.toggle("res", s.step === 3); document.body.classList.toggle("in", s.step > 0);
   const want = s.step === 3 ? (D.presets.find(p => p.intent === s.intent && p.detail === s.detail && p.budget === s.budget)?.id || "") : "";
   if (location.hash.slice(1) !== want) history.replaceState(null, "", want ? "#" + want : location.pathname + location.search);
-  if (s.step === 0) app.innerHTML = stepper() + `<div class="q">${listHtml()}<details class="askd" ${s.draft || s.askOpen ? "open" : ""}><summary>✍️ Listede yok mu? Kendi cümlenle yaz</summary>${askHtml()}</details></div>`;
-  else if (s.step === 1) { const d = intent().detail; app.innerHTML = stepper() + `<div class="q"><h2>${esc(d.title)}</h2><div class="opts">${d.options.map(o => opt("detail", o)).join("")}</div>${back}</div>`; }
-  else if (s.step === 2) app.innerHTML = stepper() + `<div class="q"><h2>Para ödemeye hazır mısın?</h2><div class="opts">${D.budgets.map(b => opt("budget", b)).join("")}</div>${back}</div>`;
+  if (s.step === 0) app.innerHTML = `<div class="q">${listHtml()}<details class="askd" ${s.draft || s.askOpen ? "open" : ""}><summary>✍️ Listede yok mu? Kendi cümlenle yaz</summary>${askHtml()}</details></div>`;
+  else if (s.step === 1) { const d = intent().detail; app.innerHTML = qNo() + `<div class="q"><h2>${esc(d.title)}</h2><div class="opts">${d.options.map(o => opt("detail", o)).join("")}</div>${back}</div>`; }
+  else if (s.step === 2) app.innerHTML = qNo() + `<div class="q"><h2>Para ödemeye hazır mısın?</h2><div class="opts">${D.budgets.map(b => opt("budget", b)).join("")}</div>${back}</div>`;
   else results();
   if (scroll) window.scrollTo({ top: s.step === 0 ? 0 : app.offsetTop - 8, behavior: calm ? "auto" : "smooth" });
 }
@@ -415,23 +471,21 @@ function cardHtml(c, i, top, other) {
   const price = k.total === 0 && !k.unknown ? "Ücretsiz" : `Ayda ${k.total} $${k.unknown ? "+" : ""}`;
   const meta = k.unknown ? `<small class="warn">bazı fiyatlar henüz kontrol edilmedi</small>`
     : `${k.total > 0 ? `<small>vergi hariç${k.date ? " · " + fmtDate(k.date) + " fiyatı" : ""}</small>` : ""}`;
-  const tools = [...new Set(c.steps.map(([t]) => t))];
-  const chain = tools.map(t => { const tl = toolOf(t); return `<span class="tchip ${tl.logo ? "" : "nl"}">${tl.logo ? `<span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path fill="${tl.logo.color}" d="${tl.logo.svg}"/></svg></span>` : ""}<span class="tn">${esc(tl.name)}${tl.role ? `<small>${esc(tl.role)}</small>` : ""}</span></span>`; }).join(`<span class="arr" aria-hidden="true">→</span>`);
   const mine = ticks[c.id] || [];
   const done = c.steps.filter((_, n) => mine.includes(n)).length, all = c.steps.length;
   return `<article class="card ${top ? "top" : ""} ${top && i === 0 ? "first" : ""} ${done === all ? "won" : ""}" data-card="${esc(c.id)}">
-    ${top ? `<span class="rank ${i ? "alt" : ""}">${i === 0 ? "★ Önerimiz" : (k.total === 0 && !k.unknown && topPaid ? "Ücretsiz başlamak istersen" : "Alternatif " + i)}</span>` : ""}
     <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>${other ? `<span class="fit warn">${esc(other)}</span>` : ""}
     <div class="price"><b>${price}</b>${meta}</div>
     ${c.tutorial ? `<a class="tut" href="${esc(c.tutorial.url)}" target="_blank" rel="noopener noreferrer" aria-label="Eğitim videosunu YouTube'da izle${c.tutorial.length ? ", " + esc(c.tutorial.length) : ""}"><span class="th">${c.tutorial.thumb ? `<img src="${esc(c.tutorial.thumb)}" alt="" loading="lazy" width="640" height="360">` : ""}<span class="pl" aria-hidden="true"></span>${c.tutorial.length ? `<span class="ln">${esc(c.tutorial.length)}</span>` : ""}</span><span class="tx">▶ Eğitim videosu<small>Bu yolu adım adım izle · YouTube'da açılır</small></span></a>` : ""}
-    <div class="chain">${chain}</div>
-    <div class="meter"><span class="cnt">${done}/${all} adım</span><div class="track"><b style="width:${Math.round(done / all * 100)}%"></b></div></div>
-    <ol>${c.steps.map(([t, p, a, how], n) => { const tool = toolOf(t), pl = planOf(t, p);
+    ${c.before ? `<p class="before"><b>Gerekenler:</b> ${esc(c.before)}</p>` : ""}
+    
+    ${top ? "" : `<details class="stp"><summary>Adımları gör (${all}) ▾</summary>`}<div class="meter"><span class="cnt">${done}/${all} adım</span><div class="track"><b style="width:${Math.round(done / all * 100)}%"></b></div></div>
+    <ol>${c.steps.map(([t, p, a, how, x = {}], n) => { const tool = toolOf(t), pl = planOf(t, p);
       const paid = pl.price == null || pl.price > 0;
       const pr = pl.price == null ? (pl.local ? `Ücretli: ${pl.label}, Türkiye'de ayda ${pl.local}` : `${pl.label}: fiyatı henüz kontrol etmedik`) : pl.price > 0 ? `Ücretli: ${pl.label}, ayda ${pl.price} $` : "";
       const ok = mine.includes(n);
       const lines = String(how || "").split("\n").filter(Boolean);
-      return `<li class="${ok ? "ok" : ""}"><span class="num" aria-hidden="true">${ok ? "✓" : n + 1}</span><details class="sd"><summary><span class="ac">${esc(a)}</span><span class="pl">${esc(tool.name)}${paid ? ` · <em class="paid">ücretli</em>` : ""}</span></summary><div class="how">${lines.map(x => `<p>${esc(x)}</p>`).join("")}${pr ? `<p class="pl">${esc(pr)}${pl.note ? " · " + esc(pl.note) : ""}</p>` : ""}<span class="open">${toolLink(tool, "Aç: " + tool.name + " ↗")}</span><button class="tick" data-tick="${n}" aria-pressed="${ok}">${ok ? "✓ Yapıldı (geri al)" : "Bu adımı yaptım ✓"}</button></div></details></li>`; }).join("")}</ol>
+      return `<li class="${ok ? "ok" : ""}"><span class="num" aria-hidden="true">${ok ? "✓" : n + 1}</span><details class="sd" ${top && i === 0 && n === 0 && !ok ? "open" : ""}><summary><span class="ac">${esc(a)}</span><span class="pl">${esc(tool.name)}${paid ? ` · <em class="paid">ücretli</em>` : ""}</span></summary><div class="how">${lines.map(l => `<p>${esc(l)}</p>`).join("")}${x.copy ? `<div class="cp"><p>${esc(x.copy)}</p><button data-cp>Bu mesajı kopyala</button></div>` : ""}${x.see ? `<p class="see"><b>Ne göreceksin:</b> ${esc(x.see)}</p>` : ""}${x.stuck ? `<p class="stuck"><b>Dikkat:</b> ${esc(x.stuck)}</p>` : ""}${pr ? `<p class="pl">${esc(pr)}${pl.note ? " · " + esc(pl.note) : ""}</p>` : ""}<span class="open">${toolLink(tool, tool.name + " sitesini aç ↗")}</span><button class="tick" data-tick="${n}" aria-pressed="${ok}">${ok ? "✓ Yapıldı (geri al)" : "Yaptım, sonraki adım"}</button></div></details></li>`; }).join("")}</ol>${top ? "" : "</details>"}
     ${c.example ? `<a class="ex" href="${esc(c.example.url)}" target="_blank" rel="noopener noreferrer">▶ Örnek videoyu izle${c.example.kind ? ` <small>${esc(c.example.kind)}${c.example.owner ? " · " + esc(c.example.owner) : ""}</small>` : ""}</a>` : ""}
     ${upHtml(c, k)}
     ${k.credits ? `<p style="margin-top:8px;font-size:12px">Ücretli üyelikte her üretim aylık hakkından düşer; hak bitince yeni ayı beklersin ya da ek ödersin.</p>` : ""}
@@ -449,7 +503,7 @@ function upHtml(c, k) {
   if (!u || k.total !== 0 || k.unknown || topPaid) return "";
   const tool = toolOf(u.tool), pl = planOf(u.tool, u.plan);
   const pr = pl.price == null ? (pl.local ? `Türkiye'de ayda ${pl.local}${pl.checked ? " · " + fmtDate(pl.checked) + " fiyatı" : ""}` : "fiyatı henüz kontrol etmedik, üye olmadan önce sitesinde bak") : `ayda ${pl.price} $, vergi hariç${pl.checked ? " · " + fmtDate(pl.checked) + " fiyatı" : ""}`;
-  return `<details class="up"><summary>📈 Büyüyünce geç</summary><p>${esc(u.when)}.</p><p>${toolLink(tool, tool.name + " " + pl.label + " ↗")}: ${esc(pr)}${pl.note ? " · " + esc(pl.note) : ""}</p><p class="muted">Gerekmedikçe ödeme yapma; ücretsiz yol başlamak için yeterli.</p></details>`;
+  return `<details class="up"><summary>Ücretliye ne zaman geçmeli?</summary><p>${esc(u.when)}.</p><p>${toolLink(tool, tool.name + " " + pl.label + " ↗")}: ${esc(pr)}${pl.note ? " · " + esc(pl.note) : ""}</p><p class="muted">Gerekmedikçe ödeme yapma; ücretsiz yol başlamak için yeterli.</p></details>`;
 }
 
 function confetti(el) {
@@ -470,15 +524,21 @@ function results() {
   const shown = paidMode ? [...main.filter(x => tier(x.k) > 0).slice(0, 2), ...main.filter(x => tier(x.k) === 0).slice(0, 1)] : main.slice(0, 3);
   main.splice(0, main.length, ...shown);
   topPaid = !!main[0] && main[0].k.total > 0;
-  const rest = scored.filter(x => !main.includes(x)).sort((x, y) => (y.inB - x.inB) || (x.k.total - y.k.total));
-  const tag = x => !x.inB ? "Bütçeni aşıyor" : "Senin durumuna tam uymuyor";
-  app.innerHTML = stepper() + `<section class="head">${main.length ? `<h2>İşte yolun</h2><p>${main.length > 1 ? `${main.length} yol var; ilki önerimiz. ` : ""}Bir adıma dokun: nasıl yapılacağı açılır, bitince “Bu adımı yaptım” de.</p>` : `<h2>Bu bütçeyle tam uyan yol yok</h2><p>En yakın seçenekler aşağıda; bütçeni değiştirerek de bakabilirsin.</p>`}</section>
-    <div class="chips"><button class="chip" data-goto="0">${esc(it.icon)} ${esc(it.title)} ✎</button><button class="chip" data-goto="1">${esc(d.icon || "")} ${esc(d.title)} ✎</button><button class="chip" data-goto="2">${esc(b.icon || "")} ${esc(b.title)} ✎</button></div>
+  // Tek öneri açık; durumuna uyan diğer yollar kapalı listenin başında, fiyatı görünür biçimde.
+  const alt = main.splice(1);
+  const rest = scored.filter(x => !main.includes(x) && !alt.includes(x)).sort((x, y) => (y.inB - x.inB) || (x.k.total - y.k.total));
+  rest.unshift(...alt);
+  const tag = x => alt.includes(x) ? "Senin durumuna da uyuyor" : !x.inB ? "Seçtiğin bütçenin üstünde" : "Farklı bir durum için";
+  const cost$ = k => k.total === 0 && !k.unknown ? "Ücretsiz" : `Ayda ${k.total} $${k.unknown ? "+" : ""}`;
+  const note = it.notice ? `<p class="notice">${esc(it.notice)}</p>` : "";
+  app.innerHTML = `<p class="sum"><button data-goto="1">← Cevaplarımı değiştir</button></p>
+    ${it.pic && main.length ? `<div class="shot">${clip(it)}<span>${esc(it.shot || "Kendi denememizden bir görüntü.")}</span></div>` : ""}
+    ${main.length ? "" : `<section class="head"><h2>Bu bütçeyle tam uyan yol yok</h2><p>En yakın seçenekler aşağıda; bütçeni değiştirerek de bakabilirsin.</p></section>`}
     ${mineHtml()}
-    ${it.notice ? `<p class="notice">${esc(it.notice)}</p>` : ""}
+    ${it.noticeLast ? "" : note}
     <div class="cards">${main.map((x, i) => cardHtml(x.c, i, true)).join("")}</div>
-    ${rest.length ? `<section class="others"><h2>Başka yollar <span>${rest.length}</span></h2><p>Bütçen ya da durumun değişirse bu yollara da bakabilirsin.</p><div class="cards">${rest.map(x => cardHtml(x.c, 0, false, tag(x))).join("")}</div></section>` : ""}
-    <p class="sub" style="margin-top:14px">Kazanç garantisi yok; amaç ilk işini bugün çıkarman.</p>
+    ${it.noticeLast ? note.replace('class="notice"', 'class="notice" style="margin-top:14px"') : ""}
+    ${rest.length ? `<section class="others"><h2>Başka yollar</h2><p>Farklı bir durum ya da bütçe için.</p><div class="oth">${rest.map(x => `<details><summary><b>${esc(x.c.title)}</b><span>${cost$(x.k)}</span><small>${tag(x)}</small></summary>${cardHtml(x.c, 0, false, "")}</details>`).join("")}</div></section>` : ""}
     <button class="restart" data-restart>Baştan başla</button>`;
 }
 
@@ -487,7 +547,7 @@ function toggleTick(btn) {
   const list = new Set(ticks[id] || []); list.has(n) ? list.delete(n) : list.add(n);
   ticks[id] = [...list]; saveTicks();
   const ok = list.has(n), li = btn.closest("li");
-  li.classList.toggle("ok", ok); btn.setAttribute("aria-pressed", ok); btn.textContent = ok ? "✓ Yapıldı (geri al)" : "Bu adımı yaptım ✓"; li.querySelector(".num").textContent = ok ? "✓" : n + 1;
+  li.classList.toggle("ok", ok); btn.setAttribute("aria-pressed", ok); btn.textContent = ok ? "✓ Yapıldı (geri al)" : "Yaptım, sonraki adım"; li.querySelector(".num").textContent = ok ? "✓" : n + 1;
   if (ok) { const d = btn.closest("details"); if (d) d.open = false; const nx = li.nextElementSibling?.querySelector("details"); if (nx && !nx.open) nx.open = true; }
   const all = card.querySelectorAll("li").length, done = list.size;
   card.querySelector(".cnt").textContent = `${done}/${all} adım`;
@@ -503,12 +563,12 @@ app.addEventListener("click", e => {
   let next = null;
   if (t.dataset.preset) { if (!openPreset(t.dataset.preset)) return; render(); return; }
   else if (t.dataset.intent) next = () => { s.mine = null; s.intent = t.dataset.intent; s.detail = null; s.step = 1; };
-  else if (t.dataset.detail) next = () => { s.detail = t.dataset.detail; s.step = 2; };
+  else if (t.dataset.detail) next = () => { s.detail = t.dataset.detail; if (intent().skipBudget) { s.budget = "free"; s.step = 3; } else s.step = 2; };
   else if (t.dataset.budget) next = () => { s.budget = t.dataset.budget; s.step = 3; };
   else if ("all" in t.dataset) { s.all = !s.all; render(); return; }
   else if ("back" in t.dataset) { s.step = Math.max(0, s.step - 1); render(); return; }
   else if (t.dataset.goto) { s.mine = null; s.step = +t.dataset.goto; render(); return; }
-  else if ("copy" in t.dataset) { const txt = app.querySelector("#fp")?.textContent || ""; (navigator.clipboard?.writeText(txt) || Promise.reject()).then(() => { t.textContent = "Kopyalandı ✓"; }, () => { t.textContent = "Kopyalanamadı; metni seçip kopyala"; }); return; }
+  else if ("copy" in t.dataset || "cp" in t.dataset) { const txt = ("cp" in t.dataset ? t.previousElementSibling : app.querySelector("#fp"))?.textContent || ""; (navigator.clipboard?.writeText(txt) || Promise.reject()).then(() => { t.textContent = "Kopyalandı ✓"; }, () => { t.textContent = "Kopyalanamadı; metni seçip kopyala"; }); return; }
   else if ("restart" in t.dataset) { Object.assign(s, { step: 0, intent: null, detail: null, budget: null, mine: null, draft: "" }); render(); return; }
   else return;
   // seçim onayı: kısa bir "seçildi" animasyonu, sonra sonraki soru

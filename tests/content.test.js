@@ -9,9 +9,9 @@ const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, "../content", 
 const D = normalize(read("tools.json"), read("flow.json"));
 
 test("içerik dosyaları okunuyor ve beklenen sayılar korunuyor", () => {
-  assert.strictEqual(D.intents.length, 12);
-  assert.strictEqual(D.intents.reduce((n, i) => n + i.cards.length, 0), 55);
-  assert.strictEqual(D.presets.length, 6);
+  assert.strictEqual(D.intents.length, 13);
+  assert.strictEqual(D.intents.reduce((n, i) => n + i.cards.length, 0), 57);
+  assert.strictEqual(D.presets.length, 7);
   assert.strictEqual(D.budgets.length, 3);
 });
 
@@ -122,10 +122,11 @@ test("komisyonlu link: 'Reklam' etiketi bağlantının önünde ve rel=sponsored
 test("eğitim videosu: yalnızca https kabul edilir, Faceless ücretsiz kartında var ve kartın üstünde görünür", () => {
   const fl = D.intents.find(i => i.id === "faceless").cards.find(c => c.id === "fl-free");
   assert.ok(fl.tutorial && /^https:\/\//.test(fl.tutorial.url) && fl.tutorial.checked);
-  const flow = read("flow.json"); flow.intents[0].cards[0].tutorial = { url: "javascript:alert(1)" };
-  assert.strictEqual(normalize(read("tools.json"), flow).intents[0].cards[0].tutorial, null);
-  const f2 = read("flow.json"); f2.intents[0].cards[0].tutorial.thumb = "https://evil.example/x.jpg";
-  assert.strictEqual(normalize(read("tools.json"), f2).intents[0].cards[0].tutorial.thumb, "");
+  const fi = D.intents.findIndex(i => i.id === "faceless");
+  const flow = read("flow.json"); flow.intents[fi].cards[0].tutorial = { url: "javascript:alert(1)" };
+  assert.strictEqual(normalize(read("tools.json"), flow).intents[fi].cards[0].tutorial, null);
+  const f2 = read("flow.json"); f2.intents[fi].cards[0].tutorial.thumb = "https://evil.example/x.jpg";
+  assert.strictEqual(normalize(read("tools.json"), f2).intents[fi].cards[0].tutorial.thumb, "");
   assert.ok(require("fs").existsSync(require("path").join(__dirname, "..", fl.tutorial.thumb)));
   const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   assert.ok(html.indexOf('class="tut"') > 0 && html.indexOf('class="tut"') < html.indexOf("<ol>${c.steps"), "eğitim düğmesi adımlardan önce olmalı");
@@ -141,4 +142,17 @@ test("yasal alt bilgi: iletişim, gizlilik ve telif bölümleri var, Google Font
   for (const t of ["Nasıl para kazanıyoruz?", "Gizlilik", "İçerik, yapay zekâ ve telif", "İletişim"]) assert.ok(html.includes(`<summary>${t}</summary>`), t);
   assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(html));
   for (const f of ["inter-latin", "inter-latin-ext", "manrope-latin", "manrope-latin-ext"]) assert.ok(fs.existsSync(path.join(__dirname, "../fonts", f + ".woff2")), f);
+});
+
+test("ChatGPT'yi tanıma yolu: bütçe sormaz, her adımda ne yapılacağı yazar", () => {
+  const it = D.intents.find(i => i.id === "first");
+  assert.ok(it.skipBudget);
+  for (const c of it.cards) { assert.ok(c.before); assert.ok(c.steps.some(s => s[4].copy)); for (const s of c.steps) assert.ok(s[3].length > 20, c.id); }
+  assert.ok(D.glossary.length >= 6);
+});
+
+test("ilk ekrandaki resimli işler: eğitim videosu olan işlerin tamamı, resim dosyası var", () => {
+  const pics = D.intents.filter(i => i.pic);
+  assert.deepStrictEqual(pics.map(i => i.id), D.intents.filter(i => i.cards.some(c => c.tutorial)).map(i => i.id));
+  for (const i of pics) assert.ok(fs.existsSync(path.join(__dirname, "..", i.pic)), i.pic);
 });
