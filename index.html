@@ -221,6 +221,14 @@ li.ok .how .tick{background:#22301f}
 @media(max-width:359px){.bigj:not(:first-child) small{display:none}}
 .bigj.picked{animation:none;outline:3px solid var(--acc)}
 @media(min-width:620px){.big3{grid-template-columns:1fr 1fr 1fr}.bigj,.bigj:first-child{grid-column:auto;aspect-ratio:1/1.1}.bigj:first-child b{font-size:17px;letter-spacing:-.01em}.bigj:first-child small{font-size:13px}.bigj::after,.bigj:first-child::after{bottom:56px;width:44px;height:44px}}
+/* sonuç: önerimizde ilk adım açık ve düğmesi büyük; diğer yollar kısa kart, araç bağlantıları görünür */
+.card.first li:first-child .how .open a,.card.first .how .open a{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:4px;border-radius:12px;background:var(--acc);color:#211714;font-weight:700;text-decoration:none}
+.card.first .how .open{display:block;text-decoration:none}
+.tls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tl{display:flex;flex-direction:column;gap:2px}.tl a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card2);font-size:14.5px;font-weight:700;text-decoration:none}
+.tl a:hover,.tl a:focus-visible{border-color:var(--acc);outline:none}.tl small{order:3;padding-left:4px;color:var(--mute);font-size:12px}.tl .ad{align-self:flex-start;margin:0}.tls{align-items:flex-end}
+.more-steps{margin-top:10px;border:0;padding:0}.more-steps>summary{min-height:44px;display:flex;align-items:center;color:var(--acc2);font-weight:600;font-size:14.5px;cursor:pointer}.more-steps>summary::after{content:" ▾";white-space:pre}.more-steps[open]>summary::after{content:" ▴"}
+@media(min-width:620px){.others .cards{grid-template-columns:1fr 1fr;align-items:start}}
 </style>
 </head>
 <body>
@@ -437,25 +445,28 @@ function cardHtml(c, i, top, other) {
     : `${k.total > 0 ? `<small>vergi hariç${k.date ? " · " + fmtDate(k.date) + " fiyatı" : ""}</small>` : ""}`;
   const tools = [...new Set(c.steps.map(([t]) => t))];
   const chain = tools.map(t => { const tl = toolOf(t); return `<span class="tchip ${tl.logo ? "" : "nl"}">${tl.logo ? `<span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path fill="${tl.logo.color}" d="${tl.logo.svg}"/></svg></span>` : ""}<span class="tn">${esc(tl.name)}${tl.role ? `<small>${esc(tl.role)}</small>` : ""}</span></span>`; }).join(`<span class="arr" aria-hidden="true">→</span>`);
+  const links = tools.map(t => { const tl = toolOf(t); return `<span class="tl">${toolLink(tl, tl.name + " ↗")}${tl.role ? `<small>${esc(tl.role)}</small>` : ""}</span>`; }).join("");
+  const full = top && i === 0; // yalnızca önerimiz adımları açık gelir
   const mine = ticks[c.id] || [];
   const done = c.steps.filter((_, n) => mine.includes(n)).length, all = c.steps.length;
-  return `<article class="card ${top ? "top" : ""} ${top && i === 0 ? "first" : ""} ${done === all ? "won" : ""}" data-card="${esc(c.id)}">
+  return `<article class="card ${full ? "" : "alt"} ${top ? "top" : ""} ${top && i === 0 ? "first" : ""} ${done === all ? "won" : ""}" data-card="${esc(c.id)}">
     ${top ? `<span class="rank ${i ? "alt" : ""}">${i === 0 ? "★ Önerimiz" : (k.total === 0 && !k.unknown && topPaid ? "Ücretsiz başlamak istersen" : "Alternatif " + i)}</span>` : ""}
     <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>${other ? `<span class="fit warn">${esc(other)}</span>` : ""}
     <div class="price"><b>${price}</b>${meta}</div>
     ${c.tutorial ? `<a class="tut" href="${esc(c.tutorial.url)}" target="_blank" rel="noopener noreferrer" aria-label="Eğitim videosunu YouTube'da izle${c.tutorial.length ? ", " + esc(c.tutorial.length) : ""}"><span class="th">${c.tutorial.thumb ? `<img src="${esc(c.tutorial.thumb)}" alt="" loading="lazy" width="640" height="360">` : ""}<span class="pl" aria-hidden="true"></span>${c.tutorial.length ? `<span class="ln">${esc(c.tutorial.length)}</span>` : ""}</span><span class="tx">▶ Eğitim videosu<small>Bu yolu adım adım izle · YouTube'da açılır</small></span></a>` : ""}
-    <div class="chain">${chain}</div>
+    ${full ? `<div class="chain">${chain}</div>` : `<div class="tls" aria-label="Kullanacağın araçlar">${links}</div><details class="more-steps"><summary>Adımları gör (${all})</summary>`}
     <div class="meter"><span class="cnt">${done}/${all} adım</span><div class="track"><b style="width:${Math.round(done / all * 100)}%"></b></div></div>
     <ol>${c.steps.map(([t, p, a, how], n) => { const tool = toolOf(t), pl = planOf(t, p);
       const paid = pl.price == null || pl.price > 0;
       const pr = pl.price == null ? (pl.local ? `Ücretli: ${pl.label}, Türkiye'de ayda ${pl.local}` : `${pl.label}: fiyatı henüz kontrol etmedik`) : pl.price > 0 ? `Ücretli: ${pl.label}, ayda ${pl.price} $` : "";
       const ok = mine.includes(n);
       const lines = String(how || "").split("\n").filter(Boolean);
-      return `<li class="${ok ? "ok" : ""}"><span class="num" aria-hidden="true">${ok ? "✓" : n + 1}</span><details class="sd"><summary><span class="ac">${esc(a)}</span><span class="pl">${esc(tool.name)}${paid ? ` · <em class="paid">ücretli</em>` : ""}</span></summary><div class="how">${lines.map(x => `<p>${esc(x)}</p>`).join("")}${pr ? `<p class="pl">${esc(pr)}${pl.note ? " · " + esc(pl.note) : ""}</p>` : ""}<span class="open">${toolLink(tool, "Aç: " + tool.name + " ↗")}</span><button class="tick" data-tick="${n}" aria-pressed="${ok}">${ok ? "✓ Yapıldı (geri al)" : "Bu adımı yaptım ✓"}</button></div></details></li>`; }).join("")}</ol>
+      return `<li class="${ok ? "ok" : ""}"><span class="num" aria-hidden="true">${ok ? "✓" : n + 1}</span><details class="sd" ${full && n === 0 && !ok ? "open" : ""}><summary><span class="ac">${esc(a)}</span><span class="pl">${esc(tool.name)}${paid ? ` · <em class="paid">ücretli</em>` : ""}</span></summary><div class="how">${lines.map(x => `<p>${esc(x)}</p>`).join("")}${pr ? `<p class="pl">${esc(pr)}${pl.note ? " · " + esc(pl.note) : ""}</p>` : ""}<span class="open">${toolLink(tool, "Aç: " + tool.name + " ↗")}</span><button class="tick" data-tick="${n}" aria-pressed="${ok}">${ok ? "✓ Yapıldı (geri al)" : "Bu adımı yaptım ✓"}</button></div></details></li>`; }).join("")}</ol>
     ${c.example ? `<a class="ex" href="${esc(c.example.url)}" target="_blank" rel="noopener noreferrer">▶ Örnek videoyu izle${c.example.kind ? ` <small>${esc(c.example.kind)}${c.example.owner ? " · " + esc(c.example.owner) : ""}</small>` : ""}</a>` : ""}
     ${upHtml(c, k)}
     ${k.credits ? `<p style="margin-top:8px;font-size:12px">Ücretli üyelikte her üretim aylık hakkından düşer; hak bitince yeni ayı beklersin ya da ek ödersin.</p>` : ""}
     <div class="trophy">🏆 Bu yolu bitirdin! İlk işini çıkardın.</div>
+    ${full ? "" : "</details>"}
   </article>`;
 }
 
@@ -496,8 +507,9 @@ function results() {
     <div class="chips"><button class="chip" data-goto="0">${esc(it.icon)} ${esc(it.title)} ✎</button><button class="chip" data-goto="1">${esc(d.icon || "")} ${esc(d.title)} ✎</button><button class="chip" data-goto="2">${esc(b.icon || "")} ${esc(b.title)} ✎</button></div>
     ${mineHtml()}
     ${it.notice ? `<p class="notice">${esc(it.notice)}</p>` : ""}
-    <div class="cards">${main.map((x, i) => cardHtml(x.c, i, true)).join("")}</div>
-    ${rest.length ? `<section class="others"><h2>Başka yollar <span>${rest.length}</span></h2><p>Bütçen ya da durumun değişirse bu yollara da bakabilirsin.</p><div class="cards">${rest.map(x => cardHtml(x.c, 0, false, tag(x))).join("")}</div></section>` : ""}
+    <div class="cards">${main.slice(0, 1).map(x => cardHtml(x.c, 0, true)).join("")}</div>
+    ${main.length > 1 ? `<section class="others"><h2>Sana uyan diğer yollar <span>${main.length - 1}</span></h2><p>Aynı işi farklı araçlarla ya da bütçeyle yaparsın.</p><div class="cards">${main.slice(1).map((x, i) => cardHtml(x.c, i + 1, true)).join("")}</div></section>` : ""}
+    ${rest.length ? `<section class="others"><h2>Başka yollar <span>${rest.length}</span></h2><p>Bütçen ya da durumun değişirse bunlara da bakabilirsin.</p><div class="cards">${rest.map(x => cardHtml(x.c, 0, false, tag(x))).join("")}</div></section>` : ""}
     <p class="sub" style="margin-top:14px">Kazanç garantisi yok; amaç ilk işini bugün çıkarman.</p>
     <button class="restart" data-restart>Baştan başla</button>`;
 }
