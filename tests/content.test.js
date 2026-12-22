@@ -155,3 +155,18 @@ test("ilk ekrandaki resimli işler: eğitim videosu olan işlerin tamamı, resim
   assert.deepStrictEqual(pics.map(i => i.id), D.intents.filter(i => i.cards.some(c => c.tutorial)).map(i => i.id));
   for (const i of pics) assert.ok(fs.existsSync(path.join(__dirname, "..", i.pic)), i.pic);
 });
+
+test("araç bağlantıları: ücretsiz adım fiyat sayfasına değil araca, ücretli plan fiyat sayfasına gider", () => {
+  for (const it of D.intents) for (const c of it.cards) for (const [t, p] of c.steps) {
+    const pl = D.tools[t].plans[p]; if (pl.price !== 0 || D.tools[t].aff) continue;
+    assert.doesNotMatch(pl.url || D.tools[t].url, /pricing|subscriptions/, `${c.id}: ${t}`);
+  }
+  for (const id of ["chatgpt", "claude", "canva", "capcut", "heygen", "runway", "suno", "lovable", "printify", "gemini", "notebooklm", "rosebud", "clipchamp"])
+    for (const pl of Object.values(D.tools[id].plans)) if (pl.price !== 0) assert.match(pl.url || D.tools[id].url, /pricing|subscriptions/, id);
+});
+
+test("telefonun geri tuşu önceki soruya döner; 'Deneme sürümü' etiketi yok", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(html.includes("history.pushState") && html.includes('addEventListener("popstate"'));
+  assert.ok(!html.includes("Deneme sürümü"));
+});

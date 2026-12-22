@@ -20,7 +20,6 @@ button{font:inherit;color:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
 header{display:flex;align-items:center;justify-content:space-between;padding:4px 0 10px}
 .logo{font:800 20px Manrope,sans-serif;letter-spacing:-.03em}.logo span{color:var(--acc)}
-.tag{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .hook{margin:4px 0 2px;font:700 19px/1.2 Manrope,sans-serif;letter-spacing:-.02em}
 .hook em{font-style:normal;color:var(--acc)}
 .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
@@ -233,7 +232,7 @@ li.ok .how .tick{background:#22301f}
 </head>
 <body>
 <div class="wrap">
-  <header><div class="logo">Nasıl <span>YAI?</span></div><div class="tag">Deneme sürümü</div></header>
+  <header><div class="logo">Nasıl <span>YAI?</span></div></header>
   <p class="hook">Yapay zekâyla ne yapmak istiyorsun? İlkini birlikte yapalım.</p>
   <p class="sub">Nereden başlayacağını bilmiyorsan birini seç. Hangi siteyi açacağını, ne yazacağını ve karşına ne çıkacağını sırayla gösterelim.</p>
   <main id="app" aria-live="polite"></main>
@@ -426,10 +425,19 @@ function openPreset(id) {
   return true;
 }
 
+// Telefonun/tarayıcının geri tuşu siteden çıkmasın, bir önceki soruya dönsün: her ekran ayrı bir geçmiş kaydıdır.
+const KEEP = ["step", "intent", "detail", "budget", "mine"];
+function syncHistory(url) {
+  const now = Object.fromEntries(KEEP.map(k => [k, s[k]])), old = history.state && history.state.ny;
+  if (old && JSON.stringify(old) !== JSON.stringify(now)) history.pushState({ ny: now, prev: old.step }, "", url);
+  else history.replaceState({ ny: now, prev: old ? history.state.prev : null }, "", url);
+}
+window.addEventListener("popstate", e => { if (e.state && e.state.ny) { Object.assign(s, e.state.ny); render(); } });
+
 function render(scroll = true) {
   document.body.classList.toggle("res", s.step === 3); document.body.classList.toggle("in", s.step > 0);
   const want = s.step === 3 ? (D.presets.find(p => p.intent === s.intent && p.detail === s.detail && p.budget === s.budget)?.id || "") : "";
-  if (location.hash.slice(1) !== want) history.replaceState(null, "", want ? "#" + want : location.pathname + location.search);
+  syncHistory(want ? "#" + want : location.pathname + location.search);
   if (s.step === 0) app.innerHTML = `<div class="q">${listHtml()}<details class="askd" ${s.draft || s.askOpen ? "open" : ""}><summary>✍️ Listede yok mu? Kendi cümlenle yaz</summary>${askHtml()}</details></div>`;
   else if (s.step === 1) { const d = intent().detail; app.innerHTML = stepper() + `<div class="q"><h2>${esc(d.title)}</h2><div class="opts">${d.options.map(o => opt("detail", o)).join("")}</div>${back}</div>`; }
   else if (s.step === 2) app.innerHTML = stepper() + `<div class="q"><h2>Para ödemeye hazır mısın?</h2><div class="opts">${D.budgets.map(b => opt("budget", b)).join("")}</div>${back}</div>`;
@@ -445,7 +453,7 @@ function cardHtml(c, i, top, other) {
     : `${k.total > 0 ? `<small>vergi hariç${k.date ? " · " + fmtDate(k.date) + " fiyatı" : ""}</small>` : ""}`;
   const tools = [...new Set(c.steps.map(([t]) => t))];
   const chain = tools.map(t => { const tl = toolOf(t); return `<span class="tchip ${tl.logo ? "" : "nl"}">${tl.logo ? `<span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path fill="${tl.logo.color}" d="${tl.logo.svg}"/></svg></span>` : ""}<span class="tn">${esc(tl.name)}${tl.role ? `<small>${esc(tl.role)}</small>` : ""}</span></span>`; }).join(`<span class="arr" aria-hidden="true">→</span>`);
-  const links = tools.map(t => { const tl = toolOf(t); return `<span class="tl">${toolLink(tl, tl.name + " ↗")}${tl.role ? `<small>${esc(tl.role)}</small>` : ""}</span>`; }).join("");
+  const links = tools.map(t => { const tl = toolOf(t), pls = c.steps.filter(x => x[0] === t).map(x => planOf(t, x[1])); return `<span class="tl">${toolLink(tl, tl.name + " ↗", pls.find(x => x.price !== 0) || pls[0])}${tl.role ? `<small>${esc(tl.role)}</small>` : ""}</span>`; }).join("");
   const full = top && i === 0; // yalnızca önerimiz adımları açık gelir
   const mine = ticks[c.id] || [];
   const done = c.steps.filter((_, n) => mine.includes(n)).length, all = c.steps.length;
@@ -461,7 +469,7 @@ function cardHtml(c, i, top, other) {
       const pr = pl.price == null ? (pl.local ? `Ücretli: ${pl.label}, Türkiye'de ayda ${pl.local}` : `${pl.label}: fiyatı henüz kontrol etmedik`) : pl.price > 0 ? `Ücretli: ${pl.label}, ayda ${pl.price} $` : "";
       const ok = mine.includes(n);
       const lines = String(how || "").split("\n").filter(Boolean);
-      return `<li class="${ok ? "ok" : ""}"><span class="num" aria-hidden="true">${ok ? "✓" : n + 1}</span><details class="sd" ${full && n === 0 && !ok ? "open" : ""}><summary><span class="ac">${esc(a)}</span><span class="pl">${esc(tool.name)}${paid ? ` · <em class="paid">ücretli</em>` : ""}</span></summary><div class="how">${lines.map(x => `<p>${esc(x)}</p>`).join("")}${pr ? `<p class="pl">${esc(pr)}${pl.note ? " · " + esc(pl.note) : ""}</p>` : ""}<span class="open">${toolLink(tool, "Aç: " + tool.name + " ↗")}</span><button class="tick" data-tick="${n}" aria-pressed="${ok}">${ok ? "✓ Yapıldı (geri al)" : "Bu adımı yaptım ✓"}</button></div></details></li>`; }).join("")}</ol>
+      return `<li class="${ok ? "ok" : ""}"><span class="num" aria-hidden="true">${ok ? "✓" : n + 1}</span><details class="sd" ${full && n === 0 && !ok ? "open" : ""}><summary><span class="ac">${esc(a)}</span><span class="pl">${esc(tool.name)}${paid ? ` · <em class="paid">ücretli</em>` : ""}</span></summary><div class="how">${lines.map(x => `<p>${esc(x)}</p>`).join("")}${pr ? `<p class="pl">${esc(pr)}${pl.note ? " · " + esc(pl.note) : ""}</p>` : ""}<span class="open">${toolLink(tool, "Aç: " + tool.name + " ↗", pl)}</span><button class="tick" data-tick="${n}" aria-pressed="${ok}">${ok ? "✓ Yapıldı (geri al)" : "Bu adımı yaptım ✓"}</button></div></details></li>`; }).join("")}</ol>
     ${c.example ? `<a class="ex" href="${esc(c.example.url)}" target="_blank" rel="noopener noreferrer">▶ Örnek videoyu izle${c.example.kind ? ` <small>${esc(c.example.kind)}${c.example.owner ? " · " + esc(c.example.owner) : ""}</small>` : ""}</a>` : ""}
     ${upHtml(c, k)}
     ${k.credits ? `<p style="margin-top:8px;font-size:12px">Ücretli üyelikte her üretim aylık hakkından düşer; hak bitince yeni ayı beklersin ya da ek ödersin.</p>` : ""}
@@ -472,15 +480,16 @@ function cardHtml(c, i, top, other) {
 
 // Yalnızca ücretsiz kartlarda: ne zaman ücretliye geçilir, hangi plan, resmî fiyat ve kontrol tarihi. Düz resmî link, komisyon yok.
 // Araç linki: affiliate linki doluysa onu kullanır ve tıklamadan önce görünür "Reklam" etiketi ekler: etiket bağlantının önünde, tıklamadan önce görünür (Ticari Reklam Yönetmeliği m.23/A yaklaşımı).
-const toolLink = (tool, text) => tool.aff
+// Bağlantı plana göre: ücretsiz adım aracın kendisini, ücretli plan fiyat sayfasını açar (plan.url boşsa aracın genel adresi).
+const toolLink = (tool, text, plan) => tool.aff
   ? `<span class="ad" title="Bu bağlantıdan ücretli plan alırsan komisyon kazanabiliriz; fiyatın değişmez">Reklam · ${esc(tool.name)}</span><a href="${esc(tool.aff)}" target="_blank" rel="sponsored noopener noreferrer">${esc(text)}</a>`
-  : `<a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+  : `<a href="${esc((plan && plan.url) || tool.url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
 function upHtml(c, k) {
   const u = c.upgrade;
   if (!u || k.total !== 0 || k.unknown || topPaid) return "";
   const tool = toolOf(u.tool), pl = planOf(u.tool, u.plan);
   const pr = pl.price == null ? (pl.local ? `Türkiye'de ayda ${pl.local}${pl.checked ? " · " + fmtDate(pl.checked) + " fiyatı" : ""}` : "fiyatı henüz kontrol etmedik, üye olmadan önce sitesinde bak") : `ayda ${pl.price} $, vergi hariç${pl.checked ? " · " + fmtDate(pl.checked) + " fiyatı" : ""}`;
-  return `<details class="up"><summary>📈 Büyüyünce geç</summary><p>${esc(u.when)}.</p><p>${toolLink(tool, tool.name + " " + pl.label + " ↗")}: ${esc(pr)}${pl.note ? " · " + esc(pl.note) : ""}</p><p class="muted">Gerekmedikçe ödeme yapma; ücretsiz yol başlamak için yeterli.</p></details>`;
+  return `<details class="up"><summary>📈 Büyüyünce geç</summary><p>${esc(u.when)}.</p><p>${toolLink(tool, tool.name + " " + pl.label + " ↗", pl)}: ${esc(pr)}${pl.note ? " · " + esc(pl.note) : ""}</p><p class="muted">Gerekmedikçe ödeme yapma; ücretsiz yol başlamak için yeterli.</p></details>`;
 }
 
 function confetti(el) {
@@ -538,7 +547,7 @@ app.addEventListener("click", e => {
   else if (t.dataset.detail) next = () => { s.detail = t.dataset.detail; s.step = 2; };
   else if (t.dataset.budget) next = () => { s.budget = t.dataset.budget; s.step = 3; };
   else if ("all" in t.dataset) { s.all = !s.all; render(); return; }
-  else if ("back" in t.dataset) { s.step = Math.max(0, s.step - 1); render(); return; }
+  else if ("back" in t.dataset) { if (history.state && history.state.prev === s.step - 1) history.back(); else { s.step = Math.max(0, s.step - 1); render(); } return; }
   else if (t.dataset.goto) { s.mine = null; s.step = +t.dataset.goto; render(); return; }
   else if ("copy" in t.dataset) { const txt = app.querySelector("#fp")?.textContent || ""; (navigator.clipboard?.writeText(txt) || Promise.reject()).then(() => { t.textContent = "Kopyalandı ✓"; }, () => { t.textContent = "Kopyalanamadı; metni seçip kopyala"; }); return; }
   else if ("restart" in t.dataset) { Object.assign(s, { step: 0, intent: null, detail: null, budget: null, mine: null, draft: "" }); render(); return; }
@@ -550,7 +559,7 @@ app.addEventListener("click", e => {
 });
 app.addEventListener("submit", e => { e.preventDefault(); if (e.target.id === "ask") onAsk(e.target); });
 app.addEventListener("input", e => { if (e.target.id === "askt") s.draft = e.target.value; });
-window.addEventListener("hashchange", () => { if (openPreset(location.hash.slice(1))) render(); });
+window.addEventListener("hashchange", () => { if (history.state && history.state.ny) return; if (openPreset(location.hash.slice(1))) render(); });
 openPreset(location.hash.slice(1));
 render(false);
 })();

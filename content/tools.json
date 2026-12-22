@@ -10,7 +10,8 @@
           "id": "free",
           "label": "Ücretsiz sürüm",
           "price": 0,
-          "checked": "2026-12-06"
+          "checked": "2026-12-06",
+          "url": "https://chatgpt.com/"
         },
         {
           "id": "plus",
@@ -31,7 +32,8 @@
           "id": "free",
           "label": "Ücretsiz sürüm",
           "price": 0,
-          "checked": "2026-12-06"
+          "checked": "2026-12-06",
+          "url": "https://claude.ai/"
         },
         {
           "id": "pro",
@@ -102,7 +104,8 @@
           "label": "Ücretsiz sürüm",
           "price": 0,
           "checked": "2026-12-12",
-          "note": "Ayda 3 video, üzerinde logo olur"
+          "note": "Ayda 3 video, üzerinde logo olur",
+          "url": "https://www.heygen.com/"
         },
         {
           "id": "creator",
@@ -123,7 +126,8 @@
         {
           "id": "free",
           "label": "Ücretsiz sürüm",
-          "price": 0
+          "price": 0,
+          "url": "https://www.capcut.com/"
         },
         {
           "id": "pro",
@@ -145,7 +149,8 @@
           "id": "free",
           "label": "Ücretsiz sürüm",
           "price": 0,
-          "checked": "2026-12-12"
+          "checked": "2026-12-12",
+          "url": "https://www.canva.com/"
         },
         {
           "id": "pro",
@@ -172,7 +177,8 @@
           "label": "Premium",
           "price": null,
           "checked": null,
-          "note": ""
+          "note": "",
+          "url": "https://clipchamp.com/en/pricing/"
         }
       ],
       "role": "video düzenler"
@@ -194,7 +200,8 @@
           "price": null,
           "checked": "2026-12-12",
           "note": "Google AI Pro üyeliğine dahil; Türkiye fiyatı",
-          "local": "869,99 TL"
+          "local": "869,99 TL",
+          "url": "https://gemini.google/subscriptions/"
         }
       ],
       "role": "dosyanı okur"
@@ -256,7 +263,8 @@
         {
           "id": "free",
           "label": "Ücretsiz sürüm",
-          "price": 0
+          "price": 0,
+          "url": "https://gemini.google.com/"
         },
         {
           "id": "pro",
@@ -285,7 +293,8 @@
           "label": "Indie Dev",
           "price": 15,
           "checked": "2026-12-12",
-          "note": "Resmî SSS sayfası, tarih yazmıyor"
+          "note": "Resmî SSS sayfası, tarih yazmıyor",
+          "url": "https://rosebud.ai/pricing"
         }
       ],
       "role": "oyun yapar"
@@ -299,7 +308,8 @@
         {
           "id": "free",
           "label": "Ücretsiz sürüm",
-          "price": 0
+          "price": 0,
+          "url": "https://gdevelop.io/"
         },
         {
           "id": "paid",
@@ -342,7 +352,8 @@
           "id": "free",
           "label": "Ücretsiz sürüm",
           "price": 0,
-          "note": "günlük sınırlı"
+          "note": "günlük sınırlı",
+          "url": "https://lovable.dev/"
         },
         {
           "id": "paid",
@@ -378,7 +389,8 @@
           "id": "free",
           "label": "Satış başına kesinti",
           "price": 0,
-          "note": "Türkiye'den ödeme alma kontrol edilmedi"
+          "note": "Türkiye'den ödeme alma kontrol edilmedi",
+          "url": "https://gumroad.com/"
         }
       ],
       "role": "satış sayfası"
@@ -411,7 +423,8 @@
           "label": "Ücretsiz sürüm",
           "price": 0,
           "checked": "2026-12-12",
-          "note": "Günde 50 kredi; şarkılar yalnızca kişisel kullanım, para kazanılamaz"
+          "note": "Günde 50 kredi; şarkılar yalnızca kişisel kullanım, para kazanılamaz",
+          "url": "https://suno.com/"
         },
         {
           "id": "pro",
@@ -434,7 +447,8 @@
           "label": "Ücretsiz plan",
           "price": 0,
           "checked": "2026-12-12",
-          "note": "Aylık ücret yok; her siparişte ürün ve kargo bedelini sen ödersin"
+          "note": "Aylık ücret yok; her siparişte ürün ve kargo bedelini sen ödersin",
+          "url": "https://printify.com/"
         },
         {
           "id": "premium",
