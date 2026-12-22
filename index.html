@@ -221,10 +221,13 @@ details.stp{margin:10px 0 0;padding:0;border:0}details.stp>summary{color:var(--a
 .bigj img{width:104px;height:104px;border-radius:12px;object-fit:cover;display:block}
 .bigj b{display:block;font:700 18px/1.2 Manrope,sans-serif;margin-bottom:4px}.bigj small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
 .cred{margin:8px 2px 16px;font-size:13px;color:var(--mute)}
-.moreb{width:100%;min-height:52px;border:1px solid var(--line);border-radius:16px;background:none;color:var(--ink);font:600 16px Manrope,sans-serif;cursor:pointer}
-.rows{margin-top:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
-.row{display:block;width:100%;min-height:56px;padding:10px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
-.row:last-child{border:0}.row:hover,.row:focus-visible{background:var(--card2);outline:none}.row b{display:block;font-weight:600}.row small{color:var(--mute);font-size:13.5px}
+.moreh{font:700 18px/1.3 Manrope,sans-serif;margin:22px 0 10px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini button{display:flex;align-items:center;gap:9px;min-height:50px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:600 14.5px/1.25 Inter,sans-serif;text-align:left;cursor:pointer}
+.mini .emo{width:auto;height:auto;background:none;border:0;padding:0;font-size:18px;flex:none}
+.mini button:hover,.mini button:focus-visible{background:var(--card);border-color:var(--acc);outline:none}
+.moreb{display:block;width:100%;min-height:46px;margin-top:4px;border:0;background:none;color:var(--ink2);font:600 15px Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(min-width:620px){.mini{grid-template-columns:repeat(3,1fr)}}
 .qn{margin:14px 0 2px;color:var(--mute);font-size:14px}
 .opt .emo{display:none}.opt{min-height:64px;background:var(--card)}
 .sum{margin:12px 0 6px;color:var(--mute);font-size:14px}.sum button{border:0;background:none;min-height:44px;padding:0;color:var(--mute);cursor:pointer}
@@ -345,15 +348,16 @@ const opt = (act, o) => `<button class="opt" data-${act}="${esc(o.id)}">${emo(o.
 const back = `<button class="back" data-back>← Geri</button>`;
 
 
-// İlk ekran: kendi denememizi yaptığımız üç iş resimle; diğerleri tek düğmenin arkasında.
+// İlk ekran: kendi denememizi yaptığımız üç iş resimle; altında diğer işlerin kısa listesi (6 tane, kalanı "Tümünü gör" ile).
 // Kendi denememizin kısa, sessiz görüntüsü; hareket istemeyen kullanıcıda yalnızca resim.
 const clip = i => calm ? `<img src="${esc(i.pic)}" alt="">` : `<video src="${esc(i.pic.replace(/\.jpg$/, ".mp4"))}" poster="${esc(i.pic)}" muted loop autoplay playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>`;
 function listHtml() {
   const big = D.intents.filter(i => i.pic), more = D.intents.filter(i => !i.pic);
   return `<div class="big3">${big.map(i => `<button class="bigj" data-intent="${esc(i.id)}">${clip(i)}<span><b>${esc(i.lead || i.title)}</b><small>${esc(i.desc)}</small></span></button>`).join("")}</div>
     <p class="cred">Görüntüler kendi denemelerimizden.</p>
-    <button class="moreb" data-all aria-expanded="${!!s.all}">${s.all ? "Diğer işleri gizle" : "Başka bir iş yapmak istiyorum"}</button>
-    ${s.all ? `<div class="rows">${more.map(i => `<button class="row" data-intent="${esc(i.id)}"><b>${esc(i.title)}</b><small>${esc(i.desc || "")}</small></button>`).join("")}</div>` : ""}`;
+    <h2 class="moreh">Başka ne yapabilirsin?</h2>
+    <div class="mini">${(s.all ? more : more.slice(0, 6)).map(i => `<button data-intent="${esc(i.id)}">${emo(i.icon)}<span>${esc(i.lead || i.title)}</span></button>`).join("")}</div>
+    ${more.length > 6 ? `<button class="moreb" data-all aria-expanded="${!!s.all}">${s.all ? "Daha az göster" : "Tümünü gör"}</button>` : ""}`;
 }
 const askHtml = () => `<form class="ask" id="ask"><label for="askt">✍️ Kendi cümlenle anlat</label>
   <textarea id="askt" maxlength="300" placeholder="Örn: Kedimle ilgili yüzümü göstermeden komik kısa videolar yapmak istiyorum, para harcamak istemiyorum.">${esc(s.draft)}</textarea>
