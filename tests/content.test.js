@@ -9,9 +9,9 @@ const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, "../content", 
 const D = normalize(read("tools.json"), read("flow.json"));
 
 test("içerik dosyaları okunuyor ve beklenen sayılar korunuyor", () => {
-  assert.strictEqual(D.intents.length, 13);
-  assert.strictEqual(D.intents.reduce((n, i) => n + i.cards.length, 0), 57);
-  assert.strictEqual(D.presets.length, 7);
+  assert.strictEqual(D.intents.length, 12);
+  assert.strictEqual(D.intents.reduce((n, i) => n + i.cards.length, 0), 55);
+  assert.strictEqual(D.presets.length, 6);
   assert.strictEqual(D.budgets.length, 3);
 });
 
@@ -144,10 +144,10 @@ test("yasal alt bilgi: iletişim, gizlilik ve telif bölümleri var, Google Font
   for (const f of ["inter-latin", "inter-latin-ext", "manrope-latin", "manrope-latin-ext"]) assert.ok(fs.existsSync(path.join(__dirname, "../fonts", f + ".woff2")), f);
 });
 
-test("ChatGPT'yi tanıma yolu: bütçe sormaz, her adımda ne yapılacağı yazar", () => {
-  const it = D.intents.find(i => i.id === "first");
-  assert.ok(it.skipBudget);
-  for (const c of it.cards) { assert.ok(c.before); assert.ok(c.steps.some(s => s[4].copy)); for (const s of c.steps) assert.ok(s[3].length > 20, c.id); }
+test("iş listesi: kullanıcının onayladığı adlar ve sıra", () => {
+  assert.deepStrictEqual(D.intents.filter(i => !i.pic).map(i => i.title), [
+    "AI karakter / sanal influencer hesabı", "Dijital ürün sat", "Tişört ve kupa baskısıyla sat", "Fiverr'da AI ile hizmet sat",
+    "AI ile şarkı yap", "Basit bir uygulama yap", "Instagram gönderisi tasarla", "Kendi web sayfanı yap", "Bir konuyu araştır"]);
   assert.ok(D.glossary.length >= 6);
 });
 
