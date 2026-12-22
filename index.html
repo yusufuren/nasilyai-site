@@ -52,13 +52,13 @@ h2{font:800 24px/1.15 Manrope,sans-serif;margin:8px 0 14px;letter-spacing:-.02em
 .emo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;line-height:1}
 .tile b{font:700 15px/1.25 Manrope,sans-serif}
 .tile small{color:var(--mute);font-size:12px;line-height:1.35}
-.c0 .emo{background:var(--in)}.c1 .emo{background:var(--in)}.c2 .emo{background:var(--in)}.c3 .emo{background:var(--in)}.c4 .emo{background:var(--in)}.c5 .emo{background:var(--in)}
+.c0 .emo{background:#3b2921}.c1 .emo{background:#2c3324}.c2 .emo{background:#26303a}.c3 .emo{background:#352838}.c4 .emo{background:#3a3222}.c5 .emo{background:#23332f}
 
 /* liste seçenekleri */
 .opts{display:grid;gap:10px}
 .opt{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-align:left;cursor:pointer;transition:transform .15s,border-color .15s}
 .opt:hover,.opt:focus-visible{border-color:var(--acc);outline:none;transform:translateY(-2px)}
-.opt .emo{width:46px;height:46px;font-size:24px;flex:none;background:var(--in)}
+.opt .emo{width:46px;height:46px;font-size:24px;flex:none;background:#3b2921}
 .opt b{display:block;font-weight:600}.opt small{color:var(--mute);font-size:13px}
 .picked{border-color:var(--acc)!important;background:var(--card2);animation:pop .25s ease}
 .picked::after{content:"✓";position:absolute;top:8px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#211714;display:grid;place-items:center;font-size:13px;font-weight:800}
@@ -203,7 +203,6 @@ li.ok .how .tick{background:var(--okbg)}
 .start{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:16px;border:1px solid var(--acc);border-radius:20px;background:linear-gradient(140deg,#3a2419,var(--nt) 70%);text-align:left;cursor:pointer}
 .start:hover,.start:focus-visible{background:#3a2419;outline:2px solid var(--acc);outline-offset:2px}
 .start .emo{flex:none;background:#191715}.start b{display:block;font:700 17px/1.25 Manrope,sans-serif}.start small{color:var(--ink2);font-size:14px}.start .ra{margin-left:auto;color:var(--acc);font-size:20px}
-.job small.d{color:var(--mute);font-size:13px;line-height:1.35}
 .before{margin:12px 0 0!important;padding:10px 12px;border-radius:12px;background:var(--in);color:var(--ink2)!important}.before b{color:var(--ink)}
 .cp{margin:4px 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--field);overflow:hidden}
 .cp p{margin:0;padding:11px 12px;color:var(--ink);font-size:14.5px;line-height:1.5}
@@ -222,14 +221,8 @@ details.stp{margin:10px 0 0;padding:0;border:0}details.stp>summary{color:var(--a
 .bigj b{display:block;font:700 18px/1.2 Manrope,sans-serif;margin-bottom:4px}.bigj small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
 .cred{margin:8px 2px 16px;font-size:13px;color:var(--mute)}
 .moreh{font:700 18px/1.3 Manrope,sans-serif;margin:22px 0 10px}
-.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mini button{display:flex;align-items:center;gap:9px;min-height:50px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:600 14.5px/1.25 Inter,sans-serif;text-align:left;cursor:pointer}
-.mini .emo{width:auto;height:auto;background:none;border:0;padding:0;font-size:18px;flex:none}
-.mini button:hover,.mini button:focus-visible{background:var(--card);border-color:var(--acc);outline:none}
+.moreh+.jobs{padding:0}
 .moreb{display:block;width:100%;min-height:46px;margin-top:4px;border:0;background:none;color:var(--ink2);font:600 15px Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-@media(min-width:620px){.mini{grid-template-columns:repeat(3,1fr)}}
-.qn{margin:14px 0 2px;color:var(--mute);font-size:14px}
-.opt .emo{display:none}.opt{min-height:64px;background:var(--card)}
 .sum{margin:12px 0 6px;color:var(--mute);font-size:14px}.sum button{border:0;background:none;min-height:44px;padding:0;color:var(--mute);cursor:pointer}
 .card.top.first{border-color:var(--line)}.card h3{font-size:24px;margin-top:2px}.card>p{font-size:16px;color:var(--ink2)}
 .price b{font-size:18px}.before{background:none!important;padding:0!important}
@@ -253,17 +246,21 @@ li{background:var(--in)}details.sd summary .ac{font-size:16px}details.sd summary
 .bigj>span{position:absolute;z-index:2;left:14px;right:14px;top:13px;color:#fff}
 .bigj b{font:800 17px/1.15 Manrope,sans-serif;letter-spacing:-.01em;margin-bottom:5px}.bigj:first-child b{font-size:25px;letter-spacing:-.03em}
 .bigj small{color:#eee4d8;font-size:13px;line-height:1.35}.bigj:first-child small{font-size:15px;max-width:30ch}
-.bigj:first-child::after{content:"→";position:absolute;z-index:2;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#211714;font-size:21px;font-weight:700}
+/* ok: fareyle üstüne gelince üç kartta da aynı; dokunmatikte hep görünür. Altyazı kartında yazının üstünde durur. */
+.bigj::after{content:"→";position:absolute;z-index:2;right:12px;bottom:46px;width:36px;height:36px;transition:opacity .18s,transform .18s;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#211714;font-size:21px;font-weight:700}
+.bigj:first-child::after{bottom:12px;width:44px;height:44px}
+@media(hover:hover) and (pointer:fine){.bigj::after{opacity:0;transform:translateX(-6px)}.bigj:hover::after,.bigj:focus-visible::after,.bigj.picked::after{opacity:1;transform:none}}
+@media(max-width:359px){.bigj:not(:first-child) small{display:none}}
 .bigj.picked{animation:none;outline:3px solid var(--acc)}
 .shot{position:relative;margin:4px 0 14px;border-radius:18px;overflow:hidden;aspect-ratio:16/8;background:#111}
 .shot img,.shot video{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
 .shot span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;color:#fff;font:700 16px/1.25 Manrope,sans-serif;background:linear-gradient(0deg,rgba(15,12,10,.85),transparent)}
-.card .how p{color:var(--ink2)}.card .how .stuck,.card .how .see{color:var(--ink2)}.bigj:not(:first-child) b::after{content:" →"}
+.card .how p{color:var(--ink2)}.card .how .stuck,.card .how .see{color:var(--ink2)}
 /* rota çizgisi: adımları birbirine bağlar */
 ol{gap:0}ol>li{position:relative;background:none;padding:12px 0;border-radius:0}
 ol>li:not(:last-child)::before{content:"";position:absolute;left:15px;top:46px;bottom:-10px;width:2px;background:repeating-linear-gradient(180deg,var(--line) 0 6px,transparent 6px 11px)}
 ol>li.ok:not(:last-child)::before{background:var(--ok)}.num{border-radius:50%;background:var(--card);color:var(--ink)}
-@media(min-width:620px){.big3{grid-template-columns:1fr 1fr 1fr}.bigj,.bigj:first-child{grid-column:auto;aspect-ratio:1/1.1}.bigj:first-child b{font-size:17px;letter-spacing:-.01em}.bigj:first-child small{font-size:13px}}
+@media(min-width:620px){.big3{grid-template-columns:1fr 1fr 1fr}.bigj,.bigj:first-child{grid-column:auto;aspect-ratio:1/1.1}.bigj:first-child b{font-size:17px;letter-spacing:-.01em}.bigj:first-child small{font-size:13px}.bigj::after,.bigj:first-child::after{bottom:56px;width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -342,7 +339,13 @@ function cost(card) {
   return { total, unknown, soft, credits, date: [...dates].sort()[0] };
 }
 
-const qNo = () => `<p class="qn">Soru ${s.step + 1} / 3</p>`;
+const LABELS = ["İş", "Durum", "Bütçe", "Yolun"];
+const stepper = () => {
+  const parts = LABELS.map((l, i) => `<div class="dot ${i < s.step ? "done" : i === s.step ? "on" : ""}"><i>${i < s.step ? "✓" : i === 3 ? "★" : i + 1}</i><span>${l}</span></div>`);
+  const out = []; parts.forEach((p, i) => { out.push(p); if (i < 3) out.push(`<div class="track ${i < s.step ? "done" : ""}"><b></b></div>`); });
+  const left = 3 - s.step;
+  return `<div class="stepper" aria-label="Adım ${s.step + 1} / 3">${out.join("")}</div><p class="left">${left <= 0 ? "" : left === 3 ? "" : left === 1 ? "Son bir dokunuş kaldı!" : left + " dokunuş kaldı"}</p>`;
+};
 const emo = (icon, cls = "") => `<span class="emo ${cls}" aria-hidden="true">${esc(icon || "•")}</span>`;
 const opt = (act, o) => `<button class="opt" data-${act}="${esc(o.id)}">${emo(o.icon)}<span><b>${esc(o.title)}</b>${o.desc ? `<small>${esc(o.desc)}</small>` : ""}</span></button>`;
 const back = `<button class="back" data-back>← Geri</button>`;
@@ -356,7 +359,7 @@ function listHtml() {
   return `<div class="big3">${big.map(i => `<button class="bigj" data-intent="${esc(i.id)}">${clip(i)}<span><b>${esc(i.lead || i.title)}</b><small>${esc(i.desc)}</small></span></button>`).join("")}</div>
     <p class="cred">Görüntüler kendi denemelerimizden.</p>
     <h2 class="moreh">Başka ne yapabilirsin?</h2>
-    <div class="mini">${(s.all ? more : more.slice(0, 6)).map(i => `<button data-intent="${esc(i.id)}">${emo(i.icon)}<span>${esc(i.lead || i.title)}</span></button>`).join("")}</div>
+    <div class="jobs">${(s.all ? more : more.slice(0, 6)).map((i, n) => `<button class="job c${n % 6}" data-intent="${esc(i.id)}">${emo(i.icon)}<b>${esc(i.title)}</b><span class="jf"><small>${i.cards.length} yol</small><span class="ra" aria-hidden="true">→</span></span></button>`).join("")}</div>
     ${more.length > 6 ? `<button class="moreb" data-all aria-expanded="${!!s.all}">${s.all ? "Daha az göster" : "Tümünü gör"}</button>` : ""}`;
 }
 const askHtml = () => `<form class="ask" id="ask"><label for="askt">✍️ Kendi cümlenle anlat</label>
@@ -462,8 +465,8 @@ function render(scroll = true) {
   const want = s.step === 3 ? (D.presets.find(p => p.intent === s.intent && p.detail === s.detail && p.budget === s.budget)?.id || "") : "";
   if (location.hash.slice(1) !== want) history.replaceState(null, "", want ? "#" + want : location.pathname + location.search);
   if (s.step === 0) app.innerHTML = `<div class="q">${listHtml()}<details class="askd" ${s.draft || s.askOpen ? "open" : ""}><summary>✍️ Listede yok mu? Kendi cümlenle yaz</summary>${askHtml()}</details></div>`;
-  else if (s.step === 1) { const d = intent().detail; app.innerHTML = qNo() + `<div class="q"><h2>${esc(d.title)}</h2><div class="opts">${d.options.map(o => opt("detail", o)).join("")}</div>${back}</div>`; }
-  else if (s.step === 2) app.innerHTML = qNo() + `<div class="q"><h2>Para ödemeye hazır mısın?</h2><div class="opts">${D.budgets.map(b => opt("budget", b)).join("")}</div>${back}</div>`;
+  else if (s.step === 1) { const d = intent().detail; app.innerHTML = stepper() + `<div class="q"><h2>${esc(d.title)}</h2><div class="opts">${d.options.map(o => opt("detail", o)).join("")}</div>${back}</div>`; }
+  else if (s.step === 2) app.innerHTML = stepper() + `<div class="q"><h2>Para ödemeye hazır mısın?</h2><div class="opts">${D.budgets.map(b => opt("budget", b)).join("")}</div>${back}</div>`;
   else results();
   if (scroll) window.scrollTo({ top: s.step === 0 ? 0 : app.offsetTop - 8, behavior: calm ? "auto" : "smooth" });
 }
