@@ -107,46 +107,37 @@
           "fits": [
             "text"
           ],
-          "desc": "Metni ve sesi yapay zekâ hazırlar, görüntüleri sen dizersin. Yüzün ve sesin görünmez.",
+          "desc": "Yazıyı yapay zekâ yazar, sesi yapay zekâ okur, sen birleştirirsin.",
           "steps": [
             {
               "tool": "chatgpt",
               "plan": "free",
-              "text": "Videoda okunacak metni yazdır",
-              "how": "chatgpt.com adresini aç. Denemek için hesap şart değil.\nAşağıdaki mesajı kopyala, “ahtapotlar” yerine kendi konunu yaz ve gönder.",
-              "copy": "Ahtapotlar hakkında 30 saniyelik, merak uyandıran bir YouTube Shorts metni yaz. Türkçe olsun, ilk cümle izleyiciyi tutsun. Bilgiler bilimsel olarak doğru olsun. Sadece okunacak metni yaz.",
-              "see": "Birkaç kısa paragraf. Bu, videoda okunacak metin.",
-              "stuck": "Yanlış bilgi verebilir. Bize “ahtapotun dokuz beyni var” dedi. “Bu kısım doğru mu? Düzelt.” diye sorunca düzeltti. Önemli bilgiyi bir de sen kontrol et."
+              "text": "Konunu seç, metni yazdır",
+              "how": "“Kediler hakkında 30 saniyelik, merak uyandıran bir Shorts metni yaz” gibi sor.\nİlk cümle izleyiciyi tutmalı; beğenmezsen “daha merak uyandırıcı yap” de."
             },
             {
               "tool": "elevenlabs",
               "plan": "free",
               "text": "Metni Türkçe seslendir",
-              "how": "ElevenLabs yazıyı sese çevirir. Ücretsiz hesap aç, “Text to Speech” (yazıdan sese) bölümüne gir.\nSes adına dokun, aramaya “Turkish” yaz. Dinle, birini seç.\nMetnini büyük kutuya yapıştır, “Generate speech” düğmesine bas.",
-              "see": "Aynı metnin iki farklı okunuşu. Daha doğal olanı indir; MP3 adlı bir ses dosyası iner.",
-              "stuck": "Ücretsiz sesle para kazandığın bir video yayımlayamazsın, paylaşırken başlığa “elevenlabs.io” yazman gerekir. Biz denememizi ücretli Starter planıyla yaptık."
+              "how": "Ücretsiz hesap aç, Text to Speech bölümüne metni yapıştır.\nTürkçe konuşabilen bir ses seç, dinle, beğenince MP3 indir.\nÜcretsiz ses kazanç amaçlı videoda kullanılamıyor ve paylaşırken başlığa “elevenlabs.io” yazman gerekiyor; para kazanmaya başlarsan ücretli plana geç."
             },
             {
               "tool": "capcut",
               "plan": "free",
-              "text": "Görüntüleri sesin üstüne diz",
-              "how": "CapCut video düzenleme programıdır. capcut.com'da ücretsiz hesap aç, yeni proje başlat, boyutu 9:16 seç (telefon ekranı gibi dikey).\nİndirdiğin ses dosyasını yükle, alttaki şeride sürükle.\n“Öğeler → Stok videolar” bölümünde konunu ara; üç dört görüntüyü sırayla sesin üstüne koy.",
-              "see": "Altta ses, üstünde sırayla görüntüler. Oynat düğmesiyle izleyebilirsin.",
-              "stuck": "Aramayı İngilizce yaz. Biz “octopus” yazınca yemek videoları çıktı, “ocean underwater” ile deniz görüntüsü bulduk. Kenarlarda boşluk kalırsa görüntüye dokunup “Doldur”u seç."
+              "text": "Görüntüleri bul ve sese diz",
+              "how": "Yeni proje aç, sesi ekle.\nUygulamanın kendi stok video kütüphanesinden konuya uygun kısa görüntüler seç, sesin üstüne diz."
             },
             {
               "tool": "capcut",
               "plan": "free",
-              "text": "Altyazıyı ekle, videoyu indir",
-              "how": "“Alt yazılar → Otomatik alt yazı”ya gir, dili Türkçe seç, oluştur.\nHer satırı oku, yanlışları düzelt. Sonra “Dışa aktar → İndir”, 1080p ve MP4 seç.",
-              "see": "Bilgisayarında altyazılı, dikey bir video dosyası.",
-              "stuck": "Ücretsiz sürümde otomatik altyazı ayda 1 kez çalışıyordu ve indirdikten sonraki değişiklik ücretli üyelik istedi (13 Ara 2026). Bütün düzeltmeleri indirmeden önce bitir. Bizde “bir” kelimesi üç yerde “1” yazılmıştı."
+              "text": "Altyazıyı ekle, dikey kaydet",
+              "how": "“Otomatik altyazı”ya dokun, dili Türkçe seç.\nYanlış kelimeleri düzelt; 9:16 dikey olarak dışa aktar."
             },
             {
               "tool": "youtube",
               "plan": "free",
-              "text": "YouTube'a kısa video olarak yükle",
-              "how": "YouTube'da + işaretine, sonra “Short”a dokun, videonu seç. Başlığa konunu yaz.\nAçıklamaya yapay zekâ sesi kullandığını yaz; YouTube sorarsa doğru cevap ver."
+              "text": "Shorts olarak yükle",
+              "how": "YouTube uygulamasında + → Short yükle.\nBaşlığa konuyu yaz; yapay zekâ sesi kullandığını açıklamada belirt."
             }
           ],
           "upgrade": {
@@ -165,8 +156,7 @@
             "length": "4:31",
             "checked": "2026-12-17",
             "thumb": "content/media/faceless-egitim.jpg"
-          },
-          "before": "Merak ettiğin bir konu ve üç ücretsiz hesap: ElevenLabs, CapCut, YouTube. Biz bu yolu bilgisayarda denedik; telefonda düğmelerin yeri farklı olabilir."
+          }
         },
         {
           "id": "fl-media",
@@ -387,9 +377,7 @@
         }
       ],
       "pic": "content/media/is-faceless.jpg",
-      "lead": "Yüzüm görünmeden kısa video",
-      "noticeLast": true,
-      "shot": "Bizim ilk videomuz. Görüntüler CapCut'ın hazır kütüphanesinden."
+      "lead": "Yüzüm görünmeden kısa video"
     },
     {
       "id": "captions",
@@ -452,36 +440,19 @@
           "fits": [
             "subs"
           ],
-          "desc": "Tarayıcıda açılan ücretsiz Clipchamp ile. Program kurmana gerek yok.",
+          "desc": "Windows bilgisayarlarda hazır gelen programla.",
           "steps": [
             {
               "tool": "clipchamp",
               "plan": "free",
-              "text": "Videonu Clipchamp'e yükle",
-              "how": "clipchamp.com'a gir, Microsoft hesabınla oturum aç. “Yeni video oluştur”a bas.\n“Medyanı içe aktar” ile videonu seç, alttaki şeride sürükle.",
-              "see": "Videon ekranda; altta videonun şeridi."
-            },
-            {
-              "tool": "clipchamp",
-              "plan": "free",
               "text": "Otomatik altyazıyı aç",
-              "how": "Alttaki şeritte videona dokun. Sağda “Açıklamalı alt yazılar”a gir, “Otomatik alt yazıları aç”a bas.\nAçılan pencerede dili Türkçe yap, “Medya dökümünü oluştur”a bas.",
-              "see": "Sağda, saniyeleriyle birlikte konuşmanın yazılı hâli.",
-              "stuck": "Yazılar anlamsızsa dil İngilizce kalmıştır; bizde kendiliğinden İngilizce geldi. Türkçe seçip tekrar dene."
+              "how": "Videoyu ekle → sağdaki Altyazılar → Otomatik altyazı; Türkçe seç."
             },
             {
               "tool": "clipchamp",
               "plan": "free",
-              "text": "Yanlışları düzelt",
-              "how": "Videoyu oynatırken sağdaki listeyi oku. Yanlış kelimeye tıkla, düzelt. En çok isimlere, sayılara ve noktalara bak.",
-              "stuck": "Bizde bir kelime yanlış duyulmuş, bir nokta yanlış yere konmuştu. Otomatik demek hatasız demek değil."
-            },
-            {
-              "tool": "clipchamp",
-              "plan": "free",
-              "text": "Videoyu indir",
-              "how": "Sağ üstte “Dışarı aktar”a bas, 1080p seç.",
-              "see": "Altyazısı içinde bir video dosyası. Bizde ücretsizdi ve üzerinde logo yoktu (13 Ara 2026)."
+              "text": "Yanlışları düzelt, kaydet",
+              "how": "Metni düzelt, 1080p dışa aktar."
             }
           ],
           "upgrade": {
@@ -500,8 +471,7 @@
             "length": "2:14",
             "checked": "2026-12-17",
             "thumb": "content/media/altyazi-egitim.jpg"
-          },
-          "before": "Bilgisayarında, içinde konuşma olan bir video ve bir Microsoft hesabı (ücretsiz açılır)."
+          }
         },
         {
           "id": "cp-voice-free",
@@ -578,8 +548,7 @@
         }
       ],
       "pic": "content/media/is-altyazi.jpg",
-      "lead": "Videoma yazı eklemek",
-      "shot": "Bizim denememiz: altyazıyı program yazdı, hataları biz düzelttik."
+      "lead": "Videoma yazı eklemek"
     },
     {
       "id": "game",
@@ -615,25 +584,19 @@
               "tool": "claude",
               "plan": "free",
               "text": "Oyununu tarif et",
-              "how": "Claude, ChatGPT gibi yazıyla konuştuğun bir yapay zekâ; kod da yazar. claude.ai'de ücretsiz hesap aç, mesajı yapıştır.",
-              "copy": "Göktaşlarından kaçan basit bir uzay gemisi oyunu yap. Telefonda parmakla dokunarak oynansın, bilgisayarda ok tuşlarıyla. Ekrandaki yazılar Türkçe olsun. Skor ve “Tekrar oyna” düğmesi olsun.",
-              "see": "Sağ tarafta oyunun açılır, hemen oynayabilirsin."
+              "how": "“Göktaşlarından kaçan bir uzay gemisi oyunu yap, telefonda dokunarak oynansın” gibi yaz."
             },
             {
               "tool": "claude",
               "plan": "free",
-              "text": "Oyna, beğenmediğin yeri düzelttir",
-              "how": "Birkaç tur oyna. Neyi değiştirmek istiyorsan düz cümleyle yaz.",
-              "copy": "Oyun biraz yavaş ve renkler soluk. Biraz hızlandır, renkleri canlı yap, her 10 puanda zorluk artsın.",
-              "see": "Oyunun yeni sürümü. Yukarıdaki görüntü, bizim oyunumuzun bu mesajdan sonraki hâli."
+              "text": "Oyna, düzelttir",
+              "how": "Oyun sağ tarafta açılır; zor, yavaş ya da renksiz gelen yeri söyle, düzeltsin."
             },
             {
               "tool": "itchio",
               "plan": "free",
-              "text": "itch.io'ya koy, linkini gönder",
-              "how": "itch.io, herkesin oyununu ücretsiz yayımladığı bir site. Ücretsiz Claude oyunu linkle paylaştırmıyor (17 Ara 2026), o yüzden buraya koyuyoruz.\nClaude'da “Dışa aktar”a bas; oyun yeni sekmede açılır. Mac'te Safari'de Cmd+S ile “Sayfa Kaynağı” olarak kaydet.\nitch.io'da hesap aç, yeni proje oluştur, türü HTML seç, dosyayı yükle. Yapay zekâ sorusuna “Evet” de, sayfayı herkese açık yap.",
-              "see": "Oyununun kendi adresi; linki istediğine gönder.",
-              "stuck": "Kullanıcı adında ve adreste Türkçe harf kullanma. Biz “goktasi” yazmadığımız için adresimiz “gkta-kas” oldu."
+              "text": "itch.io'ya koy, linki gönder",
+              "how": "Ücretsiz Claude oyunu linkle paylaştırmıyor. “Dışa aktar” ile oyunu aç, Cmd+S ile “Sayfa Kaynağı” olarak kaydet. itch.io'da yeni proje aç, türü HTML seç, dosyayı yükle, yapay zekâ sorusuna “Evet” de. Herkese açık yapınca oyunun linki hazır."
             }
           ],
           "upgrade": {
@@ -652,8 +615,7 @@
             "kind": "",
             "owner": "",
             "checked": ""
-          },
-          "before": "Bir oyun fikri ve ücretsiz Claude hesabı (e-postayla açılır). Biz bilgisayarda denedik."
+          }
         },
         {
           "id": "gm-gemini",
@@ -848,9 +810,7 @@
         }
       ],
       "pic": "content/media/is-oyun.jpg",
-      "lead": "Kendi oyunumu yapmak",
-      "noticeLast": true,
-      "shot": "Bizim oyunumuz: iki mesajla bu hâle geldi."
+      "lead": "Kendi oyunumu yapmak"
     },
     {
       "id": "aichar",
@@ -2537,40 +2497,6 @@
           }
         }
       ]
-    }
-  ],
-  "glossary": [
-    {
-      "term": "Yapay zekâ (AI)",
-      "text": "Yazdığın isteğe göre yazı, ses, görsel ya da kod üreten program. AI, İngilizce kısaltması."
-    },
-    {
-      "term": "ChatGPT, Claude, Gemini",
-      "text": "Yazıyla konuştuğun yapay zekâlar. Üçü de benzer çalışır, biriyle başlaman yeter."
-    },
-    {
-      "term": "Prompt (komut)",
-      "text": "Yapay zekâya yazdığın istek. Özel bir dili yok; düz Türkçe yazarsın."
-    },
-    {
-      "term": "Faceless video",
-      "text": "Çeken kişinin yüzünün görünmediği video. Görüntü, ses ve yazıyla anlatılır."
-    },
-    {
-      "term": "Shorts, Reels",
-      "text": "YouTube'un ve Instagram'ın kısa, dikey videoları."
-    },
-    {
-      "term": "Kredi",
-      "text": "Bazı araçlarda aylık kullanım hakkın. Her üretimde azalır."
-    },
-    {
-      "term": "Ticari kullanım",
-      "text": "Ürettiğin şeyi para kazanmak için kullanman. Bazı ücretsiz planlarda yasaktır."
-    },
-    {
-      "term": "Dışa aktar",
-      "text": "Bitirdiğin işi dosya olarak indirmek."
     }
   ]
 }

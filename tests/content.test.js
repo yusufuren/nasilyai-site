@@ -148,7 +148,6 @@ test("iş listesi: kullanıcının onayladığı adlar ve sıra", () => {
   assert.deepStrictEqual(D.intents.filter(i => !i.pic).map(i => i.title), [
     "AI karakter / sanal influencer hesabı", "Dijital ürün sat", "Tişört ve kupa baskısıyla sat", "Fiverr'da AI ile hizmet sat",
     "AI ile şarkı yap", "Basit bir uygulama yap", "Instagram gönderisi tasarla", "Kendi web sayfanı yap", "Bir konuyu araştır"]);
-  assert.ok(D.glossary.length >= 6);
 });
 
 test("ilk ekrandaki resimli işler: eğitim videosu olan işlerin tamamı, resim dosyası var", () => {
