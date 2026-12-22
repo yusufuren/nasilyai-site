@@ -974,7 +974,8 @@
             "plan": "plus"
           }
         }
-      ]
+      ],
+      "lead": "ChatGPT'yi tanı"
     },
     {
       "id": "social",
@@ -1126,7 +1127,8 @@
             "checked": ""
           }
         }
-      ]
+      ],
+      "lead": "Instagram gönderisi"
     },
     {
       "id": "digital",
@@ -1432,7 +1434,8 @@
             "checked": ""
           }
         }
-      ]
+      ],
+      "lead": "Dijital ürün satışı"
     },
     {
       "id": "music",
@@ -1536,7 +1539,8 @@
             "checked": ""
           }
         }
-      ]
+      ],
+      "lead": "Şarkı"
     },
     {
       "id": "app",
@@ -1779,7 +1783,8 @@
             "checked": ""
           }
         }
-      ]
+      ],
+      "lead": "Uygulama"
     },
     {
       "id": "research",
@@ -1943,7 +1948,8 @@
             "checked": ""
           }
         }
-      ]
+      ],
+      "lead": "Konu araştırma"
     },
     {
       "id": "aichar",
@@ -2119,7 +2125,8 @@
             "checked": ""
           }
         }
-      ]
+      ],
+      "lead": "AI karakter"
     },
     {
       "id": "pod",
@@ -2308,7 +2315,8 @@
             "checked": ""
           }
         }
-      ]
+      ],
+      "lead": "Tişört ve kupa"
     },
     {
       "id": "fiverr",
@@ -2490,7 +2498,8 @@
             "checked": ""
           }
         }
-      ]
+      ],
+      "lead": "Fiverr'da iş"
     },
     {
       "id": "site",
@@ -2660,7 +2669,8 @@
             "checked": ""
           }
         }
-      ]
+      ],
+      "lead": "Web sayfası"
     }
   ],
   "glossary": [
