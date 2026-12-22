@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="İstediğin işi anlat, sana uygun AI yolunu bul. Faceless video, altyazı, oyun ve dijital ürün için araç sırası, fiyat ve adım adım eğitim.">
 <link rel="canonical" href="https://nasilyai.com/">
-<title>Nasıl YAI? prototip</title>
+<title>Nasıl YAI? Yapay zekâyla ilk işini birlikte yapalım</title>
 <style>
 /* Yazı tipleri sitede barındırılır (SIL OFL 1.1, fonts/ klasörü); Google'a istek gitmez. */
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -198,7 +198,7 @@ li.ok .num{background:var(--ok);border-color:var(--ok);color:#1b2a1b}
 .how .tick{display:block;width:auto;height:auto;min-height:44px;margin-top:10px;padding:8px 14px;border-radius:12px;border:1px solid var(--ok);color:var(--ok);font-size:14px;font-weight:700;background:none}
 li.ok .how .tick{background:#22301f}
 /* ilk ekran: kendi denemelerimizin görüntüsüyle üç iş, altında diğer işler */
-.hook{font-size:33px;line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:10px 0 6px}.wrap>.sub{font-size:16px;color:var(--ink2);margin-bottom:18px}
+.hook{font-size:33px;line-height:1.2;letter-spacing:-.035em;font-weight:800;margin:10px 0 6px}.wrap>.sub{font-size:16px;color:var(--ink2);margin-bottom:18px}
 .cred{margin:8px 2px 16px;font-size:13px;color:var(--mute)}
 .moreh{font:700 18px/1.3 Manrope,sans-serif;margin:22px 0 10px}
 .moreh+.jobs{padding:0}
@@ -291,17 +291,20 @@ let ticks = {};
 try { ticks = JSON.parse(localStorage.getItem("ny-ticks") || "{}") || {}; } catch (_) { ticks = {}; }
 const saveTicks = () => { try { localStorage.setItem("ny-ticks", JSON.stringify(ticks)); } catch (_) {} };
 
+// Sağlayıcı Türkiye'de TL satıyorsa ekranda resmî TL fiyatı görünür; plan.price (USD liste) yalnızca bütçe eşiği ve sıralama için kalır.
+const tlFmt = n => n.toLocaleString("tr-TR") + " TL";
+
 function cost(card) {
-  const seen = new Set(); let total = 0, unknown = false, soft = false, dates = new Set(), credits = false;
+  const seen = new Set(); let total = 0, usd = 0, tl = 0, unknown = false, soft = false, dates = new Set(), credits = false;
   for (const [t, p] of card.steps) {
     const key = t + ":" + p; if (seen.has(key)) continue; seen.add(key);
     const tool = toolOf(t), plan = planOf(t, p);
-    if (plan.price == null) unknown = true; else total += plan.price;
+    if (plan.price == null) unknown = true; else { total += plan.price; if (plan.tl) tl += plan.tl; else usd += plan.price; }
     if (plan.price > 0 && !plan.checked) unknown = true;
-    if (plan.checked) dates.add(plan.checked); else soft = true;
+    if (plan.checked) { if (plan.price > 0) dates.add(plan.checked); } else soft = true;
     if (tool.credits && plan.price > 0) credits = true;
   }
-  return { total, unknown, soft, credits, date: [...dates].sort()[0] };
+  return { total, usd, tl, unknown, soft, credits, date: [...dates].sort()[0] };
 }
 
 const LABELS = ["İş", "Durum", "Bütçe", "Yolun"];
@@ -395,7 +398,7 @@ function applyMine(m) {
 
 const mineHtml = () => {
   const m = s.mine; if (!m) return "";
-  if (!m.ai) return `<section class="mine"><h3>✍️ Yazdığına göre seçtik</h3><p>Bu önizlemede yapay zekâ bağlı değil; yazdığını anahtar kelimelerle eşledik. Aşağıdaki seçimleri ✎ ile değiştirebilirsin.</p></section>`;
+  if (!m.ai) return `<section class="mine"><h3>✍️ Yazdığına göre seçtik</h3><p>Yazdığına en yakın yolu seçtik. Tam uymuyorsa aşağıdaki seçimlere dokunup değiştir.</p></section>`;
   return `<section class="mine"><h3>✨ Sana özel başlangıç</h3>${m.inCatalog ? "" : `<p class="warn">Tam bu iş için hazır yolumuz yok; en yakın yolu gösteriyoruz.</p>`}${m.summary ? `<p>${esc(m.summary)}</p>` : ""}
     ${m.firstPrompt ? `<p style="margin-bottom:6px"><b>İlk yazacağın komut:</b></p><pre id="fp">${esc(m.firstPrompt)}</pre><button class="copy" data-copy>Komutu kopyala</button>` : ""}
     ${m.checklist.length ? `<ul>${m.checklist.map(c => `<li style="display:list-item;background:none;padding:2px 0">${esc(c)}</li>`).join("")}</ul>` : ""}
@@ -448,9 +451,9 @@ function render(scroll = true) {
 let topPaid = false;
 function cardHtml(c, i, top, other) {
   const k = cost(c), fits = c.fits.includes(s.detail);
-  const price = k.total === 0 && !k.unknown ? "Ücretsiz" : `Ayda ${k.total} $${k.unknown ? "+" : ""}`;
+  const price = k.total === 0 && !k.unknown ? "Ücretsiz" : `Ayda ${[k.usd ? k.usd + " $" : "", k.tl ? tlFmt(k.tl) : ""].filter(Boolean).join(" + ") || "0 $"}${k.unknown ? "+" : ""}`;
   const meta = k.unknown ? `<small class="warn">bazı fiyatlar henüz kontrol edilmedi</small>`
-    : `${k.total > 0 ? `<small>vergi hariç${k.date ? " · " + fmtDate(k.date) + " fiyatı" : ""}</small>` : ""}`;
+    : `${k.total > 0 ? `<small>${k.usd ? "vergi hariç" : "Türkiye fiyatı"}${k.date ? " · " + fmtDate(k.date) + (k.usd ? " fiyatı" : "") : ""}</small>` : ""}`;
   const tools = [...new Set(c.steps.map(([t]) => t))];
   const chain = tools.map(t => { const tl = toolOf(t); return `<span class="tchip ${tl.logo ? "" : "nl"}">${tl.logo ? `<span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path fill="${tl.logo.color}" d="${tl.logo.svg}"/></svg></span>` : ""}<span class="tn">${esc(tl.name)}${tl.role ? `<small>${esc(tl.role)}</small>` : ""}</span></span>`; }).join(`<span class="arr" aria-hidden="true">→</span>`);
   const links = tools.map(t => { const tl = toolOf(t), pls = c.steps.filter(x => x[0] === t).map(x => planOf(t, x[1])); return `<span class="tl">${toolLink(tl, tl.name + " ↗", pls.find(x => x.price !== 0) || pls[0])}${tl.role ? `<small>${esc(tl.role)}</small>` : ""}</span>`; }).join("");
@@ -466,7 +469,7 @@ function cardHtml(c, i, top, other) {
     <div class="meter"><span class="cnt">${done}/${all} adım</span><div class="track"><b style="width:${Math.round(done / all * 100)}%"></b></div></div>
     <ol>${c.steps.map(([t, p, a, how], n) => { const tool = toolOf(t), pl = planOf(t, p);
       const paid = pl.price == null || pl.price > 0;
-      const pr = pl.price == null ? (pl.local ? `Ücretli: ${pl.label}, Türkiye'de ayda ${pl.local}` : `${pl.label}: fiyatı henüz kontrol etmedik`) : pl.price > 0 ? `Ücretli: ${pl.label}, ayda ${pl.price} $` : "";
+      const pr = pl.price == null ? (pl.local ? `Ücretli: ${pl.label}, Türkiye'de ayda ${pl.local}` : `${pl.label}: fiyatı henüz kontrol etmedik`) : pl.price > 0 ? `Ücretli: ${pl.label}, ayda ${pl.tl ? tlFmt(pl.tl) : pl.price + " $"}` : "";
       const ok = mine.includes(n);
       const lines = String(how || "").split("\n").filter(Boolean);
       return `<li class="${ok ? "ok" : ""}"><span class="num" aria-hidden="true">${ok ? "✓" : n + 1}</span><details class="sd" ${full && n === 0 && !ok ? "open" : ""}><summary><span class="ac">${esc(a)}</span><span class="pl">${esc(tool.name)}${paid ? ` · <em class="paid">ücretli</em>` : ""}</span></summary><div class="how">${lines.map(x => `<p>${esc(x)}</p>`).join("")}${pr ? `<p class="pl">${esc(pr)}${pl.note ? " · " + esc(pl.note) : ""}</p>` : ""}<span class="open">${toolLink(tool, "Aç: " + tool.name + " ↗", pl)}</span><button class="tick" data-tick="${n}" aria-pressed="${ok}">${ok ? "✓ Yapıldı (geri al)" : "Bu adımı yaptım ✓"}</button></div></details></li>`; }).join("")}</ol>
@@ -488,7 +491,7 @@ function upHtml(c, k) {
   const u = c.upgrade;
   if (!u || k.total !== 0 || k.unknown || topPaid) return "";
   const tool = toolOf(u.tool), pl = planOf(u.tool, u.plan);
-  const pr = pl.price == null ? (pl.local ? `Türkiye'de ayda ${pl.local}${pl.checked ? " · " + fmtDate(pl.checked) + " fiyatı" : ""}` : "fiyatı henüz kontrol etmedik, üye olmadan önce sitesinde bak") : `ayda ${pl.price} $, vergi hariç${pl.checked ? " · " + fmtDate(pl.checked) + " fiyatı" : ""}`;
+  const pr = pl.price == null ? (pl.local ? `Türkiye'de ayda ${pl.local}${pl.checked ? " · " + fmtDate(pl.checked) + " fiyatı" : ""}` : "fiyatı henüz kontrol etmedik, üye olmadan önce sitesinde bak") : `${pl.tl ? "Türkiye'de ayda " + tlFmt(pl.tl) : "ayda " + pl.price + " $, vergi hariç"}${pl.checked ? " · " + fmtDate(pl.checked) + " fiyatı" : ""}`;
   return `<details class="up"><summary>📈 Büyüyünce geç</summary><p>${esc(u.when)}.</p><p>${toolLink(tool, tool.name + " " + pl.label + " ↗", pl)}: ${esc(pr)}${pl.note ? " · " + esc(pl.note) : ""}</p><p class="muted">Gerekmedikçe ödeme yapma; ücretsiz yol başlamak için yeterli.</p></details>`;
 }
 
@@ -511,7 +514,7 @@ function results() {
   main.splice(0, main.length, ...shown);
   topPaid = !!main[0] && main[0].k.total > 0;
   const rest = scored.filter(x => !main.includes(x)).sort((x, y) => (y.inB - x.inB) || (x.k.total - y.k.total));
-  const tag = x => !x.inB ? "Bütçeni aşıyor" : "Senin durumuna tam uymuyor";
+  const tag = x => !x.inB ? "Bütçeni aşıyor" : x.fit ? "" : "Senin durumuna tam uymuyor";
   app.innerHTML = stepper() + `<section class="head">${main.length ? `<h2>İşte yolun</h2><p>${main.length > 1 ? `${main.length} yol var; ilki önerimiz. ` : ""}Bir adıma dokun: nasıl yapılacağı açılır, bitince “Bu adımı yaptım” de.</p>` : `<h2>Bu bütçeyle tam uyan yol yok</h2><p>En yakın seçenekler aşağıda; bütçeni değiştirerek de bakabilirsin.</p>`}</section>
     <div class="chips"><button class="chip" data-goto="0">${esc(it.icon)} ${esc(it.title)} ✎</button><button class="chip" data-goto="1">${esc(d.icon || "")} ${esc(d.title)} ✎</button><button class="chip" data-goto="2">${esc(b.icon || "")} ${esc(b.title)} ✎</button></div>
     ${mineHtml()}
