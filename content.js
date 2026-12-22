@@ -11,7 +11,7 @@
       for (const p of t.plans || []) {
         if (!p || !p.id) continue;
         const price = p.price === "" || p.price == null || isNaN(Number(p.price)) ? null : Number(p.price);
-        plans[p.id] = { label: p.label || p.id, price, local: p.local || "", checked: p.checked || null, note: p.note || "", url: /^https:\/\//.test(p.url || "") ? p.url : "" };
+        plans[p.id] = { label: p.label || p.id, price, local: p.local || "", tl: Number(p.tl) > 0 ? Number(p.tl) : null, checked: p.checked || null, note: p.note || "", url: /^https:\/\//.test(p.url || "") ? p.url : "" };
       }
       // logo yalnızca marka kuralları kontrol edilip izin verildiyse doldurulur (svg path + resmî renk); yoksa sadece ad gösterilir
       const lg = t.logo && typeof t.logo.svg === "string" && /^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]+$/.test(t.logo.svg) ? { svg: t.logo.svg, color: /^#[0-9a-fA-F]{6}$/.test(t.logo.color || "") ? t.logo.color : "#000000" } : null;

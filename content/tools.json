@@ -17,7 +17,7 @@
           "id": "plus",
           "label": "Plus",
           "price": 20,
-          "checked": "2026-12-06"
+          "checked": "2026-12-22"
         }
       ],
       "role": "metni yazar"
@@ -39,7 +39,7 @@
           "id": "pro",
           "label": "Pro",
           "price": 20,
-          "checked": "2026-12-06"
+          "checked": "2026-12-22"
         }
       ],
       "role": "yazar, kodlar"
@@ -61,7 +61,7 @@
           "id": "starter",
           "label": "Starter",
           "price": 6,
-          "checked": "2026-12-12",
+          "checked": "2026-12-22",
           "note": "Ayda yaklaşık 30 dk ses"
         }
       ],
@@ -87,7 +87,7 @@
           "id": "standard",
           "label": "Standard",
           "price": 15,
-          "checked": "2026-12-12",
+          "checked": "2026-12-22",
           "note": "Ayda sınırlı sayıda kısa sahne"
         }
       ],
@@ -111,7 +111,7 @@
           "id": "creator",
           "label": "Creator",
           "price": 29,
-          "checked": "2026-12-12",
+          "checked": "2026-12-22",
           "note": "Logosuz video, aylık sınırla"
         }
       ],
@@ -133,8 +133,9 @@
           "id": "pro",
           "label": "Pro",
           "price": null,
-          "checked": null,
-          "note": "Fiyat ülkeye, cihaza ve kampanyaya göre değişiyor; uygulamada gör"
+          "checked": "2026-12-22",
+          "note": "Kampanyaya ve cihaza göre değişebilir",
+          "local": "399,99 TL"
         }
       ],
       "role": "video düzenler"
@@ -156,7 +157,8 @@
           "id": "pro",
           "label": "Pro",
           "price": 18,
-          "checked": "2026-12-12"
+          "checked": "2026-12-22",
+          "tl": 240
         }
       ],
       "role": "tasarım yapar"
@@ -359,7 +361,7 @@
           "id": "paid",
           "label": "Pro",
           "price": 25,
-          "checked": "2026-12-12",
+          "checked": "2026-12-22",
           "note": "Ayda 100 kredi"
         }
       ],
@@ -430,8 +432,9 @@
           "id": "pro",
           "label": "Pro",
           "price": 10,
-          "checked": "2026-12-12",
-          "note": "Ayda 2.500 kredi; üyeyken ürettiğin şarkılara ticari kullanım hakkı"
+          "checked": "2026-12-22",
+          "note": "Ayda 2.500 kredi; üyeyken ürettiğin şarkılara ticari kullanım hakkı",
+          "tl": 400
         }
       ]
     },

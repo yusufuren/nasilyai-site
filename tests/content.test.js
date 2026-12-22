@@ -170,3 +170,10 @@ test("telefonun geri tuşu önceki soruya döner; 'Deneme sürümü' etiketi yok
   assert.ok(html.includes("history.pushState") && html.includes('addEventListener("popstate"'));
   assert.ok(!html.includes("Deneme sürümü"));
 });
+
+test("Türkiye'de TL satan araçlarda resmî TL fiyatı ve kontrol tarihi var", () => {
+  assert.strictEqual(D.tools.canva.plans.pro.tl, 240);
+  assert.strictEqual(D.tools.suno.plans.pro.tl, 400);
+  assert.strictEqual(D.tools.capcut.plans.pro.local, "399,99 TL");
+  for (const p of [D.tools.canva.plans.pro, D.tools.suno.plans.pro, D.tools.capcut.plans.pro]) assert.ok(p.checked);
+});
