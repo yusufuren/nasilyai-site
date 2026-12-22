@@ -89,126 +89,10 @@
   ],
   "intents": [
     {
-      "id": "first",
-      "title": "Yapay zekâyı ilk kez deneyeceğim",
-      "icon": "👋",
-      "desc": "Bugün tek bir mesaj yaz, nasıl çalıştığını gör",
-      "featured": true,
-      "skipBudget": true,
-      "notice": "Yapay zekâya kimlik numarası, şifre, kart bilgisi ya da başkasının özel bilgisini yazma. Emin görünerek yanlış da söyleyebilir; önemli bir bilgiyi mutlaka başka yerden kontrol et.",
-      "detail": {
-        "title": "İlk denemende ne yapsın?",
-        "options": [
-          {
-            "id": "write",
-            "title": "Benim yerime bir mesaj yazsın",
-            "icon": "✉️"
-          },
-          {
-            "id": "explain",
-            "title": "Anlamadığım bir şeyi anlatsın",
-            "icon": "💡"
-          }
-        ]
-      },
-      "cards": [
-        {
-          "id": "fs-write",
-          "title": "İlk mesajını yazdır",
-          "desc": "Ev sahibine, müşteriye ya da öğretmene göndereceğin mesajı birlikte hazırlayın.",
-          "fits": [
-            "write"
-          ],
-          "before": "Telefonun ya da bilgisayarın yeter. Uygulama indirmen gerekmiyor.",
-          "steps": [
-            {
-              "tool": "chatgpt",
-              "plan": "free",
-              "text": "ChatGPT'yi aç",
-              "how": "Tarayıcında chatgpt.com adresine gir. Denemek için hesap açman şart değil.\nChatGPT, yazıyla konuştuğun bir yapay zekâ: ne istediğini yazarsın, cevabı yazıyla verir.",
-              "see": "Ortada boş bir yazı kutusu. Mesajını oraya yazacaksın."
-            },
-            {
-              "tool": "chatgpt",
-              "plan": "free",
-              "text": "Hazır mesajı yapıştır, gönder",
-              "how": "Aşağıdaki mesajı kopyala, kutuya yapıştır. Kendi durumuna göre değiştir, sonra ok düğmesine bas.",
-              "copy": "Ev sahibime bir mesaj yaz. Kombi iki gündür çalışmıyor, bu hafta tamir ettirmesini istiyorum. Kibar ama net olsun. En fazla 4 cümle yaz.",
-              "see": "Birkaç saniye içinde hazır bir mesaj gelir.",
-              "stuck": "Cevap çok genel geldiyse eksik bilgi vermişsindir. Kime yazdığını, ne istediğini ve ne kadar uzun olacağını ekle."
-            },
-            {
-              "tool": "chatgpt",
-              "plan": "free",
-              "text": "Beğenmediğin yeri söyle",
-              "how": "Baştan başlama. Aynı sohbette ne değişsin istiyorsan onu yaz.",
-              "copy": "Daha samimi yaz ve ilk cümleyi kısalt.",
-              "see": "Aynı mesajın düzeltilmiş hâli gelir. İstediğin kadar tekrar düzelttirebilirsin."
-            },
-            {
-              "tool": "chatgpt",
-              "plan": "free",
-              "text": "Oku, düzelt, gönder",
-              "how": "Mesajı baştan sona oku. Senin söylemediğin bir tarih, isim ya da bilgi eklendiyse sil. Sonra kopyalayıp gönder."
-            }
-          ],
-          "upgrade": {
-            "when": "Her gün kullanıyor ve ücretsiz sınıra sık takılıyorsan",
-            "tool": "chatgpt",
-            "plan": "plus"
-          }
-        },
-        {
-          "id": "fs-explain",
-          "title": "Anlamadığın bir konuyu sor",
-          "desc": "Bir terimi, bir kuralı ya da haberde geçen bir konuyu sade dille anlattır.",
-          "fits": [
-            "explain"
-          ],
-          "before": "Telefonun ya da bilgisayarın yeter. Uygulama indirmen gerekmiyor.",
-          "steps": [
-            {
-              "tool": "chatgpt",
-              "plan": "free",
-              "text": "ChatGPT'yi aç",
-              "how": "Tarayıcında chatgpt.com adresine gir. Denemek için hesap açman şart değil.\nChatGPT, yazıyla konuştuğun bir yapay zekâ: ne istediğini yazarsın, cevabı yazıyla verir.",
-              "see": "Ortada boş bir yazı kutusu. Sorunu oraya yazacaksın."
-            },
-            {
-              "tool": "chatgpt",
-              "plan": "free",
-              "text": "Hazır soruyu yapıştır, gönder",
-              "how": "Aşağıdaki soruyu kopyala, “enflasyon” yerine kendi merak ettiğin konuyu yaz.",
-              "copy": "Enflasyon nedir? Hiç bilmeyen birine anlatır gibi, günlük hayattan bir örnekle anlat. En fazla 5 cümle yaz.",
-              "see": "Kısa, örnekli bir açıklama."
-            },
-            {
-              "tool": "chatgpt",
-              "plan": "free",
-              "text": "Takıldığın yeri tekrar sor",
-              "how": "Aynı sohbette devam et; aptalca soru yok.",
-              "copy": "Son kısmı anlamadım. Daha basit bir örnekle tekrar anlat."
-            },
-            {
-              "tool": "chatgpt",
-              "plan": "free",
-              "text": "Önemliyse kontrol et",
-              "how": "Sağlık, para ya da hukukla ilgiliyse cevaba güvenip karar verme. Resmî bir kaynaktan ya da uzmanından kontrol et.\nBizim denememizde “ahtapotun dokuz beyni var” diye yazdı; “Bu doğru mu?” diye sorunca düzeltti."
-            }
-          ],
-          "upgrade": {
-            "when": "Her gün kullanıyor ve ücretsiz sınıra sık takılıyorsan",
-            "tool": "chatgpt",
-            "plan": "plus"
-          }
-        }
-      ]
-    },
-    {
       "id": "faceless",
       "icon": "🎬",
       "title": "Faceless kısa video",
-      "desc": "Yüzün görünmeden: görüntü, ses ve yazıyla",
+      "desc": "Buna “faceless video” deniyor. Metni ve sesi yapay zekâ hazırlar.",
       "notice": "YouTube Temmuz 2026'dan beri şablon, tekrarlı AI videolara para ödemiyor. Kendi bakış açını ve emeğini kat. Kazanç garantisi yok.",
       "detail": {
         "title": "Elinde ne var?",
@@ -510,13 +394,17 @@
             "checked": ""
           }
         }
-      ]
+      ],
+      "pic": "content/media/is-faceless.jpg",
+      "lead": "Yüzüm görünmeden kısa video",
+      "noticeLast": true,
+      "shot": "Bizim ilk videomuz. Görüntüler CapCut'ın hazır kütüphanesinden."
     },
     {
       "id": "captions",
       "icon": "💬",
       "title": "Videoma altyazı veya ses ekle",
-      "desc": "Konuşman ekranda yazı olarak görünsün",
+      "desc": "Konuşman ekranda altyazı olarak görünür.",
       "notice": "",
       "detail": {
         "title": "Ne eklemek istiyorsun?",
@@ -697,13 +585,16 @@
             "checked": ""
           }
         }
-      ]
+      ],
+      "pic": "content/media/is-altyazi.jpg",
+      "lead": "Videoma yazı eklemek",
+      "shot": "Bizim denememiz: altyazıyı program yazdı, hataları biz düzelttik."
     },
     {
       "id": "game",
       "icon": "🎮",
       "title": "Basit bir oyun yap",
-      "desc": "Sen anlatırsın, yapay zekâ kodunu yazar",
+      "desc": "Sen tarif edersin, yapay zekâ kodunu yazar.",
       "notice": "Bu bir eğlence ve öğrenme işi; para kazandırma sözü yok. Oyunda kullandığın resim ve seslerin kullanım iznine bak.",
       "detail": {
         "title": "Oyunu nasıl paylaşacaksın?",
@@ -734,7 +625,7 @@
               "plan": "free",
               "text": "Oyununu tarif et",
               "how": "Claude, ChatGPT gibi yazıyla konuştuğun bir yapay zekâ; kod da yazar. claude.ai'de ücretsiz hesap aç, mesajı yapıştır.",
-              "copy": "Göktaşlarından kaçan basit bir uzay gemisi oyunu yap. Telefonda dokunarak, bilgisayarda ok tuşlarıyla oynansın. Puanı göster. Yazılar Türkçe olsun.",
+              "copy": "Göktaşlarından kaçan basit bir uzay gemisi oyunu yap. Telefonda parmakla dokunarak oynansın, bilgisayarda ok tuşlarıyla. Ekrandaki yazılar Türkçe olsun. Skor ve “Tekrar oyna” düğmesi olsun.",
               "see": "Sağ tarafta oyunun açılır, hemen oynayabilirsin."
             },
             {
@@ -742,8 +633,8 @@
               "plan": "free",
               "text": "Oyna, beğenmediğin yeri düzelttir",
               "how": "Birkaç tur oyna. Neyi değiştirmek istiyorsan düz cümleyle yaz.",
-              "copy": "Renkler daha canlı olsun ve her 10 puanda oyun biraz zorlaşsın.",
-              "see": "Oyunun yeni sürümü. Bizde tek mesajla değişti."
+              "copy": "Oyun biraz yavaş ve renkler soluk. Biraz hızlandır, renkleri canlı yap, her 10 puanda zorluk artsın.",
+              "see": "Oyunun yeni sürümü. Yukarıdaki görüntü, bizim oyunumuzun bu mesajdan sonraki hâli."
             },
             {
               "tool": "itchio",
@@ -962,6 +853,125 @@
             "kind": "",
             "owner": "",
             "checked": ""
+          }
+        }
+      ],
+      "pic": "content/media/is-oyun.jpg",
+      "lead": "Kendi oyunumu yapmak",
+      "noticeLast": true,
+      "shot": "Bizim oyunumuz: iki mesajla bu hâle geldi."
+    },
+    {
+      "id": "first",
+      "title": "Önce ChatGPT'yi tanıyayım",
+      "icon": "👋",
+      "desc": "Hiç açmadıysan tek mesajlık deneme",
+      "skipBudget": true,
+      "notice": "Yapay zekâya kimlik numarası, şifre, kart bilgisi ya da başkasının özel bilgisini yazma. Emin görünerek yanlış da söyleyebilir; önemli bir bilgiyi mutlaka başka yerden kontrol et.",
+      "detail": {
+        "title": "İlk denemende ne yapsın?",
+        "options": [
+          {
+            "id": "write",
+            "title": "Benim yerime bir mesaj yazsın",
+            "icon": "✉️"
+          },
+          {
+            "id": "explain",
+            "title": "Anlamadığım bir şeyi anlatsın",
+            "icon": "💡"
+          }
+        ]
+      },
+      "cards": [
+        {
+          "id": "fs-write",
+          "title": "İlk mesajını yazdır",
+          "desc": "Ev sahibine, müşteriye ya da öğretmene göndereceğin mesajı birlikte hazırlayın.",
+          "fits": [
+            "write"
+          ],
+          "before": "Telefonun ya da bilgisayarın yeter. Uygulama indirmen gerekmiyor.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "ChatGPT'yi aç",
+              "how": "Tarayıcında chatgpt.com adresine gir. Denemek için hesap açman şart değil.\nChatGPT, yazıyla konuştuğun bir yapay zekâ: ne istediğini yazarsın, cevabı yazıyla verir.",
+              "see": "Ortada boş bir yazı kutusu. Mesajını oraya yazacaksın."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Hazır mesajı yapıştır, gönder",
+              "how": "Aşağıdaki mesajı kopyala, kutuya yapıştır. Kendi durumuna göre değiştir, sonra ok düğmesine bas.",
+              "copy": "Ev sahibime bir mesaj yaz. Kombi iki gündür çalışmıyor, bu hafta tamir ettirmesini istiyorum. Kibar ama net olsun. En fazla 4 cümle yaz.",
+              "see": "Birkaç saniye içinde hazır bir mesaj gelir.",
+              "stuck": "Cevap çok genel geldiyse eksik bilgi vermişsindir. Kime yazdığını, ne istediğini ve ne kadar uzun olacağını ekle."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Beğenmediğin yeri söyle",
+              "how": "Baştan başlama. Aynı sohbette ne değişsin istiyorsan onu yaz.",
+              "copy": "Daha samimi yaz ve ilk cümleyi kısalt.",
+              "see": "Aynı mesajın düzeltilmiş hâli gelir. İstediğin kadar tekrar düzelttirebilirsin."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Oku, düzelt, gönder",
+              "how": "Mesajı baştan sona oku. Senin söylemediğin bir tarih, isim ya da bilgi eklendiyse sil. Sonra kopyalayıp gönder."
+            }
+          ],
+          "upgrade": {
+            "when": "Her gün kullanıyor ve ücretsiz sınıra sık takılıyorsan",
+            "tool": "chatgpt",
+            "plan": "plus"
+          }
+        },
+        {
+          "id": "fs-explain",
+          "title": "Anlamadığın bir konuyu sor",
+          "desc": "Bir terimi, bir kuralı ya da haberde geçen bir konuyu sade dille anlattır.",
+          "fits": [
+            "explain"
+          ],
+          "before": "Telefonun ya da bilgisayarın yeter. Uygulama indirmen gerekmiyor.",
+          "steps": [
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "ChatGPT'yi aç",
+              "how": "Tarayıcında chatgpt.com adresine gir. Denemek için hesap açman şart değil.\nChatGPT, yazıyla konuştuğun bir yapay zekâ: ne istediğini yazarsın, cevabı yazıyla verir.",
+              "see": "Ortada boş bir yazı kutusu. Sorunu oraya yazacaksın."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Hazır soruyu yapıştır, gönder",
+              "how": "Aşağıdaki soruyu kopyala, “enflasyon” yerine kendi merak ettiğin konuyu yaz.",
+              "copy": "Enflasyon nedir? Hiç bilmeyen birine anlatır gibi, günlük hayattan bir örnekle anlat. En fazla 5 cümle yaz.",
+              "see": "Kısa, örnekli bir açıklama."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Takıldığın yeri tekrar sor",
+              "how": "Aynı sohbette devam et; aptalca soru yok.",
+              "copy": "Son kısmı anlamadım. Daha basit bir örnekle tekrar anlat."
+            },
+            {
+              "tool": "chatgpt",
+              "plan": "free",
+              "text": "Önemliyse kontrol et",
+              "how": "Sağlık, para ya da hukukla ilgiliyse cevaba güvenip karar verme. Resmî bir kaynaktan ya da uzmanından kontrol et.\nBizim denememizde “ahtapotun dokuz beyni var” diye yazdı; “Bu doğru mu?” diye sorunca düzeltti."
+            }
+          ],
+          "upgrade": {
+            "when": "Her gün kullanıyor ve ücretsiz sınıra sık takılıyorsan",
+            "tool": "chatgpt",
+            "plan": "plus"
           }
         }
       ]

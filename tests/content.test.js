@@ -144,14 +144,15 @@ test("yasal alt bilgi: iletişim, gizlilik ve telif bölümleri var, Google Font
   for (const f of ["inter-latin", "inter-latin-ext", "manrope-latin", "manrope-latin-ext"]) assert.ok(fs.existsSync(path.join(__dirname, "../fonts", f + ".woff2")), f);
 });
 
-test("yeni başlayan yolu: ilk iş, bütçe sormaz, her adımda ne yapılacağı yazar", () => {
-  const it = D.intents[0];
-  assert.strictEqual(it.id, "first"); assert.ok(it.featured && it.skipBudget);
+test("ChatGPT'yi tanıma yolu: bütçe sormaz, her adımda ne yapılacağı yazar", () => {
+  const it = D.intents.find(i => i.id === "first");
+  assert.ok(it.skipBudget);
   for (const c of it.cards) { assert.ok(c.before); assert.ok(c.steps.some(s => s[4].copy)); for (const s of c.steps) assert.ok(s[3].length > 20, c.id); }
   assert.ok(D.glossary.length >= 6);
 });
 
-test("eğitim videosu olan işler ilk ekranda görünür", () => {
-  const jobs = D.intents.filter(i => !i.featured).slice(0, 6);
-  for (const i of D.intents) if (i.cards.some(c => c.tutorial)) assert.ok(jobs.includes(i), i.id);
+test("ilk ekrandaki resimli işler: eğitim videosu olan işlerin tamamı, resim dosyası var", () => {
+  const pics = D.intents.filter(i => i.pic);
+  assert.deepStrictEqual(pics.map(i => i.id), D.intents.filter(i => i.cards.some(c => c.tutorial)).map(i => i.id));
+  for (const i of pics) assert.ok(fs.existsSync(path.join(__dirname, "..", i.pic)), i.pic);
 });
