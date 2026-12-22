@@ -244,7 +244,8 @@ li.ok .how .tick{background:#22301f}
       <p>Öneri sırası yalnızca seçtiğin işe, durumuna ve bütçene göre belirlenir. Komisyon bu sırayı değiştirmez; ücretsiz yol işini görüyorsa onu da gösteririz. Sponsorlu içerik olursa ayrıca “Reklam” diye işaretlenir.</p>
     </details>
     <details><summary>Gizlilik</summary>
-      <p>Bu site form, hesap, çerez veya ziyaretçi ölçümü (analitik) kullanmaz; senden kişisel bilgi istemez. “Bu adımı yaptım” işaretlerin yalnızca kendi tarayıcında saklanır, bize gönderilmez; tarayıcı verilerini silince kaybolur.</p>
+      <p>Bu site hesap veya çerez kullanmaz; senden kişisel bilgi istemez. “Bu adımı yaptım” işaretlerin yalnızca kendi tarayıcında saklanır, bize gönderilmez; tarayıcı verilerini silince kaybolur.</p>
+      <p>Siteyi geliştirmek için çerez kullanmadan üç şeyi sayıyoruz: ziyaret, sonuç ekranının açılması ve araç ya da eğitim videosu bağlantısına tıklama. Sayımı GoatCounter hizmeti Finlandiya ve Almanya'daki sunucularda yapar. IP adresin ve tarayıcı bilgin sayım sırasında bu hizmete ulaşır; aynı ziyareti iki kez saymamak için en çok 8 saat bellekte tutulan rastgele bir kimlik üretilir, IP adresin kaydedilmez. Hangi siteden geldiğin ve reklam bağlantısının adı da sayıma eklenir. Kendi cümlenle yazdığın metin gönderilmez.</p>
       <p>Site GitHub Pages (GitHub Inc., ABD) üzerinde barındırılır; yazı tipleri dahil tüm dosyalar oradan gelir. GitHub, sayfayı sana ulaştırırken güvenlik amacıyla IP adresi gibi teknik kayıtları kendi kurallarına göre tutabilir; biz bu kayıtlara erişmiyor ve kullanmıyoruz.</p>
       <p>Bir araç bağlantısına ya da YouTube'daki eğitim videosuna tıkladığında o şirketin sitesine geçersin; oradaki çerez ve gizlilik kuralları o şirkete aittir. “Reklam” etiketli bağlantılar, satışın bize yazılabilmesi için araç şirketinin takip adresinden geçer.</p>
       <p>Bize e-posta yazarsan adresini ve mesajını yalnızca sana cevap vermek için kullanırız, başkasıyla paylaşmayız; silinmesini istersen yine e-postayla iletebilirsin. Kişisel verilerinle ilgili KVKK kapsamındaki taleplerini aşağıdaki adrese gönderebilirsin.</p>
@@ -278,6 +279,16 @@ const getAI = () => {
   if (!window.claude || typeof window.claude.use !== "function") return Promise.resolve(null);
   if (!aiP) aiP = Promise.race([window.claude.use("sample").catch(() => null), new Promise(r => setTimeout(() => r(null), 8000))]);
   return aiP;
+};
+// Çerezsiz sayaç (GoatCounter): yalnızca ziyaret, sonuç ekranı ve araç/video tıklaması sayılır; yazılan metin gönderilmez, tarayıcıya bir şey kaydedilmez.
+// Kayıt adı "kaynak/olay" biçimindedir. Kaynak, reklam linkindeki ?k= değeridir (ör. ?k=reklam-oyun); yoksa "dogal". Yalnızca canlı adreste çalışır.
+const COUNTER = "https://nasilyai.goatcounter.com/count";
+const SOURCE = (new URLSearchParams(location.search).get("k") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40) || "dogal";
+const count = name => {
+  if (location.hostname !== "nasilyai.com" || navigator.globalPrivacyControl) return;
+  const from = document.referrer ? new URL(document.referrer).origin : "";
+  const url = COUNTER + "?" + new URLSearchParams({ p: SOURCE + "/" + name, e: "true", r: from, rnd: Math.random().toString(36).slice(2, 8) });
+  try { if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url; } catch (_) {}
 };
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const intent = () => D.intents.find(i => i.id === s.intent);
@@ -437,6 +448,7 @@ function syncHistory(url) {
 }
 window.addEventListener("popstate", e => { if (e.state && e.state.ny) { Object.assign(s, e.state.ny); render(); } });
 
+let lastSeen = "";
 function render(scroll = true) {
   document.body.classList.toggle("res", s.step === 3); document.body.classList.toggle("in", s.step > 0);
   const want = s.step === 3 ? (D.presets.find(p => p.intent === s.intent && p.detail === s.detail && p.budget === s.budget)?.id || "") : "";
@@ -444,7 +456,7 @@ function render(scroll = true) {
   if (s.step === 0) app.innerHTML = `<div class="q">${listHtml()}<details class="askd" ${s.draft || s.askOpen ? "open" : ""}><summary>✍️ Listede yok mu? Kendi cümlenle yaz</summary>${askHtml()}</details></div>`;
   else if (s.step === 1) { const d = intent().detail; app.innerHTML = stepper() + `<div class="q"><h2>${esc(d.title)}</h2><div class="opts">${d.options.map(o => opt("detail", o)).join("")}</div>${back}</div>`; }
   else if (s.step === 2) app.innerHTML = stepper() + `<div class="q"><h2>Para ödemeye hazır mısın?</h2><div class="opts">${D.budgets.map(b => opt("budget", b)).join("")}</div>${back}</div>`;
-  else results();
+  else { results(); const seen = "sonuc/" + s.intent; if (seen !== lastSeen) { lastSeen = seen; count(seen); } }
   if (scroll) window.scrollTo({ top: s.step === 0 ? 0 : app.offsetTop - 8, behavior: calm ? "auto" : "smooth" });
 }
 
@@ -464,7 +476,7 @@ function cardHtml(c, i, top, other) {
     ${top ? `<span class="rank ${i ? "alt" : ""}">${i === 0 ? "★ Önerimiz" : (k.total === 0 && !k.unknown && topPaid ? "Ücretsiz başlamak istersen" : "Alternatif " + i)}</span>` : ""}
     <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>${other ? `<span class="fit warn">${esc(other)}</span>` : ""}
     <div class="price"><b>${price}</b>${meta}</div>
-    ${c.tutorial ? `<a class="tut" href="${esc(c.tutorial.url)}" target="_blank" rel="noopener noreferrer" aria-label="Eğitim videosunu YouTube'da izle${c.tutorial.length ? ", " + esc(c.tutorial.length) : ""}"><span class="th">${c.tutorial.thumb ? `<img src="${esc(c.tutorial.thumb)}" alt="" loading="lazy" width="640" height="360">` : ""}<span class="pl" aria-hidden="true"></span>${c.tutorial.length ? `<span class="ln">${esc(c.tutorial.length)}</span>` : ""}</span><span class="tx">▶ Eğitim videosu<small>Bu yolu adım adım izle · YouTube'da açılır</small></span></a>` : ""}
+    ${c.tutorial ? `<a class="tut" data-count="video/${esc(c.id)}" href="${esc(c.tutorial.url)}" target="_blank" rel="noopener noreferrer" aria-label="Eğitim videosunu YouTube'da izle${c.tutorial.length ? ", " + esc(c.tutorial.length) : ""}"><span class="th">${c.tutorial.thumb ? `<img src="${esc(c.tutorial.thumb)}" alt="" loading="lazy" width="640" height="360">` : ""}<span class="pl" aria-hidden="true"></span>${c.tutorial.length ? `<span class="ln">${esc(c.tutorial.length)}</span>` : ""}</span><span class="tx">▶ Eğitim videosu<small>Bu yolu adım adım izle · YouTube'da açılır</small></span></a>` : ""}
     ${full ? `<div class="chain">${chain}</div>` : `<div class="tls" aria-label="Kullanacağın araçlar">${links}</div><details class="more-steps"><summary>Adımları gör (${all})</summary>`}
     <div class="meter"><span class="cnt">${done}/${all} adım</span><div class="track"><b style="width:${Math.round(done / all * 100)}%"></b></div></div>
     <ol>${c.steps.map(([t, p, a, how], n) => { const tool = toolOf(t), pl = planOf(t, p);
@@ -484,9 +496,12 @@ function cardHtml(c, i, top, other) {
 // Yalnızca ücretsiz kartlarda: ne zaman ücretliye geçilir, hangi plan, resmî fiyat ve kontrol tarihi. Düz resmî link, komisyon yok.
 // Araç linki: affiliate linki doluysa onu kullanır ve tıklamadan önce görünür "Reklam" etiketi ekler: etiket bağlantının önünde, tıklamadan önce görünür (Ticari Reklam Yönetmeliği m.23/A yaklaşımı).
 // Bağlantı plana göre: ücretsiz adım aracın kendisini, ücretli plan fiyat sayfasını açar (plan.url boşsa aracın genel adresi).
-const toolLink = (tool, text, plan) => tool.aff
-  ? `<span class="ad" title="Bu bağlantıdan ücretli plan alırsan komisyon kazanabiliriz; fiyatın değişmez">Reklam · ${esc(tool.name)}</span><a href="${esc(tool.aff)}" target="_blank" rel="sponsored noopener noreferrer">${esc(text)}</a>`
-  : `<a href="${esc((plan && plan.url) || tool.url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+const toolLink = (tool, text, plan) => {
+  const tag = `data-count="arac/${esc(tool.id)}/${plan && plan.price !== 0 ? "ucretli" : "ucretsiz"}"`;
+  return tool.aff
+  ? `<span class="ad" title="Bu bağlantıdan ücretli plan alırsan komisyon kazanabiliriz; fiyatın değişmez">Reklam · ${esc(tool.name)}</span><a href="${esc(tool.aff)}" ${tag} target="_blank" rel="sponsored noopener noreferrer">${esc(text)}</a>`
+  : `<a href="${esc((plan && plan.url) || tool.url)}" ${tag} target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+};
 function upHtml(c, k) {
   const u = c.upgrade;
   if (!u || k.total !== 0 || k.unknown || topPaid) return "";
@@ -560,11 +575,13 @@ app.addEventListener("click", e => {
   app.dataset.busy = "1"; t.classList.add("picked");
   setTimeout(() => { delete app.dataset.busy; next(); render(); }, calm ? 0 : 260);
 });
+for (const ev of ["click", "auxclick"]) app.addEventListener(ev, e => { const a = e.target.closest("a[data-count]"); if (a && e.button !== 2) count(a.dataset.count); });
 app.addEventListener("submit", e => { e.preventDefault(); if (e.target.id === "ask") onAsk(e.target); });
 app.addEventListener("input", e => { if (e.target.id === "askt") s.draft = e.target.value; });
 window.addEventListener("hashchange", () => { if (history.state && history.state.ny) return; if (openPreset(location.hash.slice(1))) render(); });
 openPreset(location.hash.slice(1));
 render(false);
+count("ziyaret");
 })();
 </script>
 </body>

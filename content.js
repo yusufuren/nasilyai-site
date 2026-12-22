@@ -15,7 +15,7 @@
       }
       // logo yalnızca marka kuralları kontrol edilip izin verildiyse doldurulur (svg path + resmî renk); yoksa sadece ad gösterilir
       const lg = t.logo && typeof t.logo.svg === "string" && /^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]+$/.test(t.logo.svg) ? { svg: t.logo.svg, color: /^#[0-9a-fA-F]{6}$/.test(t.logo.color || "") ? t.logo.color : "#000000" } : null;
-      tools[t.id] = { name: t.name || t.id, url: t.url || "#", role: t.role || "", aff: t.affiliate && /^https:\/\//.test(t.affiliate.url || "") ? t.affiliate.url : "", credits: !!t.credits, plans, logo: lg };
+      tools[t.id] = { id: t.id, name: t.name || t.id, url: t.url || "#", role: t.role || "", aff: t.affiliate && /^https:\/\//.test(t.affiliate.url || "") ? t.affiliate.url : "", credits: !!t.credits, plans, logo: lg };
     }
     const flow = flowDoc || {};
     const budgets = (flow.budgets || []).map(b => ({ ...b, max: Number(b.max) || 0 }));
