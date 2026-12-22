@@ -176,9 +176,10 @@
         },
         {
           "id": "premium",
-          "label": "Premium",
+          "label": "Premium (Microsoft 365 Bireysel içinde)",
           "price": null,
-          "checked": null,
+          "local": "329,99 TL",
+          "checked": "2026-12-22",
           "note": "",
           "url": "https://clipchamp.com/en/pricing/"
         }
@@ -315,9 +316,10 @@
         },
         {
           "id": "paid",
-          "label": "Ücretli planlar",
+          "label": "Silver",
           "price": null,
-          "checked": null,
+          "local": "6,49 $",
+          "checked": "2026-12-22",
           "note": ""
         }
       ],
