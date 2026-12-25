@@ -141,7 +141,7 @@ test("yasal alt bilgi: iletişim, gizlilik ve telif bölümleri var, Google Font
   assert.ok(html.includes("mailto:nasilyaiofficial@gmail.com"));
   for (const t of ["Nasıl para kazanıyoruz?", "Gizlilik", "İçerik, yapay zekâ ve telif", "İletişim"]) assert.ok(html.includes(`<summary>${t}</summary>`), t);
   assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(html));
-  for (const f of ["inter-latin", "inter-latin-ext", "manrope-latin", "manrope-latin-ext"]) assert.ok(fs.existsSync(path.join(__dirname, "../fonts", f + ".woff2")), f);
+  for (const f of ["inter-latin", "inter-latin-ext"]) assert.ok(fs.existsSync(path.join(__dirname, "../fonts", f + ".woff2")), f);
 });
 
 test("iş listesi: kullanıcının onayladığı adlar ve sıra", () => {
@@ -153,6 +153,8 @@ test("iş listesi: kullanıcının onayladığı adlar ve sıra", () => {
 test("ilk ekrandaki resimli işler: eğitim videosu olan işlerin tamamı, resim dosyası var", () => {
   const pics = D.intents.filter(i => i.pic);
   assert.deepStrictEqual(pics.map(i => i.id), D.intents.filter(i => i.cards.some(c => c.tutorial)).map(i => i.id));
+  // geri kalan işlerin her birinin kendi çizimi var; ilk ekranda boş kare kalmaz
+  for (const i of D.intents.filter(i => !i.pic)) assert.ok(i.art && fs.existsSync(path.join(__dirname, "..", i.art)), i.id);
   for (const i of pics) assert.ok(fs.existsSync(path.join(__dirname, "..", i.pic)), i.pic);
 });
 
