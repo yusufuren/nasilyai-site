@@ -814,6 +814,7 @@
     },
     {
       "id": "aichar",
+      "art": "content/media/cizim-karakter.svg",
       "icon": "🤖",
       "title": "AI karakter / sanal influencer hesabı",
       "desc": "Yüzün görünmeden bir karakterle içerik",
@@ -990,6 +991,7 @@
     },
     {
       "id": "digital",
+      "art": "content/media/cizim-dijital.svg",
       "icon": "🛍️",
       "title": "Dijital ürün sat",
       "desc": "E-kitap, planlayıcı, poster",
@@ -1296,6 +1298,7 @@
     },
     {
       "id": "pod",
+      "art": "content/media/cizim-baski.svg",
       "icon": "👕",
       "title": "Tişört ve kupa baskısıyla sat",
       "desc": "Tasarımını yap, stoksuz sat",
@@ -1485,6 +1488,7 @@
     },
     {
       "id": "fiverr",
+      "art": "content/media/cizim-hizmet.svg",
       "icon": "🧑‍💻",
       "title": "Fiverr'da AI ile hizmet sat",
       "desc": "Yazı, çeviri, tasarım işleri",
@@ -1667,6 +1671,7 @@
     },
     {
       "id": "music",
+      "art": "content/media/cizim-sarki.svg",
       "icon": "🎵",
       "title": "AI ile şarkı yap",
       "desc": "Söz yaz, şarkıya çevir",
@@ -1771,6 +1776,7 @@
     },
     {
       "id": "app",
+      "art": "content/media/cizim-uygulama.svg",
       "icon": "📱",
       "title": "Basit bir uygulama yap",
       "desc": "İşin için küçük bir araç",
@@ -2014,6 +2020,7 @@
     },
     {
       "id": "social",
+      "art": "content/media/cizim-gonderi.svg",
       "icon": "🖼️",
       "title": "Instagram gönderisi tasarla",
       "desc": "Tek görsel veya kaydırmalı",
@@ -2166,6 +2173,7 @@
     },
     {
       "id": "site",
+      "art": "content/media/cizim-site.svg",
       "icon": "🌐",
       "title": "Kendi web sayfanı yap",
       "desc": "İşini anlatan tek sayfa",
@@ -2336,6 +2344,7 @@
     },
     {
       "id": "research",
+      "art": "content/media/cizim-arastir.svg",
       "icon": "🔎",
       "title": "Bir konuyu araştır",
       "desc": "Özet, karşılaştırma, fikir",
