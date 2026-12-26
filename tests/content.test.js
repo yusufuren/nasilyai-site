@@ -187,3 +187,11 @@ test("sayaç: araç bazında sayar, yalnızca canlı adreste çalışır, gizlil
   assert.ok(html.includes("GoatCounter hizmeti") && !html.includes("ziyaretçi ölçümü (analitik) kullanmaz"));
   for (const [id, t] of Object.entries(D.tools)) assert.strictEqual(t.id, id);
 });
+
+test("Tişört: ücretsiz Canva şeffaf PNG vermez; baskı dosyası isteyen adım ücretsiz Canva'ya bağlanmaz", () => {
+  const pod = D.intents.find(i => i.id === "pod");
+  for (const c of pod.cards) {
+    assert.ok(!c.steps.some(([t, p]) => t === "canva" && p === "free"), c.title);
+    assert.ok(c.steps.some(([, , , how]) => how.includes("deneme")), c.title + " kartında deneme siparişi yok");
+  }
+});
