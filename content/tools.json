@@ -441,6 +441,22 @@
       ]
     },
     {
+      "id": "adobeexpress",
+      "name": "Adobe Express",
+      "url": "https://www.adobe.com/express/feature/image/remove-background",
+      "credits": false,
+      "plans": [
+        {
+          "id": "free",
+          "label": "Ücretsiz sürüm",
+          "price": 0,
+          "checked": "2026-12-26",
+          "note": "Ücretsiz Adobe hesabı gerekir; günlük kullanım sınırı var"
+        }
+      ],
+      "role": "arka planı siler"
+    },
+    {
       "id": "printify",
       "name": "Printify",
       "url": "https://printify.com/pricing/",

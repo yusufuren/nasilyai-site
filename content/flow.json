@@ -1331,29 +1331,29 @@
               "tool": "chatgpt",
               "plan": "free",
               "text": "Slogan fikirlerini çıkar",
-              "how": "Kime satacağını söyle (öğretmenler, kedi sahipleri…), 20 slogan iste, en iyi 3'ünü seç.\nMarka adı veya ünlü söz içeren sloganı kullanma."
-            },
-            {
-              "tool": "canva",
-              "plan": "free",
-              "text": "Baskı dosyasını hazırla",
-              "how": "Şeffaf arka planlı büyük bir tasarım yap (en az 4500x5400 piksel), PNG indir."
+              "how": "Şunu yapıştır, köşeli parantezi değiştir: “[Kedi sahipleri] için tişörte basılacak 20 kısa ve özgün slogan yaz. Marka adı, film repliği, şarkı sözü ve ünlü söz kullanma.”\nEn iyi 3'ünü seç, internette arat; başkasının sloganıysa ele."
             },
             {
               "tool": "printify",
               "plan": "free",
-              "text": "Ürünü seç, tasarımı yerleştir",
-              "how": "Tişört veya kupa seç, tasarımı yükle, maliyeti ve kargo süresini gör."
+              "text": "Tişörtünü seç, sloganını yaz",
+              "how": "Ücretsiz hesap aç, bir tişört seç, “Start designing” de.\nSoldaki “Add text” ile sloganını yaz; yazı tipini, rengini ve yerini ayarla. Ayrı bir baskı dosyası gerekmez.\nÖnizlemede ş, ğ, ı harflerine bak; bozuksa başka yazı tipi seç."
             },
             {
               "tool": "etsy",
               "plan": "free",
-              "text": "Etsy'ye bağla, yayınla",
-              "how": "Printify'ı Etsy mağazana bağla; ilanda baskı firması kullandığını yaz.\nFiyatı maliyet + kargo + Etsy kesintisinin üstüne koy."
+              "text": "Etsy mağazanı aç",
+              "how": "Bilgisayardan “Get started” ile başla. Kimlik, banka hesabı ve bir kerelik açılış ücreti ister; ücreti ödemeden önce ekranda görürsün.\nEtsy mağazayı açmak için bir ilan ister: Printify'daki ürün görselini indir, ilk ilanını onunla gir."
+            },
+            {
+              "tool": "printify",
+              "plan": "free",
+              "text": "Mağazana bağla, yayınla",
+              "how": "Satmadan önce kendine bir deneme ürünü sipariş et, baskıyı gözünle gör; ürünü ve kargosunu sen ödersin.\nPrintify'da “Manage my stores” bölümünden Etsy mağazanı bağla, ürünü oradan yayınla, elle girdiğin ilk ilanı kaldır.\nFiyatı ürün + kargo + Etsy kesintisinin üstüne koy. İlanda baskı firması kullandığını yaz."
             }
           ],
           "upgrade": {
-            "when": "Kendi logon, yazı tipin ve daha çok şablon gerekince",
+            "when": "Yazının yanına çizim ve şablon eklemek, tasarımını şeffaf arka planla indirmek istersen",
             "tool": "canva",
             "plan": "pro"
           },
@@ -1376,25 +1376,31 @@
               "tool": "chatgpt",
               "plan": "free",
               "text": "Görseli üret",
-              "how": "Kendi fikrini ayrıntılı anlat; başka bir sanatçının tarzını veya karakteri isteme.\nBirkaç deneme yap, baskıya uygun sade olanı seç."
+              "how": "Şunu yapıştır, köşeli parantezi değiştir: “Tişört baskısı için [gözlüklü, kitap okuyan bir kedi] çiz. Tek figür, kalın çizgi, az renk, düz beyaz arka plan, yazı yok.”\nBaşka bir sanatçının tarzını veya bilinen bir karakteri isteme. Birkaç deneme yap, en sadesini indir."
             },
             {
-              "tool": "canva",
+              "tool": "adobeexpress",
               "plan": "free",
-              "text": "Arka planı temizle, büyüt",
-              "how": "Baskı için büyük PNG hazırla; küçük görsel baskıda bulanık çıkar."
+              "text": "Arka planı sil",
+              "how": "Görseli yükle; arka plan silinince şeffaf PNG olarak indir. Silmezsen tişörtte beyaz bir kutu basılır."
             },
             {
               "tool": "printify",
               "plan": "free",
-              "text": "Ürüne yerleştir",
-              "how": "Önizlemede renklerin ve boyutun doğru durduğunu kontrol et."
+              "text": "Tişörtüne yerleştir",
+              "how": "Ücretsiz hesap aç, bir tişört seç, “Start designing” deyip PNG'yi yükle.\nÇözünürlük uyarısı çıkarsa tasarımı küçült, örneğin göğse koy; büyütürsen bulanık basılır."
             },
             {
               "tool": "etsy",
               "plan": "free",
-              "text": "Yayınla, yapay zekâyı belirt",
-              "how": "İlanda yapay zekâ kullandığını ve baskı firmasını yaz."
+              "text": "Etsy mağazanı aç",
+              "how": "Bilgisayardan “Get started” ile başla. Kimlik, banka hesabı ve bir kerelik açılış ücreti ister; ücreti ödemeden önce ekranda görürsün.\nEtsy mağazayı açmak için bir ilan ister: Printify'daki ürün görselini indir, ilk ilanını onunla gir."
+            },
+            {
+              "tool": "printify",
+              "plan": "free",
+              "text": "Mağazana bağla, yayınla",
+              "how": "Satmadan önce kendine bir deneme ürünü sipariş et, baskıyı gözünle gör; ürünü ve kargosunu sen ödersin.\nPrintify'da “Manage my stores” bölümünden Etsy mağazanı bağla, ürünü oradan yayınla, elle girdiğin ilk ilanı kaldır.\nFiyatı ürün + kargo + Etsy kesintisinin üstüne koy. İlanda baskı firması kullandığını ve yapay zekâdan yararlandığını yaz."
             }
           ],
           "upgrade": {
@@ -1428,19 +1434,19 @@
               "tool": "canva",
               "plan": "pro",
               "text": "Marka setiyle tasarla",
-              "how": "Renk, yazı tipi ve logo kaydet; arka plan silmeyi tek tıkla yap."
+              "how": "Renk, yazı tipi ve logo kaydet. Tasarımı 4500x5400 piksel aç; indirirken PNG ve “Şeffaf arka plan” seç (yalnız ücretli sürümde var)."
             },
             {
               "tool": "printify",
               "plan": "free",
               "text": "Ürünleri oluştur",
-              "how": "Her tasarımı 2-3 ürüne uygula."
+              "how": "Her tasarımı 2-3 ürüne uygula. Çözünürlük uyarısı çıkarsa tasarımı küçült, örneğin göğse koy; büyütürsen bulanık basılır. İlk üründen kendine bir deneme siparişi ver."
             },
             {
               "tool": "etsy",
               "plan": "free",
               "text": "Yayınla",
-              "how": "Baskı firmasını ilanda belirt."
+              "how": "Mağazan yoksa önce Etsy'de aç, sonra Printify'a bağla. Baskı firmasını ilanda belirt; görselde yapay zekâ kullandıysan onu da yaz."
             }
           ],
           "example": {
@@ -1462,19 +1468,25 @@
               "tool": "chatgpt",
               "plan": "plus",
               "text": "Görselleri üret",
-              "how": "Seri için aynı tarzda görseller iste; beğenmediklerini yeniden dene."
+              "how": "Seri için aynı tarzda, düz beyaz arka planlı görseller iste; beğenmediklerini yeniden dene."
+            },
+            {
+              "tool": "adobeexpress",
+              "plan": "free",
+              "text": "Arka planları sil",
+              "how": "Her görseli yükle, şeffaf PNG olarak indir. Günlük ücretsiz hakkın biterse ertesi gün sürdür."
             },
             {
               "tool": "printify",
               "plan": "free",
               "text": "Ürünlere yerleştir",
-              "how": "Baskıya uygun büyüklükte olduğunu kontrol et."
+              "how": "Bir tişört seç, PNG'yi yükle. Çözünürlük uyarısı çıkarsa tasarımı küçült, örneğin göğse koy; büyütürsen bulanık basılır. İlk üründen kendine bir deneme siparişi ver."
             },
             {
               "tool": "etsy",
               "plan": "free",
               "text": "Yayınla, yapay zekâyı belirt",
-              "how": "Her ilanda AI kullandığını yaz."
+              "how": "Mağazan yoksa önce Etsy'de aç, sonra Printify'a bağla. Her ilanda yapay zekâ kullandığını ve baskı firmasını yaz."
             }
           ],
           "example": {
