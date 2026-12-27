@@ -53,6 +53,15 @@
       "detail": "etsy",
       "budget": "free",
       "icon": "🛍️"
+    },
+    {
+      "id": "tisort",
+      "title": "Slogan tişörtünü stoksuz sat",
+      "desc": "Tasarla, sipariş gelince basılsın",
+      "intent": "pod",
+      "detail": "text",
+      "budget": "free",
+      "icon": "👕"
     }
   ],
   "budgets": [
@@ -1302,7 +1311,7 @@
       "icon": "👕",
       "title": "Tişört ve kupa baskısıyla sat",
       "desc": "Tasarımını yap, stoksuz sat",
-      "notice": "Marka, film/dizi karakteri, ünlü yüzü veya başkasının çizimini kullanma; telif ve marka ihlali mağazanı kapattırır. Etsy'de baskı firması kullandığını ilanda yazmalısın. Ürünler yurt dışında basılıp gönderilir; kâr = satış fiyatı − ürün ve kargo − Etsy kesintisi. Kazanç garantisi yok.",
+      "notice": "Marka, film/dizi karakteri, ünlü yüzü veya başkasının çizimini kullanma; telif ve marka ihlali mağazanı kapattırır. Etsy'de baskı firması kullandığını ilanda yazmalısın. Araçlara ücretsiz başlarsın, ama Etsy mağaza açarken bir kerelik ücret alır. Ürünler yurt dışında basılıp gönderilir; kâr = satış fiyatı − ürün ve kargo − Etsy kesintisi. Kazanç garantisi yok.",
       "detail": {
         "title": "Tasarımın ne olacak?",
         "options": [
