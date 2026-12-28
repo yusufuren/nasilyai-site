@@ -1830,19 +1830,25 @@
               "tool": "chatgpt",
               "plan": "free",
               "text": "Uygulamanın ne yapacağını yazdır",
-              "how": "“Kuaför randevu listesi: isim, saat, not; günlük görünüm” gibi 5 maddede iste."
+              "how": "Şunu yapıştır, köşeli parantezi kendi işine göre değiştir: “[Boya teklifi hesaplayan] tek ekranlık bir uygulama istiyorum. Hangi kutular ve düğmeler olmalı, hesap nasıl yapılmalı? 5 kısa maddede yaz.”"
             },
             {
               "tool": "claude",
               "plan": "free",
               "text": "Çalışan uygulamaya çevirt",
-              "how": "Maddeleri yapıştır, “bunu telefonda çalışan bir uygulama yap” de."
+              "how": "Maddeleri yapıştır, sonuna şunu ekle: “Bunu telefonda çalışan, Türkçe, tek ekranlık bir uygulama yap.”"
             },
             {
               "tool": "claude",
               "plan": "free",
               "text": "Dene, eksikleri söyle",
-              "how": "Uygulama sağda açılır; düğme, renk veya alan iste. Kişisel veri girmeden dene."
+              "how": "Uygulama sohbetin içinde ya da yanında açılır. Sonucunu bildiğin bir hesap gir, doğru çıkıyor mu bak; düğme, renk veya kutu iste."
+            },
+            {
+              "tool": "claude",
+              "plan": "free",
+              "text": "Telefonundan yeniden aç",
+              "how": "Telefonda Claude uygulamasına aynı hesapla gir, “Artifacts” bölümünden uygulamanı aç.\nÜcretsiz planda girdiğin bilgiler saklanmaz. Randevu veya müşteri listesi gibi kayıt tutacaksan aşağıdaki “Kayıt tutan uygulamayı bedava dene” yoluna bak."
             }
           ],
           "upgrade": {
