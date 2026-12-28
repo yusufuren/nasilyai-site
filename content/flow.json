@@ -62,6 +62,15 @@
       "detail": "text",
       "budget": "free",
       "icon": "👕"
+    },
+    {
+      "id": "site",
+      "title": "İşin için tek sayfalık site",
+      "desc": "Kod yok, ücretsiz adresle başla",
+      "icon": "🌐",
+      "intent": "site",
+      "detail": "nocode",
+      "budget": "free"
     }
   ],
   "budgets": [
@@ -2233,23 +2242,29 @@
               "tool": "chatgpt",
               "plan": "free",
               "text": "Sayfanın yazılarını yazdır",
-              "how": "İşini, hizmetlerini, iletişim yolunu anlat; kısa bölümler iste."
+              "how": "Şunu yapıştır, köşeli parantezleri değiştir: “[Kadıköy'de ev boyası yapıyorum]. Müşterilerim bana [WhatsApp'tan] ulaşıyor. Tek sayfalık web sitem için kısa bölümler yaz: başlık, hizmetler, nasıl çalışıyorum, iletişim. Bilmediğin yeri uydurma, bana sor.”\nSaat, fiyat ve bölge bilgisini kendin kontrol et."
             },
             {
               "tool": "canva",
               "plan": "free",
               "text": "Web sitesi şablonu seç",
-              "how": "“Web sitesi” şablonlarından birini seç, yazıları ve fotoğraflarını koy."
+              "how": "“Web sitesi” şablonlarından birini seç. Yazıları yerleştir, kendi fotoğraflarını koy."
             },
             {
               "tool": "canva",
               "plan": "free",
-              "text": "Yayınla",
-              "how": "“Web sitesi olarak yayınla” ile ücretsiz Canva adresinde yayına al."
+              "text": "WhatsApp düğmesi ekle",
+              "how": "Sayfaya “WhatsApp'tan yaz” yazan bir düğme koy, seçip bağlantı ekle: wa.me/90 ve numaranı bitişik yaz, başına 0 koyma; örneğin https://wa.me/905XXXXXXXXX.\nNumaran herkese görünür; varsa iş numaranı kullan."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Yayınla, profiline koy",
+              "how": "“Web sitesi olarak yayınla” de. Ücretsiz sürümde adresin my.canva.site ile biter; en çok 5 site yayınlayabilirsin.\nSayfayı telefonunda aç, düğmeye bas, WhatsApp açılıyor mu bak. Çıkan adresi Instagram'da “Profili düzenle” → “Bağlantılar” bölümüne ekle."
             }
           ],
           "upgrade": {
-            "when": "Kendi logon, yazı tipin ve daha çok şablon gerekince",
+            "when": "Siten my.canva.site yerine kendi adresinde (seninisim.com) açılsın istersen; adresin ücreti ayrı",
             "tool": "canva",
             "plan": "pro"
           },
@@ -2351,13 +2366,13 @@
               "tool": "canva",
               "plan": "pro",
               "text": "Sayfayı kur",
-              "how": "Web sitesi şablonuyla sayfanı hazırla."
+              "how": "Web sitesi şablonuyla sayfanı hazırla. Bir düğme koy, WhatsApp bağlantını ekle: wa.me/90 ve numaranı bitişik yaz, başına 0 koyma; örneğin https://wa.me/905XXXXXXXXX."
             },
             {
               "tool": "canva",
               "plan": "pro",
               "text": "Kendi adresini bağla",
-              "how": "Satın aldığın alan adını Canva'daki yayın ayarlarından bağla."
+              "how": "Satın aldığın alan adını Canva'daki yayın ayarlarından bağla. Çıkan adresi Instagram'da “Profili düzenle” → “Bağlantılar” bölümüne ekle."
             }
           ],
           "example": {
