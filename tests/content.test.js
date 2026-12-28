@@ -195,3 +195,11 @@ test("Tişört: ücretsiz Canva şeffaf PNG vermez; baskı dosyası isteyen adı
     assert.ok(c.steps.some(([, , , how]) => how.includes("deneme")), c.title + " kartında deneme siparişi yok");
   }
 });
+
+test("Uygulama: kayıt tutmayan ücretsiz yol, kayıt isteyen örnek vermez ve yeniden açmayı anlatır", () => {
+  const app = D.intents.find(i => i.id === "app"), c = app.cards.find(x => x.id === "ap-claude");
+  const how = c.steps.map(x => x[3]);
+  assert.ok(!/randevu/i.test(how[0]));
+  assert.ok(how[how.length - 1].includes("saklanmaz"));
+  assert.ok(app.cards.some(x => how[how.length - 1].includes(x.title)), "yönlendirilen yolun adı değişmiş");
+});
