@@ -11,7 +11,7 @@ const D = normalize(read("tools.json"), read("flow.json"));
 test("içerik dosyaları okunuyor ve beklenen sayılar korunuyor", () => {
   assert.strictEqual(D.intents.length, 12);
   assert.strictEqual(D.intents.reduce((n, i) => n + i.cards.length, 0), 55);
-  assert.strictEqual(D.presets.length, 7);
+  assert.strictEqual(D.presets.length, 8);
   assert.strictEqual(D.budgets.length, 3);
 });
 
@@ -202,4 +202,11 @@ test("Uygulama: kayıt tutmayan ücretsiz yol, kayıt isteyen örnek vermez ve y
   assert.ok(!/randevu/i.test(how[0]));
   assert.ok(how[how.length - 1].includes("saklanmaz"));
   assert.ok(app.cards.some(x => how[how.length - 1].includes(x.title)), "yönlendirilen yolun adı değişmiş");
+});
+
+test("Web sayfası: ücretsiz yol WhatsApp düğmesini ve Instagram profilini anlatır, #site oraya açılır", () => {
+  const p = D.presets.find(x => x.id === "site");
+  assert.deepStrictEqual([p.intent, p.detail, p.budget], ["site", "nocode", "free"]);
+  const how = D.intents.find(i => i.id === "site").cards.find(c => c.id === "st-canva").steps.map(x => x[3]).join(" ");
+  for (const w of ["wa.me/90", "my.canva.site", "Instagram"]) assert.ok(how.includes(w), w);
 });
