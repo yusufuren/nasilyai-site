@@ -11,7 +11,7 @@ const D = normalize(read("tools.json"), read("flow.json"));
 test("içerik dosyaları okunuyor ve beklenen sayılar korunuyor", () => {
   assert.strictEqual(D.intents.length, 12);
   assert.strictEqual(D.intents.reduce((n, i) => n + i.cards.length, 0), 55);
-  assert.strictEqual(D.presets.length, 8);
+  assert.strictEqual(D.presets.length, 9);
   assert.strictEqual(D.budgets.length, 3);
 });
 
@@ -209,4 +209,13 @@ test("Web sayfası: ücretsiz yol WhatsApp düğmesini ve Instagram profilini an
   assert.deepStrictEqual([p.intent, p.detail, p.budget], ["site", "nocode", "free"]);
   const how = D.intents.find(i => i.id === "site").cards.find(c => c.id === "st-canva").steps.map(x => x[3]).join(" ");
   for (const w of ["wa.me/90", "my.canva.site", "Instagram"]) assert.ok(how.includes(w), w);
+});
+
+test("Instagram gönderisi: ücretsiz Canva yolu fikir, fotoğraf ve paylaşma adımlarını anlatır, #gonderi oraya açılır", () => {
+  const p = D.presets.find(x => x.id === "gonderi"), it = D.intents.find(i => i.id === "social");
+  assert.deepStrictEqual([p.intent, p.detail, p.budget], ["social", "carousel", "free"]);
+  assert.deepStrictEqual(it.cards.map(c => c.id), ["sc-canva", "sc-ai", "sc-pro", "sc-plus"]);
+  const how = it.cards[0].steps.map(x => x[3]);
+  assert.strictEqual(how.length, 3);
+  for (const [n, w] of [[0, "3 gönderi fikri"], [1, "kendi çektiğini"], [2, "İndir"], [2, "açıklamayı"]]) assert.ok(how[n].includes(w), w);
 });

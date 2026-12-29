@@ -71,6 +71,15 @@
       "intent": "site",
       "detail": "nocode",
       "budget": "free"
+    },
+    {
+      "id": "gonderi",
+      "title": "İşin için Instagram gönderisi",
+      "desc": "Fikir, şablon, kendi fotoğrafın",
+      "icon": "🖼️",
+      "intent": "social",
+      "detail": "carousel",
+      "budget": "free"
     }
   ],
   "budgets": [
@@ -2088,14 +2097,20 @@
             {
               "tool": "chatgpt",
               "plan": "free",
-              "text": "Gönderi yazısını yazdır",
-              "how": "Konuyu ve hedef kişiyi söyle, kısa başlık + açıklama iste."
+              "text": "Üç gönderi fikri iste, birini seç",
+              "how": "Şunu yapıştır, köşeli parantezleri değiştir: “[Kadıköy'de küçük bir pastanem var]. Müşterilerim [mahallede oturanlar]. Bu hafta Instagram'da paylaşmam için 3 gönderi fikri ver. Her biri için görselin üstüne kısa bir başlık, altına kısa bir açıklama yaz. Bilmediğin yeri uydurma, bana sor.”\nBirini sen seç; fiyat, saat ve ürün bilgisini kendin kontrol et."
             },
             {
               "tool": "canva",
               "plan": "free",
-              "text": "Instagram şablonu seç, yerleştir",
-              "how": "“Instagram gönderisi” şablonlarından birini seç, yazıları koy, indir."
+              "text": "Şablona fotoğrafını ve yazını koy",
+              "how": "“Instagram gönderisi” ara, bir şablon seç. Hazır fotoğrafın yerine kendi çektiğini koy, başlığı yapıştır. Kaydırmalı istersen sayfa ekle, her sayfada tek fikir olsun.\nTaç işaretli şablon ve görseller ücretlidir; işaretsiz olanları seç."
+            },
+            {
+              "tool": "canva",
+              "plan": "free",
+              "text": "Telefonuna indir, paylaş",
+              "how": "Canva'da paylaş düğmesine bas, “İndir”i seç, JPG veya PNG seç. Instagram'da + ile yeni gönderi aç, indirdiğin görseli seç, ChatGPT'nin yazdığı açıklamayı yapıştır.\nPaylaşmadan önce yazıları telefonda bir kez oku."
             }
           ],
           "upgrade": {
