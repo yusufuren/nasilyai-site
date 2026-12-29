@@ -78,7 +78,7 @@
       "desc": "Fikir, şablon, kendi fotoğrafın",
       "icon": "🖼️",
       "intent": "social",
-      "detail": "carousel",
+      "detail": "single",
       "budget": "free"
     }
   ],
@@ -2090,6 +2090,7 @@
           "id": "sc-canva",
           "title": "Hazır şablonla hızlı tasarım",
           "fits": [
+            "single",
             "carousel"
           ],
           "desc": "Beğendiğin şablonu seç, yazıyı değiştir.",
