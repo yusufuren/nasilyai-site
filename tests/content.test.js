@@ -11,7 +11,7 @@ const D = normalize(read("tools.json"), read("flow.json"));
 test("içerik dosyaları okunuyor ve beklenen sayılar korunuyor", () => {
   assert.strictEqual(D.intents.length, 12);
   assert.strictEqual(D.intents.reduce((n, i) => n + i.cards.length, 0), 55);
-  assert.strictEqual(D.presets.length, 9);
+  assert.strictEqual(D.presets.length, 10);
   assert.strictEqual(D.budgets.length, 3);
 });
 
@@ -219,4 +219,15 @@ test("Instagram gönderisi: ücretsiz Canva yolu fikir, fotoğraf ve paylaşma a
   const how = it.cards[0].steps.map(x => x[3]);
   assert.strictEqual(how.length, 3);
   for (const [n, w] of [[0, "3 gönderi fikri"], [1, "kendi çektiğini"], [2, "İndir"], [2, "açıklamayı"]]) assert.ok(how[n].includes(w), w);
+});
+
+test("Fiverr: ilan adımı bilgisayar, İngilizce ve doğrulama şartını yazar, #fiverr yazı yoluna açılır", () => {
+  const p = D.presets.find(x => x.id === "fiverr"), it = D.intents.find(i => i.id === "fiverr");
+  assert.deepStrictEqual([p.intent, p.detail, p.budget], ["fiverr", "write", "free"]);
+  assert.deepStrictEqual(it.cards.map(c => c.id), ["fv-write", "fv-design", "fv-design-pro", "fv-write-pro"]);
+  for (const id of ["fv-write", "fv-design"]) {
+    const how = it.cards.find(c => c.id === id).steps.find(x => x[0] === "fiverr")[3];
+    for (const w of ["bilgisayardan", "İngilizce", "3 örnek görselini", "kimliğini", "18 yaşını"]) assert.ok(how.includes(w), id + ": " + w);
+  }
+  for (const w of ["%20", "14 gün", "olduğu gibi teslim etme", "başlamadan kontrol et", "Kazanç garantisi yok"]) assert.ok(it.notice.includes(w), w);
 });
