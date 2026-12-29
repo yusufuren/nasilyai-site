@@ -80,6 +80,15 @@
       "intent": "social",
       "detail": "single",
       "budget": "free"
+    },
+    {
+      "id": "fiverr",
+      "title": "Fiverr'da ilk hizmetini sat",
+      "desc": "Dar bir iş seç, örnekle ilan aç",
+      "icon": "🧑‍💻",
+      "intent": "fiverr",
+      "detail": "write",
+      "budget": "free"
     }
   ],
   "budgets": [
@@ -1531,7 +1540,7 @@
       "icon": "🧑‍💻",
       "title": "Fiverr'da AI ile hizmet sat",
       "desc": "Yazı, çeviri, tasarım işleri",
-      "notice": "Fiverr her siparişten %20 keser. Müşteri senden iş bekler, yapay zekâdan değil: çıktıyı kontrol edip düzeltmeden teslim etme ve AI kullandığını sor ya da söyle. Başlangıçta sipariş gelmesi haftalar sürebilir. PayPal Türkiye'de yok; para çekme yöntemini başlamadan kontrol et. Kazanç garantisi yok.",
+      "notice": "Fiverr her siparişten %20 keser; kalan para, iş tamamlandıktan sonra genelde 14 gün bekler. Yapay zekâ çıktısını olduğu gibi teslim etme, kontrol edip düzelt. Müşteri yapay zekâsız iş isterse buna uy, nasıl çalıştığını baştan söyle. Başlangıçta sipariş gelmesi haftalar sürebilir. PayPal Türkiye'de yok; para çekme yöntemini başlamadan kontrol et. Kazanç garantisi yok.",
       "detail": {
         "title": "Ne iş yapacaksın?",
         "options": [
@@ -1560,19 +1569,19 @@
               "tool": "chatgpt",
               "plan": "free",
               "text": "Hizmetini netleştir",
-              "how": "“Etsy mağazaları için Türkçe ürün açıklaması” gibi dar bir iş seç; rakip ilanlara bak."
+              "how": "“Yabancı mağazalara Türkçe ürün açıklaması” gibi dar bir iş seç. Fiverr'da aynı işi satan ilanlara bak: ne veriyorlar, kaça?"
             },
             {
               "tool": "chatgpt",
               "plan": "free",
-              "text": "Örnek işler hazırla",
-              "how": "2-3 örnek metin yaz, kendin düzelt; bunlar portföyün olur."
+              "text": "3 örnek iş hazırla",
+              "how": "Hayali üç ürün seç, açıklamalarını yazdır, her cümleyi kendin düzelt. Her örneğin düzgün bir ekran görüntüsünü al; ilanına bunları koyacaksın."
             },
             {
               "tool": "fiverr",
               "plan": "free",
               "text": "İlanını (gig) aç",
-              "how": "Başlık, 3 paket fiyatı, teslim süresi ve örneklerini ekle."
+              "how": "İlan yalnız bilgisayardan açılır, açıklaması İngilizce olmalı; Türkçesini altına ekleyebilirsin. Fiyatını, teslim süreni ve 3 örnek görselini ekle.\nYayından önce telefonunu ve kimliğini doğrulaman istenir; 18 yaşını doldurmuş olman gerekir."
             },
             {
               "tool": "chatgpt",
@@ -1605,13 +1614,13 @@
               "tool": "canva",
               "plan": "free",
               "text": "3 örnek tasarım yap",
-              "how": "Hayali bir kafe veya butik için gönderi hazırla; portföyün olsun."
+              "how": "Hayali bir kafe veya butik için gönderi hazırla. Hazır şablonu olduğu gibi bırakma: Fiverr tasarım ilanlarında özgün görsel ister."
             },
             {
               "tool": "fiverr",
               "plan": "free",
               "text": "İlanını (gig) aç",
-              "how": "“5 Instagram gönderisi, 2 günde” gibi net paketler yaz."
+              "how": "İlan yalnız bilgisayardan açılır, açıklaması İngilizce olmalı; Türkçesini altına ekleyebilirsin. “5 Instagram gönderisi, 2 günde” gibi net bir paket yaz, 3 örnek görselini ekle.\nYayından önce telefonunu ve kimliğini doğrulaman istenir; 18 yaşını doldurmuş olman gerekir."
             },
             {
               "tool": "chatgpt",
