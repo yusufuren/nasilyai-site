@@ -213,7 +213,8 @@ test("Web sayfası: ücretsiz yol WhatsApp düğmesini ve Instagram profilini an
 
 test("Instagram gönderisi: ücretsiz Canva yolu fikir, fotoğraf ve paylaşma adımlarını anlatır, #gonderi oraya açılır", () => {
   const p = D.presets.find(x => x.id === "gonderi"), it = D.intents.find(i => i.id === "social");
-  assert.deepStrictEqual([p.intent, p.detail, p.budget], ["social", "carousel", "free"]);
+  assert.deepStrictEqual([p.intent, p.detail, p.budget], ["social", "single", "free"]);
+  assert.deepStrictEqual(it.cards[0].fits, ["single", "carousel"]);
   assert.deepStrictEqual(it.cards.map(c => c.id), ["sc-canva", "sc-ai", "sc-pro", "sc-plus"]);
   const how = it.cards[0].steps.map(x => x[3]);
   assert.strictEqual(how.length, 3);
