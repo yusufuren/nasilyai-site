@@ -1,0 +1,257 @@
+{
+ "guncelleme": "2026-12-31",
+ "tarzlar": [
+  {
+   "id": "komik",
+   "ad": "Komik",
+   "aciklama": "Güldüren kısa bir söz",
+   "tarif": "Kalın siyah çizgi, az sayıda canlı düz renk."
+  },
+  {
+   "id": "sevimli",
+   "ad": "Sevimli",
+   "aciklama": "Yumuşak ve sıcak",
+   "tarif": "Kalın siyah çizgi, düz renkler, al yanaklar, iki küçük kalp."
+  },
+  {
+   "id": "sade",
+   "ad": "Sade",
+   "aciklama": "Az söz, tek renk çizgi",
+   "tarif": "Tek renk ince çizgi, dolgu yok, bol boşluk."
+  }
+ ],
+ "kisiler": [
+  {
+   "id": "kedi",
+   "ad": "Kedi seven",
+   "cizimler": {
+    "kulaklik": "Kulaklık takmış bir kedi, patileriyle tuttuğu dizüstü bilgisayarın üstünden bakıyor.",
+    "mudur": "Kravatlı bir kedi, büyük bir koltuğa kurulmuş, kollarını iki yana dayamış.",
+    "uyku": "Tombul bir minderin üstünde kıvrılıp uyumuş bir kedi."
+   },
+   "fikirler": {
+    "komik": [
+     {"yazi": "Toplantıyı/kedim/yönetiyor.", "cizim": "kulaklik", "renk": 0},
+     {"yazi": "Şikâyetleri/kedime/iletin.", "cizim": "mudur", "renk": 1},
+     {"yazi": "Yatak onun,/kenarı/benim.", "cizim": "uyku", "renk": 2},
+     {"yazi": "Bu evde/karar bende/değil.", "cizim": "mudur", "renk": 0}
+    ],
+    "sevimli": [
+     {"yazi": "Bir mırıltı/yeter.", "cizim": "uyku", "renk": 1},
+     {"yazi": "Mesai bitti,/mama vakti.", "cizim": "kulaklik", "renk": 2},
+     {"yazi": "Patronum/çok tatlı.", "cizim": "mudur", "renk": 3},
+     {"yazi": "Kucağım/dolu, sonra/ara.", "cizim": "uyku", "renk": 0}
+    ],
+    "sade": [
+     {"yazi": "Mırıltı/molası.", "cizim": "uyku", "renk": 0},
+     {"yazi": "Sessiz/mesai.", "cizim": "kulaklik", "renk": 2},
+     {"yazi": "Kedili/ev hâli.", "cizim": "mudur", "renk": 4},
+     {"yazi": "Beş dakika/daha.", "cizim": "uyku", "renk": 1}
+    ]
+   }
+  },
+  {
+   "id": "kopek",
+   "ad": "Köpek seven",
+   "cizimler": {
+    "tasma": "Tasmasını ağzına almış, yürüyüşe çıkmayı bekleyen sarkık kulaklı bir köpek.",
+    "top": "Kocaman bir topun üstüne patilerini koymuş, atmanı bekleyen bir köpek.",
+    "pati": "Etrafına çamur sıçratmış iri bir pati izi, ortasında kalp."
+   },
+   "fikirler": {
+    "komik": [
+     {"yazi": "Yürüyüşü o/planladı, ben/taşıyorum.", "cizim": "tasma", "renk": 2},
+     {"yazi": "Son kez/atıyorum./Yine.", "cizim": "top", "renk": 1},
+     {"yazi": "Çamurlu pati,/temiz/vicdan.", "cizim": "pati", "renk": 0},
+     {"yazi": "Topu attım,/geri/getirmiyor.", "cizim": "top", "renk": 3}
+    ],
+    "sevimli": [
+     {"yazi": "Kapıda/bekleyenim/var.", "cizim": "tasma", "renk": 1},
+     {"yazi": "Kuyruğu/benden/neşeli.", "cizim": "top", "renk": 0},
+     {"yazi": "Dört pati,/bir koltuk.", "cizim": "pati", "renk": 2},
+     {"yazi": "Bir tur/daha mı?", "cizim": "tasma", "renk": 3}
+    ],
+    "sade": [
+     {"yazi": "Akşam/turu.", "cizim": "tasma", "renk": 4},
+     {"yazi": "At, getir,/tekrar.", "cizim": "top", "renk": 0},
+     {"yazi": "Pati/mesafesi.", "cizim": "pati", "renk": 1},
+     {"yazi": "Hava güzel,/tasma hazır.", "cizim": "tasma", "renk": 2}
+    ]
+   }
+  },
+  {
+   "id": "cay",
+   "ad": "Çay kahve seven",
+   "cizimler": {
+    "cay": "İnce belli bardakta, buharı tüten, gülümseyen bir çay.",
+    "kupa": "Buharı tüten, kulplu, iri bir kahve kupası.",
+    "cezve": "Köpüğü kabarmış, uzun saplı bir cezve, altında küçük bir alev."
+   },
+   "fikirler": {
+    "komik": [
+     {"yazi": "Önce çay,/sonra/toplantı.", "cizim": "cay", "renk": 1},
+     {"yazi": "İkinci kupada/sosyalleşirim.", "cizim": "kupa", "renk": 2},
+     {"yazi": "Köpüğü bana,/sohbeti/sana.", "cizim": "cezve", "renk": 0},
+     {"yazi": "Son bardak/dedim,/üç oldu.", "cizim": "cay", "renk": 3}
+    ],
+    "sevimli": [
+     {"yazi": "Sana da/koydum.", "cizim": "cay", "renk": 2},
+     {"yazi": "Kupam dolu,/keyfim/yerinde.", "cizim": "kupa", "renk": 1},
+     {"yazi": "Az şekerli,/bol/sohbetli.", "cizim": "cezve", "renk": 3},
+     {"yazi": "Demini almış/biriyim.", "cizim": "cay", "renk": 0}
+    ],
+    "sade": [
+     {"yazi": "Bir bardak/mola.", "cizim": "cay", "renk": 0},
+     {"yazi": "Kısık/ateş.", "cizim": "cezve", "renk": 4},
+     {"yazi": "Sabahın/ilk kupası.", "cizim": "kupa", "renk": 1},
+     {"yazi": "İnce belli,/tam dem.", "cizim": "cay", "renk": 2}
+    ]
+   }
+  },
+  {
+   "id": "kitap",
+   "ad": "Kitap seven",
+   "cizimler": {
+    "acik": "İçinden ayraç sarkan, açık duran kalın bir kitap.",
+    "yigin": "Üst üste dizilmiş üç kalın kitap, en üstünde küçük bir fincan.",
+    "lamba": "Yanık bir masa lambası, dibinde kapalı bir kitap, yanda ay."
+   },
+   "fikirler": {
+    "komik": [
+     {"yazi": "Son bir/sayfa/daha.", "cizim": "acik", "renk": 4},
+     {"yazi": "Raf doldu,/yere/geçtik.", "cizim": "yigin", "renk": 1},
+     {"yazi": "Uyuyacaktım,/bölüm/bitmedi.", "cizim": "lamba", "renk": 2},
+     {"yazi": "Okumadım/ama/aldım.", "cizim": "yigin", "renk": 0}
+    ],
+    "sevimli": [
+     {"yazi": "Kaldığım/yerden/mutluyum.", "cizim": "acik", "renk": 1},
+     {"yazi": "Işığı kapatma,/katili/buluyorum.", "cizim": "lamba", "renk": 3},
+     {"yazi": "Kitabım da/gelsin mi?", "cizim": "acik", "renk": 0},
+     {"yazi": "Sıradaki/hazır/bekliyor.", "cizim": "yigin", "renk": 2}
+    ],
+    "sade": [
+     {"yazi": "Bölüm/arası.", "cizim": "acik", "renk": 0},
+     {"yazi": "Gece/okuru.", "cizim": "lamba", "renk": 4},
+     {"yazi": "Okunacaklar.", "cizim": "yigin", "renk": 1},
+     {"yazi": "Sayfa/sesi.", "cizim": "acik", "renk": 2}
+    ]
+   }
+  },
+  {
+   "id": "bitki",
+   "ad": "Bitki seven",
+   "cizimler": {
+    "saksi": "Saksısından iki iri yaprak çıkarmış bir ev bitkisi.",
+    "kaktus": "Tepesinde çiçek açmış, iki kollu, saksıda bir kaktüs.",
+    "sula": "Ucundan damlalar düşen iri bir sulama kabı."
+   },
+   "fikirler": {
+    "komik": [
+     {"yazi": "Seni bugün/suladım/mı?", "cizim": "saksi", "renk": 2},
+     {"yazi": "Az su,/az/muhabbet.", "cizim": "kaktus", "renk": 1},
+     {"yazi": "Tatile/gidemem,/sularım var.", "cizim": "sula", "renk": 0},
+     {"yazi": "Bu sefer/yaşayacak,/söz.", "cizim": "saksi", "renk": 1}
+    ],
+    "sevimli": [
+     {"yazi": "Yeni/yaprağımız/var!", "cizim": "saksi", "renk": 1},
+     {"yazi": "Dikenim var/ama/iyiyim.", "cizim": "kaktus", "renk": 2},
+     {"yazi": "Bir saksı/daha/sığar.", "cizim": "saksi", "renk": 0},
+     {"yazi": "Sabah ilk/onlara/uğrarım.", "cizim": "sula", "renk": 1}
+    ],
+    "sade": [
+     {"yazi": "Cam/kenarı.", "cizim": "saksi", "renk": 0},
+     {"yazi": "Güneşe/dönük.", "cizim": "kaktus", "renk": 4},
+     {"yazi": "Su günü.", "cizim": "sula", "renk": 2},
+     {"yazi": "Kök/salıyorum.", "cizim": "saksi", "renk": 1}
+    ]
+   }
+  },
+  {
+   "id": "ogretmen",
+   "ad": "Öğretmen",
+   "cizimler": {
+    "kalem": "Çapraz duran, ucu sivri, silgili iri bir kurşun kalem, altında çizdiği kıvrımlı hat.",
+    "tahta": "Üstünde kocaman bir soru işareti olan, tebeşirli bir kara tahta.",
+    "zil": "Sallanıp ses çıkaran, saplı bir el zili."
+   },
+   "fikirler": {
+    "komik": [
+     {"yazi": "Teneffüs/bana da/lazım.", "cizim": "zil", "renk": 1},
+     {"yazi": "Yüz sınav/kâğıdı,/bir çay.", "cizim": "kalem", "renk": 2},
+     {"yazi": "Arka sıra,/sesiniz/geliyor.", "cizim": "tahta", "renk": 0},
+     {"yazi": "Kırmızı/kalemim/yanımda.", "cizim": "kalem", "renk": 3}
+    ],
+    "sevimli": [
+     {"yazi": "İyi ki/sordun.", "cizim": "tahta", "renk": 1},
+     {"yazi": "Yanlış yap,/silgim var.", "cizim": "kalem", "renk": 0},
+     {"yazi": "Zil çaldı,/sohbet/bitmedi.", "cizim": "zil", "renk": 2},
+     {"yazi": "Merak eden/parmak/kaldırsın.", "cizim": "tahta", "renk": 2}
+    ],
+    "sade": [
+     {"yazi": "Ucu açık.", "cizim": "kalem", "renk": 0},
+     {"yazi": "Tebeşir/tozu.", "cizim": "tahta", "renk": 4},
+     {"yazi": "İlk ders.", "cizim": "zil", "renk": 1},
+     {"yazi": "Teneffüs.", "cizim": "zil", "renk": 2}
+    ]
+   }
+  },
+  {
+   "id": "kamp",
+   "ad": "Kampa giden",
+   "cizimler": {
+    "cadir": "Gece kurulmuş bir çadır, aralık kapısından bakan iki göz, üstte yıldızlar.",
+    "ates": "Çapraz konmuş iki odunun üstünde yanan bir kamp ateşi.",
+    "dag": "Karlı iki sivri tepe, arkadan doğan güneş, eteğinde patika."
+   },
+   "fikirler": {
+    "komik": [
+     {"yazi": "Burası/çekmiyor,/çok güzel.", "cizim": "dag", "renk": 1},
+     {"yazi": "Çadırı/kurduk,/parça arttı.", "cizim": "cadir", "renk": 2},
+     {"yazi": "Sivrisinekler/beni/tanıyor.", "cizim": "cadir", "renk": 0},
+     {"yazi": "Ateşi ben/yaktım, kimse/görmedi.", "cizim": "ates", "renk": 3}
+    ],
+    "sevimli": [
+     {"yazi": "Ateşin/başında/yer var.", "cizim": "ates", "renk": 2},
+     {"yazi": "Yıldızlar/bu gece/bizde.", "cizim": "cadir", "renk": 4},
+     {"yazi": "Dağ havası/iyi geldi.", "cizim": "dag", "renk": 0},
+     {"yazi": "Közü/sönmeden/gitmeyelim.", "cizim": "ates", "renk": 1}
+    ],
+    "sade": [
+     {"yazi": "Kapsama/dışı.", "cizim": "dag", "renk": 0},
+     {"yazi": "İlk/kıvılcım.", "cizim": "ates", "renk": 4},
+     {"yazi": "Çadırda/sabah.", "cizim": "cadir", "renk": 1},
+     {"yazi": "Patika.", "cizim": "dag", "renk": 2}
+    ]
+   }
+  },
+  {
+   "id": "oyun",
+   "ad": "Oyun seven",
+   "cizimler": {
+    "kol": "Kablosu yukarı kıvrılan, yuvarlak hatlı bir oyun kolu.",
+    "zar": "Biri öne düşmüş, altı gösteren iki iri zar.",
+    "pil": "Son çubuğu kalmış, kablosu sarkan bir pil."
+   },
+   "fikirler": {
+    "komik": [
+     {"yazi": "Son el./Bu sefer/gerçekten.", "cizim": "kol", "renk": 2},
+     {"yazi": "Zar tuttum,/inkâr/ediyorum.", "cizim": "zar", "renk": 1},
+     {"yazi": "Yenilmedim,/ısınıyordum.", "cizim": "kol", "renk": 0},
+     {"yazi": "Pilim bitti,/bahanem/hazır.", "cizim": "pil", "renk": 3}
+    ],
+    "sevimli": [
+     {"yazi": "İkinci/oyuncu/aranıyor.", "cizim": "kol", "renk": 1},
+     {"yazi": "Yen beni,/yine/oynarız.", "cizim": "zar", "renk": 2},
+     {"yazi": "Kolun biri/senin.", "cizim": "kol", "renk": 3},
+     {"yazi": "Şarj/oluyorum,/yanımda kal.", "cizim": "pil", "renk": 0}
+    ],
+    "sade": [
+     {"yazi": "Sıra/bende.", "cizim": "zar", "renk": 0},
+     {"yazi": "Kaydet/ve çık.", "cizim": "kol", "renk": 4},
+     {"yazi": "Düşeş.", "cizim": "zar", "renk": 1},
+     {"yazi": "Yüzde bir.", "cizim": "pil", "renk": 2}
+    ]
+   }
+  }
+ ]
+}
