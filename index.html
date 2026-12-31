@@ -27,6 +27,9 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.06;text-w
 .wrap>header{--band:var(--org);padding:16px 0 0}
 body.in .wrap>header{--band:var(--cream);padding-bottom:4px}
 .logo{font-weight:800;font-size:22px;letter-spacing:-.04em;background:none;border:0;padding:6px 0;min-height:44px}
+/* paket duyurusu: yalnız ilk ekranda, tek satır */
+.pkt{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:560px;min-height:50px;margin-top:8px;padding:8px 16px;border-radius:14px;background:var(--cream);font-weight:700;font-size:16px;line-height:1.25;text-decoration:none}
+.pkt:hover{background:var(--paper)}body.in .pkt{display:none}
 .logo span{color:var(--paper)}body.in .logo span{color:var(--org)}
 
 /* açılış: turuncu kapak */
@@ -219,7 +222,7 @@ li.ok .ac{text-decoration:line-through;color:var(--m)}
 </head>
 <body>
 <div class="wrap">
-  <header><button class="logo" type="button" aria-label="Nasıl YAI? Başa dön">Nasıl YAI<span>?</span></button></header>
+  <header><button class="logo" type="button" aria-label="Nasıl YAI? Başa dön">Nasıl YAI<span>?</span></button><a class="pkt" href="tisort-paketi/"><span>Tişört eğitim paketi hazırlanıyor</span><span aria-hidden="true">→</span></a></header>
   <main id="app" aria-live="polite"><section class="hero"><div><h1 class="hook">Yapay zekâyla ne yapmak istiyorsun? İlkini birlikte yapalım.</h1><p class="sub">Nereden başlayacağını bilmiyorsan birini seç. Hangi siteyi açacağını, ne yazacağını ve karşına ne çıkacağını sırayla gösterelim.</p></div></section></main>
   <p class="note">Fiyatlar uygulamaların kendi sitelerindeki fiyatlardır; dolar fiyatları vergi hariçtir, TL yazanlar Türkiye fiyatıdır. Türkiye'de ödeme ekranında tutar farklı çıkabilir; üye olmadan önce son fiyata bak. Bazı araç adlarının yanındaki logolar ilgili şirketlerin markasıdır; yalnızca aracı tanıtmak için kullanılır, ortaklık veya onay anlamına gelmez. <span id="adnote">Bu sayfada reklam veya komisyonlu link yok.</span> <a href="#seffaflik">Nasıl para kazanıyoruz?</a></p>
   <footer class="legal" id="seffaflik">
@@ -564,6 +567,7 @@ document.querySelector(".logo").addEventListener("click", () => { Object.assign(
 app.addEventListener("submit", e => { e.preventDefault(); if (e.target.id === "ask") onAsk(e.target); });
 app.addEventListener("input", e => { if (e.target.id === "askt") s.draft = e.target.value; });
 window.addEventListener("hashchange", () => { if (history.state && history.state.ny) return; if (openPreset(location.hash.slice(1))) render(); });
+if (SOURCE !== "dogal") document.querySelector(".pkt").href += "?k=" + SOURCE; // kaynak adı paket sayfasına taşınır
 openPreset(location.hash.slice(1));
 render(false);
 count("ziyaret");
