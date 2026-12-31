@@ -24,3 +24,9 @@ test("sayfa: benzerlik uyarısı var, form ve dış istek yok, seçim sayaca git
   assert.doesNotMatch(html, /<form|<input|localStorage|fonts\.googleapis|para kazan/i);
   assert.deepEqual([...html.matchAll(/count\(([^)]*)\)/g)].map(m => m[1]).sort(), ['"paket"', '"sonuc"', '"tarif"', '"ziyaret"']);
 });
+test("bulucuya ana sayfa, paket sayfası ve tişört rehberinden gidiliyor; paylaşım görseli ve harita kaydı var", () => {
+  const oku = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  assert.ok(oku("index.html").includes('class="pkb" href="tisort-fikri/') && oku("index.html").includes('class="pkt" href="tisort-paketi/"'));
+  for (const f of ["tisort-paketi/index.html", "stoksuz-tisort-satisi/index.html"]) assert.ok(oku(f).includes('href="../tisort-fikri/"'), f);
+  assert.ok(oku("sitemap.xml").includes("/tisort-fikri/<") && fs.existsSync(path.join(__dirname, "../content/media/paylasim-fikir.jpg")));
+});

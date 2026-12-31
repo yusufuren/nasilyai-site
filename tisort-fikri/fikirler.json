@@ -118,14 +118,14 @@
    },
    "fikirler": {
     "komik": [
-     {"yazi": "Son bir/sayfa/daha.", "cizim": "acik", "renk": 4},
+     {"yazi": "Kitap bitti,/ben/kaldım.", "cizim": "acik", "renk": 4},
      {"yazi": "Raf doldu,/yere/geçtik.", "cizim": "yigin", "renk": 1},
      {"yazi": "Uyuyacaktım,/bölüm/bitmedi.", "cizim": "lamba", "renk": 2},
      {"yazi": "Okumadım/ama/aldım.", "cizim": "yigin", "renk": 0}
     ],
     "sevimli": [
      {"yazi": "Kaldığım/yerden/mutluyum.", "cizim": "acik", "renk": 1},
-     {"yazi": "Işığı kapatma,/katili/buluyorum.", "cizim": "lamba", "renk": 3},
+     {"yazi": "Bir dakika,/katili/buluyorum.", "cizim": "lamba", "renk": 3},
      {"yazi": "Kitabım da/gelsin mi?", "cizim": "acik", "renk": 0},
      {"yazi": "Sıradaki/hazır/bekliyor.", "cizim": "yigin", "renk": 2}
     ],
@@ -159,7 +159,7 @@
      {"yazi": "Sabah ilk/onlara/uğrarım.", "cizim": "sula", "renk": 1}
     ],
     "sade": [
-     {"yazi": "Cam/kenarı.", "cizim": "saksi", "renk": 0},
+     {"yazi": "Işık alan/köşe.", "cizim": "saksi", "renk": 0},
      {"yazi": "Güneşe/dönük.", "cizim": "kaktus", "renk": 4},
      {"yazi": "Su günü.", "cizim": "sula", "renk": 2},
      {"yazi": "Kök/salıyorum.", "cizim": "saksi", "renk": 1}
@@ -190,8 +190,8 @@
     "sade": [
      {"yazi": "Ucu açık.", "cizim": "kalem", "renk": 0},
      {"yazi": "Tebeşir/tozu.", "cizim": "tahta", "renk": 4},
-     {"yazi": "İlk ders.", "cizim": "zil", "renk": 1},
-     {"yazi": "Teneffüs.", "cizim": "zil", "renk": 2}
+     {"yazi": "Sabah/zili.", "cizim": "zil", "renk": 1},
+     {"yazi": "On dakika/ara.", "cizim": "zil", "renk": 2}
     ]
    }
   },
@@ -220,7 +220,7 @@
      {"yazi": "Kapsama/dışı.", "cizim": "dag", "renk": 0},
      {"yazi": "İlk/kıvılcım.", "cizim": "ates", "renk": 4},
      {"yazi": "Çadırda/sabah.", "cizim": "cadir", "renk": 1},
-     {"yazi": "Patika.", "cizim": "dag", "renk": 2}
+     {"yazi": "Yol/yukarı.", "cizim": "dag", "renk": 2}
     ]
    }
   },

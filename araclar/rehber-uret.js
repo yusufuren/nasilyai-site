@@ -95,7 +95,7 @@ li.ad1 p{margin-top:10px}
   ${video ? `<a class="vid" data-count="video/${s.video}" href="${esc(video.url)}" target="_blank" rel="noopener noreferrer"><img src="../${esc(video.thumb)}" alt="${esc(s.gorselAlt)}" width="640" height="360"><span>Aynı adımları videoda izle ↗<small>YouTube · ${esc(video.length)}</small></span></a>` : ""}
   <h2>Adım adım</h2>
   <ol>${s.adimlar.map(a => `
-    <li class="ad1"><h3>${esc(a.ad)}</h3>${a.p.map(p => `<p>${esc(p)}</p>`).join("")}${a.prompt ? `<div class="pr"><b>Bunu yapıştır</b><span>${esc(a.prompt)}</span></div><button class="kop" type="button">Metni kopyala</button>` : ""}<p class="ac">${link(a.arac, a.plan, D.tools[a.arac].name + "'" + ({ chatgpt: "yi", adobeexpress: "i", printify: "ı", etsy: "yi", elevenlabs: "i", capcut: "ı", youtube: "yu", clipchamp: "ı", claude: "u", itchio: "yu" }[a.arac] || "") + " aç ↗")}</p></li>`).join("")}
+    <li class="ad1"><h3>${esc(a.ad)}</h3>${a.p.map(p => `<p>${esc(p)}</p>`).join("")}${a.ic ? `<p class="ac"><a data-ic href="../${esc(a.ic[0])}/">${esc(a.ic[1])} →</a></p>` : ""}${a.prompt ? `<div class="pr"><b>Bunu yapıştır</b><span>${esc(a.prompt)}</span></div><button class="kop" type="button">Metni kopyala</button>` : ""}<p class="ac">${link(a.arac, a.plan, D.tools[a.arac].name + "'" + ({ chatgpt: "yi", adobeexpress: "i", printify: "ı", etsy: "yi", elevenlabs: "i", capcut: "ı", youtube: "yu", clipchamp: "ı", claude: "u", itchio: "yu" }[a.arac] || "") + " aç ↗")}</p></li>`).join("")}
   </ol>
   <h2>Sık sorulanlar</h2>
   <div class="sor">${s.sorular.map(([q, a]) => `
@@ -131,6 +131,7 @@ li.ad1 p{margin-top:10px}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}</loc></url>
 ${R.sayfalar.map(s => `  <url><loc>${SITE}${s.slug}/</loc><lastmod>${R.guncelleme}</lastmod></url>`).join("\n")}
+  <url><loc>${SITE}tisort-fikri/</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
 `;
   const ana = read("index.html"), blok = `<!--rehber--><nav class="reh" aria-labelledby="rehh"><h2 id="rehh">Yazılı rehberler</h2>${R.sayfalar.map(s => `<a href="${s.slug}/">${esc(s.h1)}</a>`).join("")}</nav><!--/rehber-->`;
