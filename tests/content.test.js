@@ -231,3 +231,12 @@ test("Fiverr: ilan adımı bilgisayar, İngilizce ve doğrulama şartını yazar
   }
   for (const w of ["%20", "14 gün", "olduğu gibi teslim etme", "başlamadan kontrol et", "Kazanç garantisi yok"]) assert.ok(it.notice.includes(w), w);
 });
+
+test("Tişört paketi sayfası: hazırlanıyor der, ödeme/form yok, ziyaret ve düğme ayrı sayılır", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../tisort-paketi/index.html"), "utf8");
+  for (const w of ["Eğitim paketi hazırlanıyor", "Yeterli ilgi olursa çıkaracağız", "Şu an ödeme ya da ön sipariş almıyoruz", "planlanan fiyattır, değişebilir", "Kazanç sözü vermiyoruz", "https://ig.me/m/nasilyaiofficial", 'count("ziyaret")', 'count("haber-ver")', 'location.hostname !== "nasilyai.com"', "Mesajını ne için kullanırız?"]) assert.ok(html.includes(w), w);
+  assert.doesNotMatch(html, /<form|<input|son \d+ (kişi|gün)|fonts\.googleapis/i);
+  assert.ok(D.presets.some(p => p.id === "tisort"));
+  const home = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  assert.ok(home.includes('class="pkt" href="tisort-paketi/"') && home.includes("body.in .pkt{display:none}"));
+});
