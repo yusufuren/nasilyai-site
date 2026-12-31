@@ -1,0 +1,92 @@
+{
+  "guncelleme": "2026-12-31",
+  "sayfalar": [
+    {
+      "id": "tisort", "slug": "stoksuz-tisort-satisi", "intent": "pod", "preset": "tisort", "kisa": "Stoksuz tişört satışı",
+      "baslik": "Stoksuz tişört satışı nasıl yapılır? Etsy ve Printify adımları",
+      "h1": "Stoksuz tişört satışı nasıl yapılır?",
+      "aciklama": "Tişörtünü yapay zekâ yardımıyla tasarla, Printify'da ürüne yerleştir, Etsy'de sat. Stok yok, ürün sipariş gelince basılır. Adımlar, masraflar ve kurallar.",
+      "giris": "Tasarımı sen yaparsın, tişörtü sipariş gelince bir baskı firması basar ve müşteriye gönderir. Buna “print on demand” (talep üzerine baskı) deniyor. Elinde ürün tutmazsın, ama masrafsız da değildir. Aşağıda sırayla ne yapacağın ve nerede para çıkacağı var.",
+      "dayanak": "Bu adımları Printify, Etsy ve Adobe'nin kendi yardım sayfalarına bakarak hazırladık. Baştan sona gerçek bir satış denemesi henüz yapmadık. Ekranlar sende küçük farklar gösterebilir.",
+      "gorsel": "paylasim-tisort.jpg", "gorselAlt": "Dizüstü bilgisayar başında kulaklıklı kedi çizimli örnek tişört",
+      "adimlar": [
+        { "ad": "Fikrini bul", "arac": "chatgpt", "plan": "free", "p": ["Herkese değil, tek bir gruba tasarla: kedi sahipleri, öğretmenler, kampçılar gibi. Aşağıdaki metni yapıştır, köşeli parantezin içini değiştir.", "En iyi üçünü seç ve internette arat. Başkasının sloganıysa ele."], "prompt": "[Kedi sahipleri] için tişörte basılacak 20 kısa ve özgün slogan yaz. Marka adı, film repliği, şarkı sözü ve ünlü söz kullanma." },
+        { "ad": "Çizim istiyorsan görseli üret", "arac": "chatgpt", "plan": "free", "p": ["Yalnız yazılı bir tişört yapacaksan bu adımı ve sonrakini atla.", "Bir sanatçının tarzını ya da bilinen bir karakteri isteme. Birkaç deneme yap, en sadesini indir. Sade çizim tişörtte daha iyi görünür."], "prompt": "Tişört baskısı için [gözlüklü, kitap okuyan bir kedi] çiz. Tek figür, kalın çizgi, az renk, düz beyaz arka plan, yazı yok." },
+        { "ad": "Arka planı sil", "arac": "adobeexpress", "plan": "free", "p": ["Görseli yükle, arka plan silinince şeffaf PNG olarak indir. Silmezsen tişörtte çizimin etrafına beyaz bir kutu basılır."] },
+        { "ad": "Tişörte yerleştir", "arac": "printify", "plan": "free", "p": ["Ücretsiz hesap aç, bir tişört seç, “Start designing” de. Çizimini yükle. Slogan için soldaki “Add text” yeter, ayrı dosya gerekmez.", "Önizlemede ş, ğ, ı harflerine bak. Bozuksa başka yazı tipi seç. Çözünürlük uyarısı çıkarsa tasarımı küçült, yoksa bulanık basılır."] },
+        { "ad": "Etsy mağazanı aç", "arac": "etsy", "plan": "free", "p": ["Bilgisayardan “Get started” ile başla. Kimlik, banka hesabı ve bir kerelik açılış ücreti ister. Tutarı ödemeden önce ekranda görürsün.", "Etsy mağazayı açmak için bir ilan ister. Printify'daki ürün görselini indir, ilk ilanını onunla gir."] },
+        { "ad": "Bağla, dene, yayınla", "arac": "printify", "plan": "free", "p": ["“Manage my stores” bölümünden Etsy mağazanı bağla. Satmadan önce tasarımını Türkiye'de tek bir tişörte bastır, rengini ve boyutunu gözünle gör. Printify'dan Türkiye'ye sipariş önermiyoruz: yurt dışından gelen giyside gümrük işlemi ve masrafı çıkabilir, tişörtün fiyatını aşabilir.", "Ürünü Printify'dan yayınla, elle girdiğin ilk ilanı kaldır. İlanda baskı firması kullandığını, görselde yapay zekâdan yararlandıysan onu da yaz."] }
+      ],
+      "sorular": [
+        ["Hiç para harcamadan başlayabilir miyim?", "Tasarım araçlarını ve Printify'ı ücretsiz kullanabilirsin. Etsy mağaza açarken bir kerelik ücret alır, ilan başına da 0,20 dolar ister. Türkiye'de yaptıracağın deneme baskısını da sen ödersin."],
+        ["Etsy satıştan ne kadar keser?", "12 Aralık 2026'da baktığımızda Türkiye için her satışta yaklaşık yüzde 14,7 ve 14 TL kesinti vardı. Oranlar değişebilir, mağaza açmadan önce Etsy'nin kendi sayfasından bak."],
+        ["Fiyatı nasıl belirlerim?", "Kârın, satış fiyatından ürün, kargo ve Etsy kesintisini çıkarınca kalandır. Önce Printify'daki ürün ve kargo tutarını yaz, kesintiyi ekle, fiyatını bunun üstüne koy. Türkiye'ye gelen giyside gümrük masrafı çıkabildiği için yurt dışındaki alıcıları hedefle."],
+        ["Film karakteri ya da marka logosu basabilir miyim?", "Hayır. Marka, film karakteri, ünlü yüzü veya başkasının çizimi telif ve marka ihlalidir, mağazan kapatılabilir."],
+        ["Bu işten para kazanır mıyım?", "Kimse garanti edemez. İlk tişörtün satmayabilir. Neyin ilgi gördüğüne bakıp yeni tasarım eklemen gerekir."]
+      ]
+    },
+    {
+      "id": "faceless", "slug": "faceless-video-nasil-yapilir", "intent": "faceless", "preset": "faceless-shorts", "video": "fl-free", "kisa": "Faceless video",
+      "baslik": "Faceless video nasıl yapılır? Yüzünü göstermeden, adım adım",
+      "h1": "Faceless video nasıl yapılır?",
+      "aciklama": "Yüzünü ve sesini kullanmadan ilk kısa videonu yap: metni ChatGPT yazar, ElevenLabs okur, CapCut'ta birleştirirsin. Denerken takıldığımız yerlerle anlattık.",
+      "giris": "Faceless video, yüzünü göstermeden hazırladığın videodur. Metni yapay zekâya yazdırır, yapay zekâ sesine okutur, hazır görüntülerle birleştirirsin. Biz ahtapotlar hakkında 40 saniyelik bir Short yaptık. Aşağıda aynı adımlar ve takıldığımız yerler var.",
+      "dayanak": "Bu yolu 13 Aralık 2026'da bilgisayarda kendimiz denedik. Seslendirmede ücretli Starter planını, diğer adımlarda ücretsiz sürümleri kullandık.",
+      "gorsel": "faceless-egitim.jpg", "gorselAlt": "Faceless video eğitiminin kapağı",
+      "adimlar": [
+        { "ad": "Metni yazdır", "arac": "chatgpt", "plan": "free", "p": ["Aşağıdaki metni yapıştır, ahtapot yerine kendi konunu yaz.", "Gelen bilgiyi kontrol et. Bize ilk cevapta “ahtapotların dokuz beyni var” dedi, bu tam doğru değildi. “Bu kısım doğru mu? Düzelt.” diye sorunca düzeltti."], "prompt": "Ahtapotlar hakkında 30 saniyelik, merak uyandıran bir YouTube Shorts metni yaz. Türkçe olsun, ilk cümle izleyiciyi tutsun. Bilgiler bilimsel olarak doğru olsun. Sadece okunacak metni yaz." },
+        { "ad": "Metni seslendir", "arac": "elevenlabs", "plan": "free", "p": ["Hesap aç, Text to Speech bölümüne gir. Ses aramasına “Turkish” yaz, dinle, beğendiğini seç. Metni yapıştır ve “Generate speech”e bas.", "Ücretsiz planın sesi kazanç amaçlı videoda kullanılamıyor ve paylaşırken başlığa “elevenlabs.io” yazman gerekiyor. Para kazanmak istersen ücretli plan gerekir."] },
+        { "ad": "Görüntüleri sese diz", "arac": "capcut", "plan": "free", "p": ["Yeni proje aç, oranı 9:16 seç, sesi zaman çizelgesine sürükle. Stok videolarda İngilizce ve somut ara.", "Biz “octopus” yazınca yemek videoları çıktı. “ocean underwater coral” aramasıyla deniz görüntüsü bulduk. Üç dört klip yeter."] },
+        { "ad": "Altyazıyı ekle, indir", "arac": "capcut", "plan": "free", "p": ["Otomatik altyazıyı aç, dili Türkçe yap, satır satır oku. Bizde “bir” kelimesi üç yerde “1” yazılmıştı.", "Bütün düzeltmeleri indirmeden önce bitir. Biz ikinci kez dışa aktarmak isteyince Pro üyelik istedi. Yazıyı da fazla büyütme, 18 puntoda bazı kelimeler ortadan bölündü."] },
+        { "ad": "Short olarak yükle", "arac": "youtube", "plan": "free", "p": ["YouTube uygulamasında artı simgesine, sonra Short'a dokun. Açıklamada yapay zekâ sesi kullandığını yaz. “Değiştirilmiş veya sentetik içerik” sorusuna doğru cevap ver."] }
+      ],
+      "sorular": [
+        ["Faceless video ne demek?", "Yüzünü göstermediğin video demek. Ekranda görüntü, yazı ya da çizim olur, anlatımı bir ses yapar."],
+        ["Tamamen ücretsiz yapılır mı?", "Denemek için evet. Ama ElevenLabs'in ücretsiz sesi kazanç amaçlı videoda kullanılamıyor. Dilersen metni kendi sesinle okuyabilirsin."],
+        ["YouTube bu videolara para öder mi?", "YouTube, birbirinin kopyası olan ve şablonla çoğaltılan videolara para ödemiyor. Kendi araştırmanı ve bakışını katman gerekir. Kazanç garantisi yok."],
+        ["Telefondan yapabilir miyim?", "CapCut'ın ve YouTube'un telefon uygulaması var. Biz bilgisayarda denedik, telefonda menülerin yeri farklı olabilir."]
+      ]
+    },
+    {
+      "id": "altyazi", "slug": "videoya-altyazi-ekleme", "intent": "captions", "preset": "altyazi", "video": "cp-pc", "kisa": "Videoya altyazı ekleme",
+      "baslik": "Videoya altyazı nasıl eklenir? Ücretsiz Türkçe otomatik altyazı",
+      "h1": "Videoya Türkçe altyazı nasıl eklenir?",
+      "aciklama": "Konuşmalı videona ücretsiz ve otomatik Türkçe altyazı ekle. Clipchamp ile bilgisayarda adım adım, sık yapılan dil hatası ve telefondaki CapCut yolu.",
+      "giris": "Altyazıyı elle yazman gerekmiyor. Program konuşmanı dinleyip yazıya döküyor, sen yalnız yanlış kelimeleri düzeltiyorsun. Biz bunu tarayıcıda açılan ücretsiz Clipchamp ile yaptık.",
+      "dayanak": "Bu yolu 13 Aralık 2026'da bilgisayarda, 40 saniyelik bir videoyla kendimiz denedik. 1080p indirme ücretsizdi, videoda filigran görmedik.",
+      "gorsel": "altyazi-egitim.jpg", "gorselAlt": "Altyazı eğitiminin kapağı",
+      "adimlar": [
+        { "ad": "Videonu yükle", "arac": "clipchamp", "plan": "free", "p": ["clipchamp.com'a gir, Microsoft hesabınla oturum aç, “Yeni video oluştur”a bas. Videonu içe aktar ve alttaki zaman çizelgesine sürükle. Dikey video dikey kalıyor."] },
+        { "ad": "Otomatik altyazıyı aç", "arac": "clipchamp", "plan": "free", "p": ["Videoyu seç, sağdaki “Açıklamalı alt yazılar”dan otomatik altyazıyı aç.", "Dil kendiliğinden İngilizce geliyor. Mutlaka Türkçe yap, yoksa altyazılar anlamsız çıkar."] },
+        { "ad": "Yanlışları düzelt", "arac": "clipchamp", "plan": "free", "p": ["Sağdaki metin listesini videoyu oynatırken oku, yanlış kelimeye tıklayıp düzelt. Özel isimlere, rakamlara ve noktalara dikkat et. Bizde bir kelime yanlış duyulmuş, bir nokta da yanlış yere konmuştu."] },
+        { "ad": "Stil seç, indir", "arac": "clipchamp", "plan": "free", "p": ["Telefonda rahat okunan bir stil seç ve yazıyı ekranın alt üçte birinde tut. Biz siyah kutulu sarı yazıyı seçtik.", "“Dışarı aktar”dan 1080p'yi seç. 4K ücretli, sosyal medya için gerekmiyor. İndirince baştan sona bir kez izle."] }
+      ],
+      "sorular": [
+        ["Telefonda nasıl yaparım?", "CapCut'ta videonu aç, Metin bölümünden otomatik altyazıyı seç, dili Türkçe yap. CapCut'ın ücretsiz web sürümünde bu özellik biz denediğimizde ayda bir kez kullanılabiliyordu."],
+        ["Altyazılar doğru çıkıyor mu?", "Çoğu doğru çıkıyor ama kontrol etmeden yayınlama. Temiz sesli kayıtta daha az düzeltirsin."],
+        ["Altyazıyı ayrı dosya olarak alabilir miyim?", "Evet. Clipchamp altyazıyı SRT dosyası olarak indiriyor. Bunu YouTube'a ayrı altyazı olarak yükleyebilirsin."]
+      ]
+    },
+    {
+      "id": "oyun", "slug": "yapay-zeka-ile-oyun-yapma", "intent": "game", "preset": "oyun", "video": "gm-claude", "kisa": "Yapay zekâ ile oyun yapma",
+      "baslik": "Yapay zekâ ile oyun nasıl yapılır? Kod bilmeden, ücretsiz",
+      "h1": "Yapay zekâ ile oyun nasıl yapılır?",
+      "aciklama": "Kod bilmeden, iki mesajla oynanabilir bir oyun yaptık ve herkese açık linke koyduk. Yazdığımız metin, düzeltme isteği ve itch.io'da yayınlama adımları.",
+      "giris": "Oyununu Türkçe anlatıyorsun, yapay zekâ kodunu yazıyor ve oyun ekranda açılıyor. Biz göktaşlarından kaçan bir uzay gemisi oyununu iki mesajla yaptık, sonra herkesin açabileceği bir linke koyduk.",
+      "dayanak": "Bu yolu 17 Aralık 2026'da yeni açtığımız ücretsiz bir Claude hesabıyla, Mac'te kendimiz denedik. Oyunumuz itch.io'da açık.",
+      "ornek": ["https://nasilyai.itch.io/gkta-kas", "Yaptığımız oyunu oyna"],
+      "gorsel": "oyun-egitim.jpg", "gorselAlt": "Oyun eğitiminin kapağı",
+      "adimlar": [
+        { "ad": "Oyununu tarif et", "arac": "claude", "plan": "free", "p": ["Ücretsiz hesap aç, yeni sohbete oyununu anlat. Üç şeyi mutlaka yaz: oyun ne hakkında, nasıl oynanacak, ekranda ne olacak. Bizim oyunumuz bir dakikadan kısa sürede açıldı."], "prompt": "Göktaşlarından kaçan basit bir uzay gemisi oyunu yap. Telefonda parmakla, bilgisayarda ok tuşlarıyla oynansın. Yazılar Türkçe olsun. Skor ve tekrar oyna düğmesi olsun." },
+        { "ad": "Oyna, düzelttir", "arac": "claude", "plan": "free", "p": ["Beğenmediğin yeri sade bir cümleyle söyle. Bizde oyun yavaş, renkler soluktu. Tek mesajla düzeldi. Bir şey bozulursa “önceki hâline dön” de."], "prompt": "Oyunu hızlandır, renkleri canlı yap, her 10 puanda zorluk artsın." },
+        { "ad": "Oyunu dosya olarak kaydet", "arac": "claude", "plan": "free", "p": ["Ücretsiz planda Claude oyunu linkle paylaştırmıyordu. “Dışa aktar”a bas, oyun yeni sekmede açılsın. Mac'te Cmd+S'ye basıp biçimi “Sayfa Kaynağı” seç ve kaydet."] },
+        { "ad": "Herkese açık linke koy", "arac": "itchio", "plan": "free", "p": ["Ücretsiz hesap aç, yeni proje yükle, türünü HTML seç, dosyanı ekle ve tarayıcıda oynansın kutusunu işaretle.", "Yapay zekâ sorusuna “Evet” de, bu zorunlu. Fiyatı ücretsiz, görünürlüğü herkese açık yapınca linkin hazır. Adresteki Türkçe harfler düşüyor, proje adresini elle düzelt."] }
+      ],
+      "sorular": [
+        ["Kod bilmem gerekiyor mu?", "Hayır. Kodu yapay zekâ yazıyor, sen ne istediğini Türkçe anlatıyorsun."],
+        ["Ücretsiz planda sınır var mı?", "Evet, mesaj sınırı var. Küçük bir oyunda biz takılmadık, büyük oyunda takılabilirsin."],
+        ["Oyundan para kazanabilir miyim?", "Bunu eğlence ve öğrenme işi olarak düşün, kazanç sözü veremeyiz. Kullandığın resim ve seslerin iznine de bak."]
+      ]
+    }
+  ]
+}

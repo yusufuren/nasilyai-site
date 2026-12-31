@@ -192,7 +192,8 @@ test("Tişört: ücretsiz Canva şeffaf PNG vermez; baskı dosyası isteyen adı
   const pod = D.intents.find(i => i.id === "pod");
   for (const c of pod.cards) {
     assert.ok(!c.steps.some(([t, p]) => t === "canva" && p === "free"), c.title);
-    assert.ok(c.steps.some(([, , , how]) => how.includes("deneme")), c.title + " kartında deneme siparişi yok");
+    assert.ok(c.steps.some(([, , , how]) => how.includes("deneme")), c.title + " kartında deneme baskısı yok");
+    assert.ok(!c.steps.some(([, , , how]) => /kendine bir deneme/.test(how)), c.title + " Printify'dan Türkiye'ye numune öneriyor");
   }
 });
 
@@ -239,4 +240,34 @@ test("Tişört paketi sayfası: hazırlanıyor der, ödeme/form yok, ziyaret ve 
   assert.ok(D.presets.some(p => p.id === "tisort"));
   const home = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   assert.ok(home.includes('class="pkt" href="tisort-paketi/"') && home.includes("body.in .pkt{display:none}") && home.includes('class="pkb" href="tisort-paketi/'));
+});
+
+test("sekme simgesi ve paylaşım görseli: iki sayfada da var, dosyaları duruyor", () => {
+  const root = path.join(__dirname, "..");
+  for (const [page, pre] of [["index.html", ""], ["tisort-paketi/index.html", "../"]]) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    for (const f of ["favicon.ico", "favicon.svg", "apple-touch-icon.png"]) { assert.ok(html.includes(`href="${pre}${f}"`), page + " " + f); assert.ok(fs.existsSync(path.join(root, f)), f); }
+    const og = html.match(/property="og:image" content="https:\/\/nasilyai\.com\/([^"]+)"/);
+    assert.ok(og && fs.existsSync(path.join(root, og[1])), page);
+  }
+  const ld = fs.readFileSync(path.join(root, "index.html"), "utf8").match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1];
+  assert.strictEqual(JSON.parse(ld)["@graph"][0].name, "Nasıl YAI?");
+});
+
+test("yazılı rehberler: üretilen sayfalar içerikle aynı, haritada ve ana sayfada bağlı, fiyat rakamı araç kaydıyla uyumlu", () => {
+  const root = path.join(__dirname, ".."), { uret } = require("../araclar/rehber-uret.js");
+  for (const [f, v] of Object.entries(uret())) assert.strictEqual(fs.readFileSync(path.join(root, f), "utf8"), v, f + " eski: node araclar/rehber-uret.js çalıştır");
+  const R = read("rehber.json"), ana = fs.readFileSync(path.join(root, "index.html"), "utf8"), map = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+  for (const s of R.sayfalar) {
+    const html = fs.readFileSync(path.join(root, s.slug, "index.html"), "utf8");
+    assert.ok(ana.includes(`href="${s.slug}/"`) && map.includes(`/${s.slug}/<`), s.slug);
+    assert.ok(!html.includes("noindex") && (html.match(/<h1>/g) || []).length === 1, s.slug);
+    assert.ok(s.aciklama.length <= 170 && s.baslik.length <= 65, s.slug + " başlık/açıklama uzun");
+    assert.ok(D.presets.some(p => p.id === s.preset && p.intent === s.intent), s.slug + " hazır yol");
+    assert.ok(fs.existsSync(path.join(root, "content/media", s.gorsel)));
+    JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+    for (const m of html.matchAll(/<a href="([^"]*try\.elevenlabs[^"]*)"[^>]*>/g)) { assert.ok(m[0].includes('rel="sponsored')); assert.ok(html.slice(m.index - 60, m.index).includes('class="ad"')); }
+  }
+  // Etsy oranı rehberde elle yazılı; araç kaydı değişirse rehber de değişsin
+  assert.match(D.tools.etsy.plans.free.note, /0,20 \$.*%14,7 \+ 14 TL/);
 });
