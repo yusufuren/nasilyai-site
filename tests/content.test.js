@@ -252,3 +252,21 @@ test("sekme simgesi ve paylaşım görseli: iki sayfada da var, dosyaları duruy
   const ld = fs.readFileSync(path.join(root, "index.html"), "utf8").match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1];
   assert.strictEqual(JSON.parse(ld)["@graph"][0].name, "Nasıl YAI?");
 });
+
+test("yazılı rehberler: üretilen sayfalar içerikle aynı, haritada ve ana sayfada bağlı, fiyat rakamı araç kaydıyla uyumlu", () => {
+  const root = path.join(__dirname, ".."), { uret } = require("../araclar/rehber-uret.js");
+  for (const [f, v] of Object.entries(uret())) assert.strictEqual(fs.readFileSync(path.join(root, f), "utf8"), v, f + " eski: node araclar/rehber-uret.js çalıştır");
+  const R = read("rehber.json"), ana = fs.readFileSync(path.join(root, "index.html"), "utf8"), map = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+  for (const s of R.sayfalar) {
+    const html = fs.readFileSync(path.join(root, s.slug, "index.html"), "utf8");
+    assert.ok(ana.includes(`href="${s.slug}/"`) && map.includes(`/${s.slug}/<`), s.slug);
+    assert.ok(!html.includes("noindex") && (html.match(/<h1>/g) || []).length === 1, s.slug);
+    assert.ok(s.aciklama.length <= 170 && s.baslik.length <= 65, s.slug + " başlık/açıklama uzun");
+    assert.ok(D.presets.some(p => p.id === s.preset && p.intent === s.intent), s.slug + " hazır yol");
+    assert.ok(fs.existsSync(path.join(root, "content/media", s.gorsel)));
+    JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+    for (const m of html.matchAll(/<a href="([^"]*try\.elevenlabs[^"]*)"[^>]*>/g)) { assert.ok(m[0].includes('rel="sponsored')); assert.ok(html.slice(m.index - 60, m.index).includes('class="ad"')); }
+  }
+  // Etsy oranı rehberde elle yazılı; araç kaydı değişirse rehber de değişsin
+  assert.match(D.tools.etsy.plans.free.note, /0,20 \$.*%14,7 \+ 14 TL/);
+});
