@@ -240,3 +240,15 @@ test("Tişört paketi sayfası: hazırlanıyor der, ödeme/form yok, ziyaret ve 
   const home = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
   assert.ok(home.includes('class="pkt" href="tisort-paketi/"') && home.includes("body.in .pkt{display:none}") && home.includes('class="pkb" href="tisort-paketi/'));
 });
+
+test("sekme simgesi ve paylaşım görseli: iki sayfada da var, dosyaları duruyor", () => {
+  const root = path.join(__dirname, "..");
+  for (const [page, pre] of [["index.html", ""], ["tisort-paketi/index.html", "../"]]) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    for (const f of ["favicon.ico", "favicon.svg", "apple-touch-icon.png"]) { assert.ok(html.includes(`href="${pre}${f}"`), page + " " + f); assert.ok(fs.existsSync(path.join(root, f)), f); }
+    const og = html.match(/property="og:image" content="https:\/\/nasilyai\.com\/([^"]+)"/);
+    assert.ok(og && fs.existsSync(path.join(root, og[1])), page);
+  }
+  const ld = fs.readFileSync(path.join(root, "index.html"), "utf8").match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1];
+  assert.strictEqual(JSON.parse(ld)["@graph"][0].name, "Nasıl YAI?");
+});
