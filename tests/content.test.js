@@ -192,7 +192,8 @@ test("Tişört: ücretsiz Canva şeffaf PNG vermez; baskı dosyası isteyen adı
   const pod = D.intents.find(i => i.id === "pod");
   for (const c of pod.cards) {
     assert.ok(!c.steps.some(([t, p]) => t === "canva" && p === "free"), c.title);
-    assert.ok(c.steps.some(([, , , how]) => how.includes("deneme")), c.title + " kartında deneme siparişi yok");
+    assert.ok(c.steps.some(([, , , how]) => how.includes("deneme")), c.title + " kartında deneme baskısı yok");
+    assert.ok(!c.steps.some(([, , , how]) => /kendine bir deneme/.test(how)), c.title + " Printify'dan Türkiye'ye numune öneriyor");
   }
 });
 

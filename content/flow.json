@@ -1385,7 +1385,7 @@
               "tool": "printify",
               "plan": "free",
               "text": "Mağazana bağla, yayınla",
-              "how": "Satmadan önce kendine bir deneme ürünü sipariş et, baskıyı gözünle gör; ürünü ve kargosunu sen ödersin.\nPrintify'da “Manage my stores” bölümünden Etsy mağazanı bağla, ürünü oradan yayınla, elle girdiğin ilk ilanı kaldır.\nFiyatı ürün + kargo + Etsy kesintisinin üstüne koy. İlanda baskı firması kullandığını yaz."
+              "how": "Satmadan önce tasarımını Türkiye'de tek bir tişörte bastır; rengi ve boyutu görmek için bir deneme baskısı yeter. Printify'dan Türkiye'ye sipariş önermiyoruz: yurt dışından gelen giyside gümrük işlemi ve masrafı çıkabilir, tişörtün fiyatını aşabilir. Aynı nedenle yurt dışındaki alıcıları hedefle.\nPrintify'da “Manage my stores” bölümünden Etsy mağazanı bağla, ürünü oradan yayınla, elle girdiğin ilk ilanı kaldır.\nFiyatı ürün + kargo + Etsy kesintisinin üstüne koy. İlanda baskı firması kullandığını yaz."
             }
           ],
           "upgrade": {
@@ -1436,7 +1436,7 @@
               "tool": "printify",
               "plan": "free",
               "text": "Mağazana bağla, yayınla",
-              "how": "Satmadan önce kendine bir deneme ürünü sipariş et, baskıyı gözünle gör; ürünü ve kargosunu sen ödersin.\nPrintify'da “Manage my stores” bölümünden Etsy mağazanı bağla, ürünü oradan yayınla, elle girdiğin ilk ilanı kaldır.\nFiyatı ürün + kargo + Etsy kesintisinin üstüne koy. İlanda baskı firması kullandığını ve yapay zekâdan yararlandığını yaz."
+              "how": "Satmadan önce tasarımını Türkiye'de tek bir tişörte bastır; rengi ve boyutu görmek için bir deneme baskısı yeter. Printify'dan Türkiye'ye sipariş önermiyoruz: yurt dışından gelen giyside gümrük işlemi ve masrafı çıkabilir, tişörtün fiyatını aşabilir. Aynı nedenle yurt dışındaki alıcıları hedefle.\nPrintify'da “Manage my stores” bölümünden Etsy mağazanı bağla, ürünü oradan yayınla, elle girdiğin ilk ilanı kaldır.\nFiyatı ürün + kargo + Etsy kesintisinin üstüne koy. İlanda baskı firması kullandığını ve yapay zekâdan yararlandığını yaz."
             }
           ],
           "upgrade": {
@@ -1476,7 +1476,7 @@
               "tool": "printify",
               "plan": "free",
               "text": "Ürünleri oluştur",
-              "how": "Her tasarımı 2-3 ürüne uygula. Çözünürlük uyarısı çıkarsa tasarımı küçült, örneğin göğse koy; büyütürsen bulanık basılır. İlk üründen kendine bir deneme siparişi ver."
+              "how": "Her tasarımı 2-3 ürüne uygula. Çözünürlük uyarısı çıkarsa tasarımı küçült, örneğin göğse koy; büyütürsen bulanık basılır. Satmadan önce Türkiye'de tek tişörtlük bir deneme baskısı yaptır; Printify'dan Türkiye'ye siparişte gümrük masrafı çıkabilir, o yüzden yurt dışındaki alıcıları hedefle."
             },
             {
               "tool": "etsy",
@@ -1516,7 +1516,7 @@
               "tool": "printify",
               "plan": "free",
               "text": "Ürünlere yerleştir",
-              "how": "Bir tişört seç, PNG'yi yükle. Çözünürlük uyarısı çıkarsa tasarımı küçült, örneğin göğse koy; büyütürsen bulanık basılır. İlk üründen kendine bir deneme siparişi ver."
+              "how": "Bir tişört seç, PNG'yi yükle. Çözünürlük uyarısı çıkarsa tasarımı küçült, örneğin göğse koy; büyütürsen bulanık basılır. Satmadan önce Türkiye'de tek tişörtlük bir deneme baskısı yaptır; Printify'dan Türkiye'ye siparişte gümrük masrafı çıkabilir, o yüzden yurt dışındaki alıcıları hedefle."
             },
             {
               "tool": "etsy",
