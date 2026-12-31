@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Tişört tasarlayıp stok yapmadan satışa koymayı baştan sona gösteren paket. Hazırlanıyor; çıkınca haber verelim.">
+<link rel="canonical" href="https://nasilyai.com/tisort-paketi/">
+<title>Tişört paketi hazırlanıyor · Nasıl YAI?</title>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Renk ve biçimler ana sayfayla aynı (index.html). */
+:root{--cream:#f6eee1;--paper:#fffdf8;--ink:#1f1b18;--org:#e8692c;--rust:#ad430f;--mute:#665b51;--line:#e0d4c2;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.in{max-width:1000px;margin:0 auto;padding:0 18px}
+.top{background:var(--org);padding:16px 0 30px}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:22px;letter-spacing:-.04em;text-decoration:none}
+.logo span{color:var(--paper)}
+.tag{display:inline-block;margin-top:8px;padding:6px 12px 7px;border-radius:10px;background:var(--ink);color:var(--cream);font-weight:700;font-size:15px}
+h1{margin-top:14px;font-size:clamp(35px,9.8vw,56px);line-height:1.03;letter-spacing:-.045em}
+.sub{margin-top:14px;font-weight:500;line-height:1.42;max-width:32em}
+.shirt{display:block;width:min(52%,230px);margin:14px auto 16px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 24px;border-radius:16px;background:var(--ink);color:var(--cream);font-weight:700;font-size:19px;text-decoration:none}
+.hint{margin-top:10px;font-size:15px;font-weight:500;line-height:1.45}
+section{margin-top:38px}
+h2{font-size:30px}
+.items{display:grid;gap:12px;margin-top:16px}
+.item{padding:20px;border-radius:22px;background:var(--paper)}
+.item h3{font-size:21px}
+.item p{margin-top:7px;font-size:16px}
+.price{padding:22px 20px;border-radius:26px;background:var(--ink);color:var(--cream)}
+.price h2{font-size:19px;letter-spacing:-.02em}
+.price b{display:block;margin-top:6px;font-size:52px;font-weight:800;line-height:1.05;letter-spacing:-.05em;color:#ff8f57}
+.price p{margin-top:10px;font-size:16px;color:#e6dccd}
+ul{margin:14px 0 0;padding-left:20px}li{margin-top:8px}li::marker{color:var(--rust)}
+.end{padding:24px 20px;border-radius:26px;background:var(--org)}
+.end .btn{margin-top:16px}
+.priv,.foot{font-size:15px;color:var(--mute);max-width:44em}
+.priv h2{font-size:19px;letter-spacing:-.02em;color:var(--ink)}.priv p{margin-top:8px}
+.foot{margin-top:28px;padding-bottom:40px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;color:var(--ink);font-weight:600}
+@media(min-width:760px){
+  .hero{display:grid;grid-template-columns:7fr 5fr;column-gap:40px;align-items:center}
+  .hero .shirt{grid-column:2;grid-row:1/3;width:min(100%,330px)}.hero .act{align-self:start;margin-top:22px}
+  .items{grid-template-columns:repeat(3,minmax(0,1fr))}.btn{max-width:360px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../" aria-label="Nasıl YAI? ana sayfa">Nasıl YAI<span>?</span></a>
+  <div class="hero">
+    <div><p class="tag">Hazırlanıyor, henüz satışta değil</p>
+    <h1>Tişörtünü tasarla, stok yapmadan satışa koy.</h1>
+    <p class="sub">Bu işi hiç yapmamış biri için küçük, ücretli bir paket düşünüyoruz. İlk slogandan mağazandaki ilk ilana kadar her adımı ekranda göstereceğiz.</p></div>
+    <svg viewBox="0 0 400 440" class="shirt" role="img" aria-label="Örnek tasarım: üzerinde kedi çizimi ve “Kedim izin verirse gelirim.” yazan tişört"  font-family="Inter,sans-serif"><path d="M142 26Q200 70 258 26L300 42Q330 54 346 88L392 180 324 214 306 178V402Q306 422 286 422H114Q94 422 94 402V178L76 214 8 180 54 88Q70 54 100 42Z" fill="#fff6e8"/><path d="M94 178V402Q94 422 114 422H150Q112 380 108 300 104 230 118 150Z" fill="#0000000f"/><path d="M306 178V402Q306 422 286 422H262Q296 380 296 300 298 230 284 150Z" fill="#00000016"/><path d="M94 178L104 118M306 178L296 118" stroke="#0002" stroke-width=4 fill=none stroke-linecap=round /><path d="M142 26Q200 70 258 26L246 20Q200 52 154 20Z" fill="#0002"/><path d="M136 30Q200 86 264 30" fill=none stroke="#0002" stroke-width=4 /><path d="M18 170L82 202M382 170L318 202M98 408H302" stroke="#0001" stroke-width=4 /><svg  x=112 y=108 width=176 height=194 viewBox="0 0 200 220" style="overflow:visible"><g class=kedi><path d="M158 92c26 2 34-24 14-32-10-4-16 6-8 12" fill=none stroke=#e8692c stroke-width=13 stroke-linecap=round /><ellipse cx=112 cy=78 rx=62 ry=36 fill=#e8692c /><path d="M118 44l6 14M136 46l3 14M152 54l0 13" stroke=#c24f1b stroke-width=7 stroke-linecap=round /><path d="M28 58l2-34 22 16h22l22-16 2 34z" fill=#e8692c /><path d="M36 38l1-6 6 5zM90 38l-1-6-6 5z" fill="#f7b9a0"/><ellipse cx=63 cy=66 rx=38 ry=32 fill=#e8692c /><path d="M56 40v10M63 38v12M70 40v10" stroke=#c24f1b stroke-width=5 stroke-linecap=round /><ellipse cx=63 cy=78 rx=17 ry=12 fill="#fff3e2"/><path d="M38 64q7 7 14 0M74 64q7 7 14 0" fill=none stroke="#1f1b18" stroke-width=4 stroke-linecap=round /><path d="M59 73h8l-4 5z" fill="#1f1b18"/><path d="M63 78q-5 7-10 2M63 78q5 7 10 2" fill=none stroke="#1f1b18" stroke-width=3 stroke-linecap=round /><ellipse cx=92 cy=108 rx=20 ry=9 fill=#e8692c /><ellipse cx=128 cy=110 rx=18 ry=8 fill=#e8692c /></g><g class=yazi><text x=100 y=148 text-anchor=middle font-size=33 font-weight=800 letter-spacing=-1.155 fill="#1f1b18">Kedim izin</text><text x=100 y=180.34 text-anchor=middle font-size=33 font-weight=800 letter-spacing=-1.155 fill="#1f1b18">verirse</text><text x=100 y=212.68 text-anchor=middle font-size=33 font-weight=800 letter-spacing=-1.155 fill="#1f1b18">gelirim.</text></g></svg></svg>
+    <div class="act"><a class="btn" data-haber href="https://ig.me/m/nasilyaiofficial">Çıkınca haber ver</a>
+    <p class="hint"><span data-yol>Instagram'da bize mesaj ekranı açılır.</span> <strong>TİŞÖRT</strong> yazıp gönder, yeter. Ödeme yok, seni bağlamaz.</p></div>
+  </div>
+</div></header>
+<main class="in">
+  <section><h2>Pakette ne olacak?</h2>
+    <div class="items">
+      <div class="item"><h3>Baştan sona video</h3><p>Slogan bul, tişörte yerleştir, Etsy mağazanı aç, deneme ürünü sipariş et, ilanını yayınla. Durdura durdura birlikte yaparsın.</p></div>
+      <div class="item"><h3>Hazır promptlar</h3><p>Slogan, ilan başlığı ve ürün açıklaması için yapay zekâya yapıştıracağın hazır metinler. Kendi konunu yazman yeter.</p></div>
+      <div class="item"><h3>Kontrol listesi</h3><p>Yayınlamadan önce bakacakların: slogan başkasının mı, baskı düzgün mü, fiyatın masrafını karşılıyor mu, Etsy'nin istediği yapay zekâ açıklamasını yazdın mı?</p></div>
+    </div>
+  </section>
+  <section class="price"><h2>Planlanan fiyat</h2><b>499 TL</b>
+    <p>Tek seferlik, KDV dahil. Bu fiyat planlanan fiyattır, değişebilir. Şu an ödeme ya da ön sipariş almıyoruz.</p></section>
+  <section><h2>Baştan bil</h2>
+    <ul>
+      <li><strong>Paket henüz yok.</strong> Yeterince kişi isterse hazırlayacağız. İstemezse çıkmayacak.</li>
+      <li><strong>Kazanç sözü vermiyoruz.</strong> İlk tişörtün hemen satmayabilir. Paket sana işi öğretir, satışı garanti etmez.</li>
+      <li><strong>Başka masrafların olur.</strong> Etsy mağaza açılış ücreti, deneme ürünün ve kargosu pakete dahil değil.</li>
+      <li><strong>Beklemek zorunda değilsin.</strong> Yazılı adımlar sitemizde <a href="../#tisort">şimdiden ücretsiz</a>.</li>
+    </ul>
+  </section>
+  <section class="end"><h2>Sana lazım mı?</h2>
+    <a class="btn" data-haber href="https://ig.me/m/nasilyaiofficial">Çıkınca haber ver</a>
+    <p class="hint">Mesaja <strong>TİŞÖRT</strong> yaz. Ekran açılmazsa Instagram'da @nasilyaiofficial profiline girip “Mesaj”a bas.</p></section>
+  <section class="priv" id="gizlilik"><h2>Mesajını ne için kullanırız?</h2>
+    <p>Yazınca Instagram kullanıcı adını ve mesajını görürüz. Bunları yalnızca ilgiyi saymak ve paket çıkınca sana haber vermek için kullanırız. Başkasıyla paylaşmayız. Vazgeçersen “sil” yaz, kaydını ve mesajını sileriz. Paket çıkmazsa da sileriz.</p>
+    <p>Mesajlar Instagram üzerinden gider, orada Instagram'ın kuralları geçerlidir. Bu sayfada çerez ve form yok. GoatCounter ile yalnızca sayfanın açılmasını ve düğmeye basılmasını sayarız. Ayrıntısı ve kişisel verilerinle ilgili başvuru adresi <a href="../#seffaflik">ana sayfanın altındaki Gizlilik ve İletişim</a> bölümlerinde.</p></section>
+  <footer class="foot"><p>Tişört görseli temsili bir çizimdir. Etsy, Instagram ve diğer adlar sahiplerinin markasıdır; ortaklık anlamına gelmez.</p>
+    <a href="../">Ana sayfa</a><a href="mailto:nasilyaiofficial@gmail.com">nasilyaiofficial@gmail.com</a></footer>
+</main>
+<script>
+// Ana sayfadaki çerezsiz sayaçla aynı kural ve adlandırma: <kaynak>/paket-tisort/ziyaret ve <kaynak>/paket-tisort/haber-ver. Kaynak ?k= değeridir.
+(() => {
+  const SOURCE = (new URLSearchParams(location.search).get("k") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40) || "dogal";
+  const count = name => {
+    if (location.hostname !== "nasilyai.com" || navigator.globalPrivacyControl) return;
+    const from = document.referrer ? new URL(document.referrer).origin : "";
+    const url = "https://nasilyai.goatcounter.com/count?" + new URLSearchParams({ p: SOURCE + "/paket-tisort/" + name, e: "true", r: from, rnd: Math.random().toString(36).slice(2, 8) });
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url; } catch (_) {}
+  };
+  // ig.me mesaj linki bilgisayar tarayıcısında desteklenmiyor (Meta belgesi); orada profil açılır.
+  const desktop = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  for (const a of document.querySelectorAll("[data-haber]")) {
+    if (desktop) a.href = "https://www.instagram.com/nasilyaiofficial/";
+    for (const ev of ["click", "auxclick"]) a.addEventListener(ev, e => { if (e.button !== 2) count("haber-ver"); });
+  }
+  if (desktop) document.querySelector("[data-yol]").textContent = "Instagram profilimiz açılır, “Mesaj”a bas.";
+  count("ziyaret");
+})();
+</script>
+</body>
+</html>
