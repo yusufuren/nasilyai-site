@@ -77,6 +77,7 @@ svg{display:block;width:100%;height:auto}
 .kutu p+p,.kutu h2+p{margin-top:8px}
 .kutu .btn{margin-top:14px}
 textarea{width:100%;height:190px;margin-top:12px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--cream);color:var(--ink);font:400 16px/1.4 Inter,sans-serif}
+.satis{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:14px 16px 14px 20px;border-radius:16px;background:#ffd987;text-decoration:none;line-height:1.3}.satis b{display:block;font-size:18px;font-weight:800;letter-spacing:-.025em}.satis small{font-size:15px}.satis i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--org);font-style:normal;font-size:20px;font-weight:700}
 .paket{padding:24px 20px;border-radius:26px;background:var(--org)}
 .paket p{margin-top:10px;font-weight:500}.paket .btn{margin-top:16px}
 details{border-top:2px solid var(--line)}details:last-of-type{border-bottom:2px solid var(--line)}
@@ -92,7 +93,8 @@ details li a{display:flex;align-items:center;min-height:44px;text-decoration:non
   .tarz{grid-template-columns:repeat(3,minmax(0,1fr))}.tarz button{grid-template-columns:1fr;padding:16px;align-content:start}
   .iki{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.iki .sag{margin-top:8px}
   .sahne svg{width:min(88%,420px)}
-  .liste{columns:2;column-gap:28px}.liste details{break-inside:avoid;border-bottom:0}
+  .liste ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+  .paket{display:grid;grid-template-columns:1fr 300px;gap:0 32px;align-items:center;padding:26px 28px}.paket .btn{grid-column:2;grid-row:1/4;margin:0}
 }
 </style>
 </head>
@@ -117,7 +119,8 @@ details li a{display:flex;align-items:center;min-height:44px;text-decoration:non
     <div class="sec"><a class="ince" href="#" id="geri"></a><div class="seg" role="group" aria-label="Tarz" id="seg"></div></div>
     <div class="iki">
       <div><div class="sahne"><div id="tisort"></div><div class="renk" role="group" aria-label="Tişört rengi" id="renkler"></div></div>
-        <div class="eylem"><button class="btn" type="button" id="yeni">Başka fikir göster</button></div></div>
+        <div class="eylem"><button class="btn" type="button" id="yeni">Başka fikir göster</button>
+        <a class="satis" id="paket" data-paket href="../tisort-paketi/"><span><b>Bunu satışa nasıl koyarım?</b><small>Adım adım eğitim paketi hazırlanıyor</small></span><i aria-hidden="true">→</i></a></div></div>
       <div class="sag">
         <section class="kutu"><h2 tabindex="-1" id="s3b" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Tişört fikrin</h2>
           <dl aria-live="polite"><dt>Slogan</dt><dd id="dSlogan"></dd><dt>Çizim fikri</dt><dd id="dCizim"></dd><dt>Çizim tarzı</dt><dd id="dTarz" style="margin-bottom:0"></dd></dl>
@@ -130,11 +133,12 @@ details li a{display:flex;align-items:center;min-height:44px;text-decoration:non
           <p class="not">Satacağın yerde ve marka kayıtlarında da ara. Aramada çıkmaması, kullanmanın serbest olduğunu kanıtlamaz. Çizimi yapay zekâya yaptırıp Etsy'de satarsan bunu ilanda belirtmen gerekir.</p></section>
       </div>
     </div>
-    <section class="paket"><h2>Bu fikri gerçek tişörte çevir</h2>
-      <p>Çizimden mağazandaki ilk ilana kadar her adımı gösteren bir eğitim paketi hazırlıyoruz.</p>
-      <a class="btn" id="paket" href="../tisort-paketi/">Eğitim paketine bak</a>
-      <p>Beklemek istemezsen: <a id="ucretsiz" href="../#tisort">yalnız yazılı tişörtün adımları</a> sitemizde ücretsiz.</p></section>
   </div>
+
+  <section class="paket" id="egitim" hidden><h2>Fikrini gerçek tişörte çevir</h2>
+    <p>Çizimden mağazandaki ilk ilana kadar her adımı gösteren bir eğitim paketi hazırlıyoruz.</p>
+    <a class="btn" data-paket href="../tisort-paketi/">Eğitim paketine bak</a>
+    <p>Beklemek istemezsen: <a id="ucretsiz" href="../#tisort">yalnız yazılı tişörtün adımları</a> sitemizde ücretsiz.</p></section>
 
   <section id="liste" hidden><h2>Bütün tişört yazıları</h2><p class="not">Beğendiğine dokun, tişörtün üstünde gör.</p><div class="liste" id="tum" style="margin-top:12px"></div></section>
 
@@ -159,9 +163,11 @@ details li a{display:flex;align-items:center;min-height:44px;text-decoration:non
   };
   count("ziyaret");
   // Paket sayfası, bulucudan gelenleri "fikir" kaynağıyla ayrı sayar; reklam/post kaynağı varsa o korunur.
-  $("paket").href = "../tisort-paketi/?k=" + (SOURCE === "dogal" ? "fikir" : SOURCE);
   if (SOURCE !== "dogal") $("ucretsiz").href = "../?k=" + SOURCE + "#tisort";
-  for (const ev of ["click", "auxclick"]) $("paket").addEventListener(ev, e => { if (e.button !== 2) count("paket"); });
+  for (const a of document.querySelectorAll("[data-paket]")) {
+    a.href = "../tisort-paketi/?k=" + (SOURCE === "dogal" ? "fikir" : SOURCE);
+    for (const ev of ["click", "auxclick"]) a.addEventListener(ev, e => { if (e.button !== 2) count("paket"); });
+  }
 
   let D;
   try { const r = await fetch("fikirler.json"); if (!r.ok) throw 0; D = await r.json(); } catch (_) { $("hata").hidden = false; return; }
@@ -177,7 +183,7 @@ details li a{display:flex;align-items:center;min-height:44px;text-decoration:non
   $("kisiler").onclick = e => { const b = e.target.closest("button"); if (b) location.hash = b.dataset.k; };
   $("tarzlar").onclick = e => { const b = e.target.closest("button"); if (b) location.hash = b.dataset.h; };
   $("sasirt").onclick = () => { const z = a => a[Math.floor(Math.random() * a.length)], k = z(D.kisiler), t = z(D.tarzlar); location.hash = adres(k, t, Math.floor(Math.random() * k.fikirler[t.id].length)); };
-  $("tum").innerHTML = D.kisiler.map(k => `<details><summary>${k.ad}</summary><ul>${D.tarzlar.flatMap(t => k.fikirler[t.id].map((f, i) => `<li><a href="${adres(k, t, i)}">${duz(f)}</a></li>`)).join("")}</ul></details>`).join("");
+  $("tum").innerHTML = D.kisiler.map(k => `<details name="yazilar"><summary>${k.ad}</summary><ul>${D.tarzlar.flatMap(t => k.fikirler[t.id].map((f, i) => `<li><a href="${adres(k, t, i)}">${duz(f)}</a></li>`)).join("")}</ul></details>`).join("");
   $("renkler").innerHTML = RENK.map((r, i) => `<button type="button" data-r="${i}" aria-label="${r[0]}"><i style="background:${r[1]}"></i></button>`).join("");
 
   let simdi = null;
@@ -206,7 +212,7 @@ details li a{display:flex;align-items:center;min-height:44px;text-decoration:non
     const adim = t ? 3 : k ? 2 : 1;
     $("giris").hidden = adim > 1; document.querySelector(".top").classList.toggle("kisa", adim > 1);
     for (const x of [1, 2, 3]) $("s" + x).hidden = x !== adim;
-    $("liste").hidden = adim === 2;
+    $("liste").hidden = $("egitim").hidden = adim === 2;
     if (adim === 2) {
       $("s2b").textContent = k.ad + " için nasıl bir tişört?";
       $("tarzlar").innerHTML = D.tarzlar.map(x => `<button type="button" data-h="${adres(k, x, 0)}">${tisort({ ...k.fikirler[x.id][0], yazi: "", tarz: x.id, kirp: "146 112 308 270", ek: 'aria-hidden="true"' })}<span><b>${x.ad}</b><small>${x.aciklama}</small></span></button>`).join("");
