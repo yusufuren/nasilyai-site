@@ -238,5 +238,5 @@ test("Tişört paketi sayfası: hazırlanıyor der, ödeme/form yok, ziyaret ve 
   assert.doesNotMatch(html, /<form|<input|son \d+ (kişi|gün)|fonts\.googleapis/i);
   assert.ok(D.presets.some(p => p.id === "tisort"));
   const home = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
-  assert.ok(home.includes('class="pkt" href="tisort-paketi/"') && home.includes("body.in .pkt{display:none}"));
+  assert.ok(home.includes('class="pkt" href="tisort-paketi/"') && home.includes("body.in .pkt{display:none}") && home.includes('class="pkb" href="tisort-paketi/'));
 });
