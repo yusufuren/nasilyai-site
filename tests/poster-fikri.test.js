@@ -1,30 +1,22 @@
-// Poster fikri bulucu: veri, görsel ve metin sınırları.
+// Poster aracı: her şehir ve tarzın kendi posteri, metin ve sayaç sınırları.
 const test = require("node:test"), assert = require("node:assert"), fs = require("node:fs"), path = require("node:path");
 const kok = path.join(__dirname, "../poster-fikri"), oku = f => fs.readFileSync(path.join(kok, f), "utf8");
-const D = JSON.parse(oku("fikirler.json")), html = oku("index.html");
+const D = JSON.parse(oku("fikirler.json")), html = oku("index.html"), var_ = f => assert.ok(fs.existsSync(path.join(kok, f)), f);
 
-test("81 il ve her birinin sahnesi var; adlar tekrarsız", () => {
-  assert.equal(D.iller.length, 81);
-  assert.equal(new Set(D.iller.map(i => i.ad)).size, 81);
-  for (const i of D.iller) assert.ok(i.sahne.length > 20 && !i.sahne.endsWith("."), i.ad);
+test("listedeki her şehrin her tarzda posteri ve indirme dosyası var; fazlası yok", () => {
+  assert.ok(D.sehirler.length >= 13 && D.akimlar.length === 6);
+  for (const x of [...D.sehirler, ...D.akimlar]) assert.match(x.id, /^[a-z]+$/);
+  for (const a of D.akimlar) var_(`tarz/${a.id}.webp`);
+  for (const s of D.sehirler) { var_(`sehir/${s.id}.webp`); for (const a of D.akimlar) { var_(`poster/${s.id}-${a.id}.webp`); var_(`indir/${s.id}-${a.id}.jpg`); } }
+  for (const k of ["poster", "indir"]) assert.equal(fs.readdirSync(path.join(kok, k)).length, D.sehirler.length * 6);
 });
-test("her çizilmiş şehir ve akım için büyük ve küçük örnek görsel var", () => {
-  for (const s of D.sehirler) {
-    assert.ok(s.sahne || D.iller.some(i => i.ad === s.ad), s.ad);
-    for (const a of D.akimlar) for (const k of ["", "-k"]) assert.ok(fs.existsSync(path.join(kok, `ornek/${s.id}-${a.id}${k}.webp`)), s.id + a.id + k);
-  }
+test("sayfa: posterin nasıl yapıldığı ve kullanım sınırı yazar; ana akışta ChatGPT yok", () => {
+  for (const w of ["önceden biz hazırladık", "yapay zekâdan yararlandık", "satış için kullanma", 'location.hostname !== "nasilyai.com"']) assert.ok(html.includes(w), w);
+  assert.doesNotMatch(html, /<form|localStorage|fonts\.googleapis|para kazan|chatgpt/i);
+  assert.deepEqual([...html.matchAll(/count\(([^)]*)\)/g)].map(m => m[1]).sort(), ['"indir"', '"satis"', '"sonuc"', '"ziyaret"']);
 });
-test("akımlar özellikleriyle anlatılır, sanatçı adı geçmez", () => {
-  assert.doesNotMatch(JSON.stringify(D), /picasso|braque|monet|van gogh|hokusai|hiroshige|warhol|lichtenstein|klimt|dal[ií]/i);
-  assert.ok(html.includes("Belirli bir sanatçının eserini kopyalama"));
-});
-test("sayfa: örnek ve Etsy uyarısı var, form ve dış istek yok, seçim sayaca gitmez", () => {
-  for (const w of ["Bunlar ChatGPT çıktısı değil", "yapay zekâ kullandığını ilanda yazmanı", "Hemen satmayabilir", 'location.hostname !== "nasilyai.com"']) assert.ok(html.includes(w), w);
-  assert.doesNotMatch(html, /<form|localStorage|fonts\.googleapis|para kazan/i);
-  assert.deepEqual([...html.matchAll(/count\(([^)]*)\)/g)].map(m => m[1]).sort(), ['"cizdir"', '"satis"', '"sonuc"', '"ziyaret"']);
-});
-test("ana sayfadan gidiliyor; paylaşım görseli ve harita kaydı var", () => {
+test("ana sayfadan gidiliyor; kart ve paylaşım görseli ile harita kaydı var", () => {
   const ana = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
   assert.ok(ana("index.html").includes('href="poster-fikri/') && ana("sitemap.xml").includes("/poster-fikri/<"));
-  assert.ok(fs.existsSync(path.join(__dirname, "../content/media/paylasim-poster.jpg")));
+  for (const f of ["paylasim-poster.jpg", "poster-kucuk.webp"]) assert.ok(fs.existsSync(path.join(__dirname, "../content/media", f)), f);
 });
