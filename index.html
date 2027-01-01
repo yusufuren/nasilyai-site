@@ -494,8 +494,9 @@ function cardHtml(c, i, top, other) {
   const meta = k.unknown ? `<small class="warn">bazı fiyatlar henüz kontrol edilmedi</small>`
     : `${k.total > 0 ? `<small>${k.usd ? "vergi hariç" : "Türkiye fiyatı"}${k.date ? " · " + fmtDate(k.date) + (k.usd ? " fiyatı" : "") : ""}</small>` : ""}`;
   const tools = [...new Set(c.steps.map(([t]) => t))];
-  const chain = tools.map(t => { const tl = toolOf(t); return `<span class="tchip ${tl.logo ? "" : "nl"}">${tl.logo ? `<span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path fill="${tl.logo.color}" d="${tl.logo.svg}"/></svg></span>` : ""}<span class="tn">${esc(tl.name)}${tl.role ? `<small>${esc(tl.role)}</small>` : ""}</span></span>`; }).join(`<span class="arr" aria-hidden="true">→</span>`);
-  const links = tools.map(t => { const tl = toolOf(t), pls = c.steps.filter(x => x[0] === t).map(x => planOf(t, x[1])); return `<span class="tl">${toolLink(tl, tl.name + " ↗", pls.find(x => x.price !== 0) || pls[0])}${tl.role ? `<small>${esc(tl.role)}</small>` : ""}</span>`; }).join("");
+  const role = t => (c.roles && c.roles[t]) || toolOf(t).role;
+  const chain = tools.map(t => { const tl = toolOf(t); return `<span class="tchip ${tl.logo ? "" : "nl"}">${tl.logo ? `<span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path fill="${tl.logo.color}" d="${tl.logo.svg}"/></svg></span>` : ""}<span class="tn">${esc(tl.name)}${role(t) ? `<small>${esc(role(t))}</small>` : ""}</span></span>`; }).join(`<span class="arr" aria-hidden="true">→</span>`);
+  const links = tools.map(t => { const tl = toolOf(t), pls = c.steps.filter(x => x[0] === t).map(x => planOf(t, x[1])); return `<span class="tl">${toolLink(tl, tl.name + " ↗", pls.find(x => x.price !== 0) || pls[0])}${role(t) ? `<small>${esc(role(t))}</small>` : ""}</span>`; }).join("");
   const full = top && i === 0; // yalnızca önerimiz adımları açık gelir
   const mine = ticks[c.id] || [];
   const done = c.steps.filter((_, n) => mine.includes(n)).length, all = c.steps.length;

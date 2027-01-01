@@ -1153,6 +1153,9 @@
             "img": "content/media/poster-uclu.webp",
             "title": "Önce örneğini gör: memleketini postere çevir",
             "note": "Buradaki posterler kendin için. Satacağını aşağıdaki adımlarla sen yaparsın."
+          },
+          "roles": {
+            "chatgpt": "görseli çizer"
           }
         },
         {
