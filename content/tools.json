@@ -393,7 +393,7 @@
           "id": "free",
           "label": "Satış başına kesinti",
           "price": 0,
-          "note": "Türkiye'den ödeme alma kontrol edilmedi",
+          "note": "Yardım sayfasına göre Türkiye'de banka hesabına TL ödeme yapıyor; en az 2.500 TL birikmeli, bu sınır hesabında açılana kadar 100 $. Kimlik belgesi ister (1 Ocak 2027'de baktık, hesapla denemedik)",
           "url": "https://gumroad.com/"
         }
       ],
