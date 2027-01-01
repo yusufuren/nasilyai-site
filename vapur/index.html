@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Vapuru sen kullan: Boğaz'da vapur oyunu · Nasıl YAI?</title>
+<meta name="description" content="Kız Kulesi'nin önünden geç, simitleri topla, çayı dökmeden karşıya var. Yapay zekâya yazdırılmış, telefondan oynanan ücretsiz vapur oyunu; üyelik yok.">
+<link rel="canonical" href="https://nasilyai.com/vapur/">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nasıl YAI?">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://nasilyai.com/vapur/">
+<meta property="og:title" content="Vapuru sen kullan">
+<meta property="og:description" content="Simitleri topla, çayı dökmeden karşıya geç. Bardakta kaç bırakırsın?">
+<meta property="og:image" content="https://nasilyai.com/content/media/paylasim-vapur.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gün batımında Kız Kulesi'nin önünden geçen vapur, yağlı boya tablo gibi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1f1b18">
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2122,U+2191,U+2193,U+2212}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#1f1b18;color:#fff6e9;font:500 16px/1.4 Inter,system-ui,sans-serif;color-scheme:dark}
+body{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
+#sahne{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kat{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);pointer-events:none;transition:opacity .45s}
+.kat[hidden]{display:flex;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.kat[hidden] *{pointer-events:none!important}
+h1{font-size:clamp(46px,14.5vw,76px);line-height:.94;letter-spacing:-.045em;font-weight:800;text-wrap:balance;text-shadow:0 2px 26px #4a1c1088}
+button,.dugme{appearance:none;border:0;border-radius:16px;min-height:58px;padding:0 24px;font:700 19px/1 Inter,system-ui,sans-serif;background:#e8692c;color:#1f1b18;display:flex;align-items:center;justify-content:center;text-decoration:none;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+button:active,.dugme:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #fff6e9;outline-offset:3px}
+#acilis{display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;pointer-events:auto}
+#acilis::before{content:'';position:absolute;inset:auto 0 0;height:32%;background:linear-gradient(#1b162600,#1b1626d0 80%)}#acilis .alt{position:relative}
+#acilis p{text-wrap:balance;font-size:19px;line-height:1.35;font-weight:600;margin:0 0 16px;max-width:22em;text-shadow:0 1px 12px #000a}
+#acilis .alt{width:100%;max-width:440px;margin-inline:auto}
+#acilis button{width:100%}
+#nasil{display:flex;align-items:center;justify-content:center;gap:.35em;min-height:44px;margin-top:6px;color:#fff6e9;font-size:16px;text-decoration:none}
+#nasil b{text-decoration:underline;text-underline-offset:3px}
+#oyunda{display:flex;flex-direction:column;align-items:stretch}
+.ust{display:flex;gap:14px;align-items:center;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #0009}
+.yol{flex:1;height:5px;border-radius:9px;background:#fff6e944;position:relative}
+.yol i{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px;background:#fff6e9}
+.simit{display:flex;align-items:center;gap:7px}
+.simit svg{width:24px;height:24px}
+#ses{min-height:44px;width:44px;padding:0;border-radius:50%;background:#1f1b1877;color:#fff6e9}
+#ses svg{width:22px}
+#soz{margin:12vh auto 0;padding:12px 18px;border-radius:16px;background:#1f1b18d9;font-size:22px;line-height:1.2;letter-spacing:-.015em;font-weight:700;text-align:center;text-wrap:balance;opacity:0;transform:translateY(8px);transition:.25s}
+#soz.var{opacity:1;transform:none}
+#cay{position:absolute;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000c;transform:translate(-50%,-100%)}
+#parmak{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24vh);width:150px;margin-left:-75px;opacity:0;transition:opacity .3s}
+#parmak.var{opacity:1}
+#parmak svg{width:54px;display:block;margin:auto;filter:drop-shadow(0 3px 8px #0008);animation:kay 1.7s ease-in-out infinite alternate}
+#parmak::before{content:"";position:absolute;left:0;right:0;top:4px;height:5px;border-radius:9px;background:#fff6e966}
+@keyframes kay{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
+#sonuc{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.kart{width:100%;max-width:440px;background:#f6eee1;color:#1f1b18;border-radius:24px;padding:24px 20px 20px;pointer-events:auto}
+.kart h2{font-size:33px;line-height:1.02;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.sayi{display:flex;gap:28px;margin:16px 0 20px}
+.sayi b{display:block;font-size:42px;line-height:1;letter-spacing:-.04em;font-weight:800;font-variant-numeric:tabular-nums}
+.sayi span{font-size:15px;color:#665b51}
+.kart button{width:100%}
+.not{font-size:13px;line-height:1.4;color:#665b51;margin-top:12px}.not a{color:inherit;display:inline-block;padding:4px 0}
+.iki{display:grid;grid-template-columns:3fr 4fr;gap:10px;margin-top:10px}
+.iki>*{font-size:16px;min-height:52px;padding:0 8px;background:#1f1b18;color:#f6eee1;text-align:center;line-height:1.15}
+#yukle{position:absolute;inset:0;display:grid;place-items:center;background:#1f1b18;font-weight:700;transition:opacity .5s}
+#yukle.bitti{opacity:0;pointer-events:none}
+@media (orientation:landscape) and (max-height:560px){h1{font-size:44px}#soz{margin-top:6vh}.kart{padding:16px}.sayi{margin:8px 0 12px}.kart h2{font-size:24px}#sonuc{align-items:flex-end}.kart{max-width:360px}#parmak{bottom:12vh}#acilis .alt{margin:0}}
+@media (prefers-reduced-motion:reduce){#parmak svg{animation-duration:4s}}
+</style>
+</head>
+<body>
+<canvas id="sahne" aria-label="Boğaz'da gün batımında vapur"></canvas>
+<section class="kat" id="acilis">
+  <h1>Vapuru sen kullan</h1>
+  <div class="alt"><p>Simitleri topla, çayı dökmeden karşıya geç.</p><button id="basla">Dümene geç</button><a id="nasil" href="../yapay-zeka-ile-oyun-yapma/">Bu oyunu yapay zekâ yazdı. <b>Sen de yap</b></a></div>
+</section>
+<section class="kat" id="oyunda" hidden>
+  <div class="ust">
+    <span class="simit"><svg viewBox="0 0 24 24" fill="none" stroke="#f0a04b" stroke-width="5"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="8" stroke="#fff3d6" stroke-width="1.6" stroke-dasharray="1.4 4"/></svg><span id="simit">0</span></span>
+    <span class="yol"><i id="yol"></i></span>
+    <button id="ses" aria-label="Sesi kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z" fill="currentColor"/><path id="dalga" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
+  </div>
+  <div id="soz" role="status"></div>
+  <div id="parmak"><svg viewBox="0 0 48 60"><path d="M17 33V9a5 5 0 0 1 10 0v17l12 3c4 1 5 4 4.500 7L41 50c-.6 4-3 7-7 7H23c-3 0-5-1-7-4L6 38c-2-3 2-7 5-5z" fill="#fff6e9" stroke="#1f1b18" stroke-width="2.500" stroke-linejoin="round"/></svg></div>
+  <div id="cay">%100</div>
+</section>
+<section class="kat" id="sonuc" hidden>
+  <div class="kart">
+    <h2 id="unvan"></h2>
+    <div class="sayi"><div><b id="scay"></b><span>çay bardakta</span></div><div><b id="ssimit"></b><span id="smarti"></span></div></div>
+    <button id="tekrar">Bir sefer daha</button>
+    <div class="iki"><button id="paylas">Meydan oku</button><a class="dugme" id="yap" href="../yapay-zeka-ile-oyun-yapma/">Kendi oyununu yap</a></div>
+    <p class="not">Çerez ve kayıt yok. Yalnızca sayfanın açılışını, oyuna başlamayı, bitirmeyi ve düğmeleri sayarız; puanını saymayız. <a href="../#seffaflik">Gizlilik</a></p>
+  </div>
+</section>
+<div id="yukle">Vapur yanaşıyor…</div>
+<noscript><p class="kat">Bu oyun için tarayıcında JavaScript açık olmalı.</p></noscript>
+<script>
+// Ana sayfadaki çerezsiz sayaçla aynı kural: <kaynak>/vapur/<olay>. Puan ve hareketler gönderilmez.
+(() => {
+  const SOURCE = (new URLSearchParams(location.search).get("k") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40) || "dogal";
+  const sayilan = new Set();
+  const count = name => {
+    if (location.hostname !== "nasilyai.com" || navigator.globalPrivacyControl || sayilan.has(name)) return;
+    sayilan.add(name);
+    const from = document.referrer ? new URL(document.referrer).origin : "";
+    const url = "https://nasilyai.goatcounter.com/count?" + new URLSearchParams({ p: SOURCE + "/vapur/" + name, e: "true", r: from, rnd: Math.random().toString(36).slice(2, 8) });
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url; } catch (_) {}
+  };
+  window.SAY = count; count("ziyaret");
+  for (const id of ["nasil", "yap"]) { const a = document.getElementById(id); a.href = "../yapay-zeka-ile-oyun-yapma/?k=" + (SOURCE === "dogal" ? "vapur" : SOURCE); a.addEventListener("click", () => count("yap")); }
+})();
+</script>
+<script src="three.js"></script>
+<script src="modeller.js"></script>
+<script src="ses.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>

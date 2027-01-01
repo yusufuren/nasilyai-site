@@ -16,3 +16,7 @@ Site `nasilyai.com` alan adından yayınlanır (kök dizindeki `CNAME` dosyası)
 ## Yazılı rehberler
 
 `content/rehber.json` arama motorlarının ayrı ayrı görebildiği rehber sayfalarının metnidir. Değiştirince `node araclar/rehber-uret.js` çalıştır; sayfaları, `sitemap.xml`'i ve ana sayfanın altındaki bağlantıları yeniler. İçerik değişince `guncelleme` tarihini de yenile.
+
+## Vapur oyunu
+
+`vapur/` telefondan oynanan 3D oyundur; derleme adımı yoktur. `modeller.js` çizimler, `oyun.js` kurallar ve tablo görünümü, `ses.js` sesler, `three.js` açık kaynak çizim kütüphanesi (MIT, 0.170). `?test` kareyi elle ilerletir, `?ham` tablo görünümünü kapatır. Sayaç adları: `kaynak/vapur/ziyaret|oyna|bitir|paylas|yap`.
