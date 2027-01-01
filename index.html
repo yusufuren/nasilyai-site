@@ -242,12 +242,14 @@ li.ok .ac{text-decoration:line-through;color:var(--m)}
   .card.first{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;padding:36px}
   .card.first .meter{margin-top:6px}.first h3{font-size:40px}.first .price b{font-size:60px}
 }
+/* oyun girişi: paket satırıyla aynı biçim, küçük resimli */
+.vpr{justify-content:flex-start;padding:6px 16px 6px 6px}.vpr img{width:68px;height:64px;border-radius:10px;flex:none}.vpr small{display:block;font-size:14px;font-weight:500}.vpr span:last-child{margin-left:auto}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><button class="logo" type="button" aria-label="Nasıl YAI? Başa dön">Nasıl YAI<span>?</span></button><a class="pkt" href="tisort-paketi/"><span>Tişört eğitim paketi hazırlanıyor</span><span aria-hidden="true">→</span></a></header>
+  <header><button class="logo" type="button" aria-label="Nasıl YAI? Başa dön">Nasıl YAI<span>?</span></button><a class="pkt vpr" href="vapur/"><img src="content/media/vapur-kucuk.webp" width="68" height="64" alt=""><span>Vapuru sen kullan<small>Mini oyun: çayı dökmeden karşıya geç</small></span><span aria-hidden="true">→</span></a><a class="pkt" href="tisort-paketi/"><span>Tişört eğitim paketi hazırlanıyor</span><span aria-hidden="true">→</span></a></header>
   <main id="app" aria-live="polite"><section class="hero"><div><h1 class="hook">Yapay zekâyla ne yapmak istiyorsun? İlkini birlikte yapalım.</h1><p class="sub">Nereden başlayacağını bilmiyorsan birini seç. Hangi siteyi açacağını, ne yazacağını ve karşına ne çıkacağını sırayla gösterelim.</p></div></section></main>
   <!--rehber--><nav class="reh" aria-labelledby="rehh"><h2 id="rehh">Yazılı rehberler</h2><a href="stoksuz-tisort-satisi/">Stoksuz tişört satışı nasıl yapılır?</a><a href="faceless-video-nasil-yapilir/">Faceless video nasıl yapılır?</a><a href="videoya-altyazi-ekleme/">Videoya Türkçe altyazı nasıl eklenir?</a><a href="yapay-zeka-ile-oyun-yapma/">Yapay zekâ ile oyun nasıl yapılır?</a></nav><!--/rehber-->
   <p class="note">Fiyatlar uygulamaların kendi sitelerindeki fiyatlardır; dolar fiyatları vergi hariçtir, TL yazanlar Türkiye fiyatıdır. Türkiye'de ödeme ekranında tutar farklı çıkabilir; üye olmadan önce son fiyata bak. Bazı araç adlarının yanındaki logolar ilgili şirketlerin markasıdır; yalnızca aracı tanıtmak için kullanılır, ortaklık veya onay anlamına gelmez. <span id="adnote">Bu sayfada reklam veya komisyonlu link yok.</span> <a href="#seffaflik">Nasıl para kazanıyoruz?</a></p>
