@@ -1,0 +1,396 @@
+{
+ "guncelleme": "2027-01-01",
+ "sehirler": [
+  {
+   "id": "riz",
+   "ad": "Rize"
+  },
+  {
+   "id": "ist",
+   "ad": "İstanbul"
+  },
+  {
+   "id": "kap",
+   "ad": "Kapadokya",
+   "sahne": "peri bacaları, gökyüzünde kırmızı beyaz balonlar ve gün doğumu"
+  },
+  {
+   "id": "izm",
+   "ad": "İzmir"
+  },
+  {
+   "id": "mar",
+   "ad": "Mardin"
+  }
+ ],
+ "akimlar": [
+  {
+   "id": "kubizm",
+   "ad": "Kübizm",
+   "aciklama": "Her şey keskin parçalara bölünür",
+   "nedir": "Kübizm, 1900'lerin başında doğdu. Nesneler düz parçalara bölünür, önü ve yanı aynı anda görünür.",
+   "tarif": "kübizm. Binaları, dağları ve eşyaları üçgen ve dörtgen düzlemlere böl; aynı nesneyi aynı anda önden ve yandan göster; parçaları hafifçe kaydır, düzlemler arasında keskin ışık ve gölge geçişleri kullan. Renkler toprak tonları, soluk yeşil ve mavi."
+  },
+  {
+   "id": "izlenim",
+   "ad": "İzlenimcilik",
+   "aciklama": "Kısa fırça darbeleri, bol ışık",
+   "nedir": "İzlenimcilik, 1870'lerde Fransa'da doğdu. Ayrıntıdan çok o andaki ışığı ve rengi anlatır.",
+   "tarif": "izlenimcilik. Kısa ve görünür fırça darbeleri, kalın yağlı boya dokusu, gün batımı ya da sis ışığı; gölgelerde siyah yerine mor ve mavi, net çizgi yerine yan yana gelen renkler."
+  },
+  {
+   "id": "baski",
+   "ad": "Japon baskısı",
+   "aciklama": "Düz renkler, ince çizgiler",
+   "nedir": "Ukiyo-e denen Japon ahşap baskıları 1600'lerden beri yapılır. Düz renk, ince çizgi ve sade gökyüzü kullanır.",
+   "tarif": "geleneksel Japon ahşap baskısı (ukiyo-e). İnce koyu lacivert dış çizgiler, düz renk alanları, üstte lacivertten kreme yumuşak geçen gökyüzü, kırmızı güneş, eski kâğıt dokusu. Japonca yazı ve mühür olmasın."
+  },
+  {
+   "id": "pop",
+   "ad": "Pop art",
+   "aciklama": "Canlı renkler, çizgi roman noktaları",
+   "nedir": "Pop art, 1950'lerde ortaya çıktı. Reklam ve çizgi roman dilini sanata taşır.",
+   "tarif": "pop art. Kalın siyah dış çizgiler, dört beş canlı düz renk, gölgelerde baskı noktaları, güneşten yayılan kalın ışın şeritleri."
+  },
+  {
+   "id": "deco",
+   "ad": "Art deco",
+   "aciklama": "Altın çizgiler, şık ışınlar",
+   "nedir": "Art deco, 1920'lerin süslü ve geometrik tarzıdır. Simetri, altın rengi ve ışın desenleri sever.",
+   "tarif": "art deco. Lacivert, petrol yeşili ve altın rengi; güneşten yayılan düzgün ışın deseni, ince altın dış çizgiler, sade geometrik biçimler, altın renkli ince çerçeve."
+  },
+  {
+   "id": "mozaik",
+   "ad": "Mozaik",
+   "aciklama": "Küçük taşlardan resim",
+   "nedir": "Mozaik, antik çağdan beri küçük renkli taşları yan yana dizerek yapılır. Zeugma mozaikleri en bilinen örneklerdendir.",
+   "tarif": "antik taş mozaik. Resmin tamamı küçük kare taşlardan oluşsun; taşlar nesnelerin kenarlarını izleyen sıralar hâlinde dizilsin, aralarında ince koyu derz görünsün, taşların tonları hafifçe değişsin."
+  }
+ ],
+ "iller": [
+  {
+   "ad": "Adana",
+   "sahne": "Seyhan Nehri üstünde kemerli Taşköprü, arkada palmiyeler ve sıcak akşam güneşi"
+  },
+  {
+   "ad": "Adıyaman",
+   "sahne": "Nemrut Dağı'nın tepesinde dev taş heykel başları, arkada gün doğumu"
+  },
+  {
+   "ad": "Afyonkarahisar",
+   "sahne": "şehrin ortasında yükselen sarp kaya kütlesi ve tepesindeki kale, önde haşhaş tarlası"
+  },
+  {
+   "ad": "Ağrı",
+   "sahne": "karlı zirvesiyle Ağrı Dağı, önünde geniş ova ve otlayan koyunlar"
+  },
+  {
+   "ad": "Aksaray",
+   "sahne": "Ihlara Vadisi'nin dik kayalıkları, arasından akan dere ve söğütler"
+  },
+  {
+   "ad": "Amasya",
+   "sahne": "Yeşilırmak kıyısında sıra sıra ahşap yalı evler, arkada kaya mezarları"
+  },
+  {
+   "ad": "Ankara",
+   "sahne": "tepede Ankara Kalesi surları, eteklerinde kırmızı çatılı eski evler"
+  },
+  {
+   "ad": "Antalya",
+   "sahne": "falezlerin üstünde Kaleiçi evleri, altında küçük yat limanı ve turkuaz deniz"
+  },
+  {
+   "ad": "Ardahan",
+   "sahne": "karla kaplı Çıldır Gölü, üstünde atlı kızak ve uzakta dağlar"
+  },
+  {
+   "ad": "Artvin",
+   "sahne": "derin yeşil vadi, yamaçta ahşap yayla evleri ve sisli dağlar"
+  },
+  {
+   "ad": "Aydın",
+   "sahne": "zeytin ağaçları ve incir bahçeleri arasında antik sütunlar"
+  },
+  {
+   "ad": "Balıkesir",
+   "sahne": "Ege kıyısında zeytinlikler, taş evler ve bir yel değirmeni"
+  },
+  {
+   "ad": "Bartın",
+   "sahne": "Amasra'nın iki koyu, kıyıda küçük evler ve balıkçı tekneleri"
+  },
+  {
+   "ad": "Batman",
+   "sahne": "Hasankeyf'te Dicle kıyısındaki kayalıklar ve eski taş köprünün ayakları"
+  },
+  {
+   "ad": "Bayburt",
+   "sahne": "tepede uzun surlu Bayburt Kalesi, altından akan Çoruh Nehri"
+  },
+  {
+   "ad": "Bilecik",
+   "sahne": "yeşil tepeler arasında küçük bir Osmanlı kasabası ve kubbeli türbe"
+  },
+  {
+   "ad": "Bingöl",
+   "sahne": "dağ gölünde yüzen küçük adacıklar ve çevresinde çayırlar"
+  },
+  {
+   "ad": "Bitlis",
+   "sahne": "Nemrut Krater Gölü, çevresinde sarp yamaçlar ve göçmen kuşlar"
+  },
+  {
+   "ad": "Bolu",
+   "sahne": "Abant Gölü'ne yansıyan çam ormanı ve ahşap bir göl evi"
+  },
+  {
+   "ad": "Burdur",
+   "sahne": "Salda Gölü'nün beyaz kumsalı ve turkuaz suyu"
+  },
+  {
+   "ad": "Bursa",
+   "sahne": "Uludağ'ın eteklerinde kubbeli eski cami, çınar ağacı ve yukarı çıkan teleferik"
+  },
+  {
+   "ad": "Çanakkale",
+   "sahne": "boğaz kıyısında tarihi kale, geçen bir gemi ve rüzgârlı deniz"
+  },
+  {
+   "ad": "Çankırı",
+   "sahne": "yer altındaki tuz mağarası, kristal duvarlar ve yumuşak ışık"
+  },
+  {
+   "ad": "Çorum",
+   "sahne": "Hattuşa'nın aslanlı taş kapısı ve arkasında bozkır"
+  },
+  {
+   "ad": "Denizli",
+   "sahne": "Pamukkale'nin beyaz travertenleri ve içinde gökyüzünü yansıtan su basamakları"
+  },
+  {
+   "ad": "Diyarbakır",
+   "sahne": "siyah bazalt surlar, Dicle üstünde on gözlü köprü ve Hevsel bahçeleri"
+  },
+  {
+   "ad": "Düzce",
+   "sahne": "yeşil orman içinde dökülen şelale ve ahşap köprü"
+  },
+  {
+   "ad": "Edirne",
+   "sahne": "dört ince minareli büyük kubbeli cami, önde Meriç Nehri ve taş köprü"
+  },
+  {
+   "ad": "Elazığ",
+   "sahne": "tepede Harput Kalesi, aşağıda mavi baraj gölü"
+  },
+  {
+   "ad": "Erzincan",
+   "sahne": "Fırat'ın dar kanyonu, kayalara oyulmuş taş yol"
+  },
+  {
+   "ad": "Erzurum",
+   "sahne": "karlı şehirde çifte minareli taş medrese, arkada Palandöken"
+  },
+  {
+   "ad": "Eskişehir",
+   "sahne": "Porsuk Çayı üstünde küçük köprü, kıyıda renkli Odunpazarı evleri"
+  },
+  {
+   "ad": "Gaziantep",
+   "sahne": "tepede yuvarlak surlu kale, önde bakırcı çarşısı ve fıstık ağaçları"
+  },
+  {
+   "ad": "Giresun",
+   "sahne": "sahile yakın yeşil bir ada, kıyıda fındık bahçeleri ve tekneler"
+  },
+  {
+   "ad": "Gümüşhane",
+   "sahne": "dar vadide kayalığa yaslanmış taş evler ve sisli dağlar"
+  },
+  {
+   "ad": "Hakkâri",
+   "sahne": "karlı Cilo dağları, önde dağ çiçekleriyle dolu yayla"
+  },
+  {
+   "ad": "Hatay",
+   "sahne": "Asi Nehri, mozaik desenli bir avlu ve portakal ağaçları"
+  },
+  {
+   "ad": "Iğdır",
+   "sahne": "kayısı bahçeleri, arkada karlı Ağrı Dağı"
+  },
+  {
+   "ad": "Isparta",
+   "sahne": "pembe gül tarlaları, arkada mavi Eğirdir Gölü"
+  },
+  {
+   "ad": "İstanbul",
+   "sahne": "Galata Kulesi, Boğaz'dan geçen beyaz bir vapur, uzakta kubbeler ve ince minareler"
+  },
+  {
+   "ad": "İzmir",
+   "sahne": "Konak Meydanı'nda Saat Kulesi, palmiyeler ve körfezde yelkenliler"
+  },
+  {
+   "ad": "Kahramanmaraş",
+   "sahne": "tepede kale, önde dağ çiçekleri ve karlı Ahır Dağı"
+  },
+  {
+   "ad": "Karabük",
+   "sahne": "Safranbolu'nun beyaz duvarlı, cumbalı ahşap konakları ve taş sokakları"
+  },
+  {
+   "ad": "Karaman",
+   "sahne": "taş evleriyle yamaca yaslanmış Taşkale köyü ve kaya oyma ambarlar"
+  },
+  {
+   "ad": "Kars",
+   "sahne": "Ani harabelerinde yarım kalmış taş kubbe, önde altın sarısı bozkır"
+  },
+  {
+   "ad": "Kastamonu",
+   "sahne": "ahşap konaklar, tepede kale ve arkada sık orman"
+  },
+  {
+   "ad": "Kayseri",
+   "sahne": "karlı Erciyes Dağı, önde taş kümbet ve yılkı atları"
+  },
+  {
+   "ad": "Kilis",
+   "sahne": "taş evlerle dar bir sokak, zeytin ağaçları ve üzüm bağları"
+  },
+  {
+   "ad": "Kırıkkale",
+   "sahne": "Kızılırmak üstünde eski taş köprü ve geniş bozkır"
+  },
+  {
+   "ad": "Kırklareli",
+   "sahne": "sislerin içinde su basar orman ve tahta yürüyüş yolu"
+  },
+  {
+   "ad": "Kırşehir",
+   "sahne": "bozkırda taş medrese, gökyüzünde turnalar"
+  },
+  {
+   "ad": "Kocaeli",
+   "sahne": "körfez kıyısında tarihi saat kulesi, arkada karlı Kartepe"
+  },
+  {
+   "ad": "Konya",
+   "sahne": "turkuaz konik kubbe, önde bozkır ve buğday tarlaları"
+  },
+  {
+   "ad": "Kütahya",
+   "sahne": "çini desenli mavi beyaz vazolar, arkada kale ve eski konaklar"
+  },
+  {
+   "ad": "Malatya",
+   "sahne": "kayısı bahçelerinde turuncu meyveler, arkada çıplak dağlar"
+  },
+  {
+   "ad": "Manisa",
+   "sahne": "üzüm bağları, arkada Spil Dağı ve baharda laleler"
+  },
+  {
+   "ad": "Mardin",
+   "sahne": "ovaya bakan kat kat sarı taş evler, aralarında dilimli kubbe ve yüksek bir minare"
+  },
+  {
+   "ad": "Mersin",
+   "sahne": "denizin ortasında küçük bir ada kalesi, kıyıda limon ağaçları"
+  },
+  {
+   "ad": "Muğla",
+   "sahne": "çam ormanlarıyla çevrili turkuaz koy ve ahşap bir yelkenli"
+  },
+  {
+   "ad": "Muş",
+   "sahne": "baharda kırmızı laleyle dolu ova, arkada karlı dağlar"
+  },
+  {
+   "ad": "Nevşehir",
+   "sahne": "Kapadokya'nın peri bacaları, gökyüzünde renkli balonlar ve gün doğumu"
+  },
+  {
+   "ad": "Niğde",
+   "sahne": "Aladağlar'ın sivri zirveleri, önde küçük bir dağ gölü ve elma bahçesi"
+  },
+  {
+   "ad": "Ordu",
+   "sahne": "fındık bahçeleri, Boztepe'den denize bakan manzara ve teleferik"
+  },
+  {
+   "ad": "Osmaniye",
+   "sahne": "tepede geniş surlu kale, önde yer fıstığı tarlası ve gelincikler"
+  },
+  {
+   "ad": "Rize",
+   "sahne": "yamaçlarda kıvrılan çay bahçeleri, sisli çam ormanı ve kırmızı çatılı ahşap bir ev"
+  },
+  {
+   "ad": "Sakarya",
+   "sahne": "Sapanca Gölü'nde tahta iskele, çevresinde yeşil tepeler"
+  },
+  {
+   "ad": "Samsun",
+   "sahne": "Karadeniz kıyısında sazlıklar, Kızılırmak deltasında uçan kuşlar"
+  },
+  {
+   "ad": "Siirt",
+   "sahne": "taş minare, Botan Vadisi'nin derin kıvrımları ve fıstık ağaçları"
+  },
+  {
+   "ad": "Sinop",
+   "sahne": "denize uzanan burun, üstünde deniz feneri ve tahta tekneler"
+  },
+  {
+   "ad": "Sivas",
+   "sahne": "taş oymalı büyük medrese kapısı, arkada karlı bozkır"
+  },
+  {
+   "ad": "Şanlıurfa",
+   "sahne": "balıklı havuzun kemerli avlusu, uzakta konik Harran evleri"
+  },
+  {
+   "ad": "Şırnak",
+   "sahne": "Cudi Dağı, yamaçta yeşil vadi ve kıvrılan dere"
+  },
+  {
+   "ad": "Tekirdağ",
+   "sahne": "denize inen üzüm bağları, kiraz ağaçları ve ayçiçeği tarlası"
+  },
+  {
+   "ad": "Tokat",
+   "sahne": "dar sokakta cumbalı evler, tepede kale ve bağlar"
+  },
+  {
+   "ad": "Trabzon",
+   "sahne": "dik kayalığa yaslanmış Sümela Manastırı, altında sisli çam ormanı"
+  },
+  {
+   "ad": "Tunceli",
+   "sahne": "Munzur Vadisi, berrak dere, taş köprü ve dağ keçileri"
+  },
+  {
+   "ad": "Uşak",
+   "sahne": "derin Ulubey Kanyonu, kenarında kilim desenli bir örtü"
+  },
+  {
+   "ad": "Van",
+   "sahne": "Van Gölü'nde küçük adadaki taş kilise, önde çiçek açmış badem ağaçları"
+  },
+  {
+   "ad": "Yalova",
+   "sahne": "termal ormanlar, deniz kıyısında küçük iskele ve çiçek seraları"
+  },
+  {
+   "ad": "Yozgat",
+   "sahne": "altın sarısı bozkır, çam korusu ve tarihi saat kulesi"
+  },
+  {
+   "ad": "Zonguldak",
+   "sahne": "dik yeşil kıyılar, deniz feneri ve madenci baretli bir heykel"
+  }
+ ]
+}
