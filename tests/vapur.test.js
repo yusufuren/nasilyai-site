@@ -25,6 +25,15 @@ test("ana sayfada oyuna iki giriş var: üstteki düğme ve deneme kartı, resmi
   assert.ok(fs.existsSync(path.join(kok, "content/media/vapur-kucuk.webp")));
 });
 
-test("deneme kartlarının küçük görselleri tek oranda, kartlar eşit boyda", () => {
-  assert.match(oku("index.html"), /\.pkb img,\.pkb svg\{[^}]*aspect-ratio:308\/494;object-fit:cover\}/);
+test("iş listesi deneme kartlarından önce gelir; kartlar küçük, tek sırada ve eşit boyda", () => {
+  const ana = oku("index.html");
+  assert.ok(ana.indexOf("Başka ne yapabilirsin?</h2>") < ana.indexOf("Yaptıklarımızı dene</h2>"));
+  assert.match(ana, /\.dene\{display:grid;grid-auto-flow:column/);
+  assert.match(ana, /\.pkb img,\.pkb svg\{[^}]*height:108px/);
+});
+
+test("menüde denediklerimiz ve eğitim paketi var; vapur düğmesi menünün dışında da duruyor", () => {
+  const ust = oku("index.html").match(/<header>.*<\/header>/)[0], menu = ust.match(/<details class="mn">.*<\/details>/)[0];
+  for (const a of ["vapur/", "tisort-fikri/", "tisort-paketi/"]) assert.ok(menu.includes(`href="${a}"`) && fs.existsSync(path.join(kok, a, "index.html")), a);
+  assert.ok(ust.replace(menu, "").includes('class="vpr" href="vapur/"'));
 });
