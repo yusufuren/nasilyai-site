@@ -31,3 +31,9 @@ test("iş listesi deneme kartlarından önce gelir; kartlar küçük, tek sırad
   assert.match(ana, /\.dene\{display:grid;grid-auto-flow:column/);
   assert.match(ana, /\.pkb img,\.pkb svg\{[^}]*height:108px/);
 });
+
+test("menüde denediklerimiz ve eğitim paketi var; vapur düğmesi menünün dışında da duruyor", () => {
+  const ust = oku("index.html").match(/<header>.*<\/header>/)[0], menu = ust.match(/<details class="mn">.*<\/details>/)[0];
+  for (const a of ["vapur/", "tisort-fikri/", "tisort-paketi/"]) assert.ok(menu.includes(`href="${a}"`) && fs.existsSync(path.join(kok, a, "index.html")), a);
+  assert.ok(ust.replace(menu, "").includes('class="vpr" href="vapur/"'));
+});

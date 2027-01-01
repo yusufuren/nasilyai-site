@@ -245,13 +245,17 @@ li.ok .ac{text-decoration:line-through;color:var(--m)}
   .card.first .meter{margin-top:6px}.first h3{font-size:40px}.first .price b{font-size:60px}
 }
 /* oyun girişi: logonun karşısında küçük düğme; asıl kart "Hemen dene" bölümünde */
-header{position:relative}.vpr{position:absolute;right:0;top:16px;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--ink);color:var(--cream);font-weight:700;font-size:15px;text-decoration:none}body.in .vpr{display:none}
+header{position:relative;z-index:5}.vpr{position:absolute;right:52px;top:16px;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--ink);color:var(--cream);font-weight:700;font-size:15px;text-decoration:none}body.in .vpr{display:none}@media(max-width:359px){.vpr{padding:0 12px;font-size:14px}.vpr span{display:none}}
+/* sağ üst menü: denediklerimiz ve eğitim paketi; betik olmadan da açılır */
+.mn{position:absolute;right:0;top:16px}.mn summary{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--cream);cursor:pointer;list-style:none}.mn summary::-webkit-details-marker{display:none}body.in .mn summary{background:var(--paper)}
+.mn nav{position:absolute;right:0;top:52px;width:min(300px,calc(100vw - 36px));padding:16px 18px 10px;border-radius:18px;background:var(--ink);color:var(--cream);box-shadow:0 14px 34px #0005}
+.mn p{margin:0 0 2px;font-size:14px;font-weight:600;opacity:.72}.mn a+p{margin-top:16px}.mn a{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:17px;font-weight:700;text-decoration:none}.mn a+a{border-top:1px solid #ffffff24}.mn nav :focus-visible{outline-color:var(--cream)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><button class="logo" type="button" aria-label="Nasıl YAI? Başa dön">Nasıl YAI<span>?</span></button><a class="vpr" href="vapur/">Vapur oyunu <span aria-hidden="true">→</span></a><a class="pkt" href="tisort-paketi/"><span>Tişört eğitim paketi hazırlanıyor</span><span aria-hidden="true">→</span></a></header>
+  <header><button class="logo" type="button" aria-label="Nasıl YAI? Başa dön">Nasıl YAI<span>?</span></button><a class="vpr" href="vapur/">Vapur oyunu <span aria-hidden="true">→</span></a><details class="mn"><summary aria-label="Menü"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2h18M1 8h18M1 14h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></summary><nav aria-label="Menü"><p>Denediklerimiz</p><a href="vapur/">Vapuru sen kullan <span aria-hidden="true">→</span></a><a href="tisort-fikri/">Tişört fikrini bul <span aria-hidden="true">→</span></a><p>Hazırlanıyor</p><a href="tisort-paketi/">Tişört eğitim paketi <span aria-hidden="true">→</span></a></nav></details><a class="pkt" href="tisort-paketi/"><span>Tişört eğitim paketi hazırlanıyor</span><span aria-hidden="true">→</span></a></header>
   <main id="app" aria-live="polite"><section class="hero"><div><h1 class="hook">Yapay zekâyla ne yapmak istiyorsun? İlkini birlikte yapalım.</h1><p class="sub">Nereden başlayacağını bilmiyorsan birini seç. Hangi siteyi açacağını, ne yazacağını ve karşına ne çıkacağını sırayla gösterelim.</p></div></section></main>
   <!--rehber--><nav class="reh" aria-labelledby="rehh"><h2 id="rehh">Yazılı rehberler</h2><a href="stoksuz-tisort-satisi/">Stoksuz tişört satışı nasıl yapılır?</a><a href="faceless-video-nasil-yapilir/">Faceless video nasıl yapılır?</a><a href="videoya-altyazi-ekleme/">Videoya Türkçe altyazı nasıl eklenir?</a><a href="yapay-zeka-ile-oyun-yapma/">Yapay zekâ ile oyun nasıl yapılır?</a></nav><!--/rehber-->
   <p class="note">Fiyatlar uygulamaların kendi sitelerindeki fiyatlardır; dolar fiyatları vergi hariçtir, TL yazanlar Türkiye fiyatıdır. Türkiye'de ödeme ekranında tutar farklı çıkabilir; üye olmadan önce son fiyata bak. Bazı araç adlarının yanındaki logolar ilgili şirketlerin markasıdır; yalnızca aracı tanıtmak için kullanılır, ortaklık veya onay anlamına gelmez. <span id="adnote">Bu sayfada reklam veya komisyonlu link yok.</span> <a href="#seffaflik">Nasıl para kazanıyoruz?</a></p>
@@ -602,7 +606,11 @@ document.querySelector(".logo").addEventListener("click", () => { Object.assign(
 app.addEventListener("submit", e => { e.preventDefault(); if (e.target.id === "ask") onAsk(e.target); });
 app.addEventListener("input", e => { if (e.target.id === "askt") s.draft = e.target.value; });
 window.addEventListener("hashchange", () => { if (history.state && history.state.ny) return; if (openPreset(location.hash.slice(1))) render(); });
-if (SOURCE !== "dogal") for (const a of document.querySelectorAll(".pkt,.vpr,.reh a")) a.href += "?k=" + SOURCE; // kaynak adı paket sayfasına taşınır
+if (SOURCE !== "dogal") for (const a of document.querySelectorAll(".pkt,.vpr,.mn a,.reh a")) a.href += "?k=" + SOURCE; // kaynak adı paket sayfasına taşınır
+// menü: dışına dokununca ya da Escape ile kapanır
+const menu = document.querySelector(".mn");
+document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
 openPreset(location.hash.slice(1));
 render(false);
 count("ziyaret");
