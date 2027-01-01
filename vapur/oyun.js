@@ -207,7 +207,7 @@ function adim(dt) {
   const k = kam, yat = ss(0, 1, gecis);
   if (durum === 'acilis') { w1.set(lerp(-31, -25, ss(0, 12, an)), 19, lerp(-120, -82, dikey)); w2.set(w1.x - 1, lerp(14, 16, dikey), -345); k.p.copy(w1); k.b.copy(w2); }
   else if (durum === 'oyun') { const g = lerp(70, 84, dikey), h = lerp(25, 33, dikey); w1.set(o.x * .82, h, o.z + g); w2.set(o.x * .78, lerp(6, 8, dikey), o.z - 74); const f = gecis < 1 ? yat * .14 * dt * 60 : 1 - Math.exp(-dt * 9); k.p.lerp(w1, Math.min(1, f)); k.b.lerp(w2, Math.min(1, f)); }
-  else { const t = ss(0, 7, an - o.son); w1.set(lerp(o.x, 62, t), lerp(33, 14, t), o.z + lerp(84, 96, t)); w2.set(lerp(o.x, dikey > .5 ? -22 : -52, t), lerp(8, dikey > .5 ? -12 : 14, t), o.z - 60); k.p.lerp(w1, 1 - Math.exp(-dt * 2)); k.b.lerp(w2, 1 - Math.exp(-dt * 2)); }
+  else { const t = ss(0, 7, an - o.son); w1.set(lerp(o.x, 62, t), lerp(33, 14, t), o.z + lerp(84, 96, t)); w2.set(lerp(o.x, dikey > .5 ? -22 : -52, t), lerp(8, dikey > .5 ? -21 : 14, t), o.z - 60); k.p.lerp(w1, 1 - Math.exp(-dt * 2)); k.b.lerp(w2, 1 - Math.exp(-dt * 2)); }
   C.position.copy(k.p); C.position.x += Math.sin(an * 41) * o.sars * .9; C.position.y += Math.sin(an * 53) * o.sars * .7; C.lookAt(k.b); const fv = lerp(42, lerp(46, 60, durum === 'acilis' ? 0 : ss(0, .7, gecis)), dikey); if (Math.abs(fv - C.fov) > .01) { C.fov = fv; C.updateProjectionMatrix(); } C.rotation.z += o.roll * .1;
   // bardak
   sivi.visible = o.cay > .01; cayU.uL.value = .12 + (1.13 - .12) * Math.pow(o.cay, .88); cayU.uE.value.set(clamp(o.e, -.8, .8), Math.sin(an * 3) * .015 + Math.abs(o.ve) * .01); cay.rotation.z = -o.roll * .7 + Math.sin(an * 31) * o.sars * .08; birikinti.scale.setScalar(Math.max(.01, Math.min(1, Math.sqrt(1 - o.cay) * 1.15)));
