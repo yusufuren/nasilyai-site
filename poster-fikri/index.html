@@ -66,6 +66,7 @@ svg{display:block;width:100%;height:auto}
 .cerceve img{display:block;width:100%;height:auto;aspect-ratio:5/7;background:#efe3cc}
 #indir{margin-top:14px;min-height:64px;font-size:21px;letter-spacing:-.025em}
 .indi{margin-top:12px;padding:16px 18px;border-radius:18px;background:var(--paper);font-size:16px;line-height:1.45}.indi p+p{margin-top:8px}
+.sat{scroll-margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:14px 18px;border-radius:18px;background:#ffd987;font-weight:700;font-size:18px;line-height:1.25;letter-spacing:-.02em;text-decoration:none}.sat small{display:block;margin-top:4px;font-weight:500;font-size:15px;line-height:1.35;letter-spacing:0}
 .baska{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}
 @media(hover:hover){.grid button:hover{background:#ffe3bd}}
 @media(min-width:760px){
@@ -95,14 +96,15 @@ svg{display:block;width:100%;height:auto}
     <div>
       <a class="btn org" id="indir">Posterimi indir</a>
       <div class="indi" id="indi" role="status" hidden><p>İndirilenler klasörüne bak. Orada yoksa yukarıdaki postere basılı tut, resmi kaydet.</p><p>Fotoğrafçıda 13 x 18 cm bastırabilirsin, kenarı kesilmez.</p></div>
+      <a class="sat" data-satis href="../#poster" hidden><span>Kendi yaptığın posteri satabilirsin. Nasıl yapılır?<small>Bu indirdiğin kendin için, satılmaz.</small></span><span aria-hidden="true">→</span></a>
       <div class="baska"><a class="ince" id="geri" href="#">Başka tarz dene</a><a class="ince" href="#">Başka şehir seç</a></div>
     </div>
   </div></section>
 
   <footer class="foot">
     <p>Posterleri önceden biz hazırladık, çizerken yapay zekâdan yararlandık. Şehir çizimleri temsilîdir. Kendin için indir, bastır, hediye et; satış için kullanma.</p>
-    <p>Kendi posterini sıfırdan yapmak istersen <a id="satis" href="../#etsy">adımları burada</a>.</p>
-    <p>Seçimlerini kaydetmeyiz. Bu sayfada çerez ve form yok. GoatCounter ile yalnızca sayfanın ve sonucun açılmasını, indirme düğmesine ve üstteki bağlantıya basılmasını sayarız; hangi şehri ya da tarzı seçtiğini saymayız. Ayrıntısı <a href="../#seffaflik">ana sayfanın altındaki Gizlilik</a> bölümünde.</p>
+    <p>Kendi posterini sıfırdan yapmak istersen <a data-satis href="../#poster">adımları burada</a>.</p>
+    <p>Seçimlerini kaydetmeyiz. Bu sayfada çerez ve form yok. GoatCounter ile yalnızca sayfanın ve sonucun açılmasını, indirme düğmesine ve satış adımlarına giden bağlantıya basılmasını sayarız; hangi şehri ya da tarzı seçtiğini saymayız. Ayrıntısı <a href="../#seffaflik">ana sayfanın altındaki Gizlilik</a> bölümünde.</p>
     <p><a class="git" href="../">Ana sayfa</a><a class="git" href="mailto:nasilyaiofficial@gmail.com">nasilyaiofficial@gmail.com</a></p></footer>
 </main>
 <script>
@@ -119,8 +121,11 @@ svg{display:block;width:100%;height:auto}
     try { if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url; } catch (_) {}
   };
   count("ziyaret");
-  $("satis").href = "../?k=" + (SOURCE === "dogal" ? "poster" : SOURCE) + "#etsy";
-  for (const ev of ["click", "auxclick"]) $("satis").addEventListener(ev, e => { if (e.button !== 2) count("satis"); });
+  const sat = document.querySelector(".sat");
+  for (const a of document.querySelectorAll("[data-satis]")) {
+    a.href = "../?k=" + (SOURCE === "dogal" ? "poster" : SOURCE) + "#poster";
+    for (const ev of ["click", "auxclick"]) a.addEventListener(ev, e => { if (e.button !== 2) count("satis"); });
+  }
 
   let D;
   try { const r = await fetch("fikirler.json"); if (!r.ok) throw 0; D = await r.json(); } catch (_) { $("hata").hidden = false; return; }
@@ -131,7 +136,7 @@ svg{display:block;width:100%;height:auto}
   let sehir = null;
   $("sehirler").onclick = e => { const b = e.target.closest("button"); if (b) location.hash = b.dataset.h; };
   $("akimlar").onclick = e => { const b = e.target.closest("button"); if (b) location.hash = sehir.id + "-" + b.dataset.h; };
-  $("indir").onclick = () => { count("indir"); $("indi").hidden = false; $("poster").src = $("indir").href; };
+  $("indir").onclick = () => { count("indir"); $("indi").hidden = sat.hidden = false; $("poster").src = $("indir").href; sat.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
 
   function goster(tasi = true) {
     const [si, ti] = location.hash.slice(1).split("-");
@@ -146,7 +151,7 @@ svg{display:block;width:100%;height:auto}
     if (adim === 3) {
       const ad = s.id + "-" + t.id;
       $("poster").src = `poster/${ad}.webp`; $("poster").alt = `${s.ad} posteri, ${t.ad}`;
-      $("indir").href = `indir/${ad}.jpg`; $("indir").download = ad + ".jpg"; $("indi").hidden = true; $("geri").href = "#" + s.id;
+      $("indir").href = `indir/${ad}.jpg`; $("indir").download = ad + ".jpg"; $("indi").hidden = sat.hidden = true; $("geri").href = "#" + s.id;
       count("sonuc");
     }
     if (tasi) { scrollTo(0, 0); (adim === 1 ? document.querySelector("h1") : adim === 2 ? $("s2b") : $("indir")).focus({ preventScroll: true }); }

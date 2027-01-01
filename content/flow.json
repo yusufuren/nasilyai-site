@@ -55,6 +55,15 @@
       "icon": "🛍️"
     },
     {
+      "id": "poster",
+      "title": "Memleketinin posterini sat",
+      "desc": "Çizdir, dosya olarak listele",
+      "icon": "🖼️",
+      "intent": "digital",
+      "detail": "poster",
+      "budget": "free"
+    },
+    {
       "id": "tisort",
       "title": "Slogan tişörtünü stoksuz sat",
       "desc": "Tasarla, sipariş gelince basılsın",
@@ -1044,6 +1053,13 @@
             "id": "own",
             "title": "Kendi linkimle (e-kitap, şablon)",
             "icon": "🔗"
+          },
+          {
+            "id": "poster",
+            "title": "Ne satacağımı bilmiyorum",
+            "desc": "Posterle başla: kendi memleketini çizdir",
+            "img": "content/media/poster-uclu.webp",
+            "icon": "🖼️"
           }
         ]
       },
@@ -1097,7 +1113,8 @@
           "id": "et-art",
           "title": "Kendi fikrinle dijital poster",
           "fits": [
-            "etsy"
+            "etsy",
+            "poster"
           ],
           "desc": "Görseli yapay zekâ çizer ama fikir ve seçim senin; Etsy'de bunu açıkça yazarsın.",
           "steps": [
@@ -1105,19 +1122,19 @@
               "tool": "chatgpt",
               "plan": "free",
               "text": "Fikrini anlat, görselleri üret",
-              "how": "Kendi fikrini ayrıntılı tarif et; birkaç deneme yap, en iyisini seç."
+              "how": "Şunu yapıştır, köşeli parantezleri değiştir: “[Ayvalık] için dikey bir duvar posteri çiz. İçinde [taş evler, zeytin ağaçları ve deniz] olsun. Az renk kullan; yazı ve logo koyma.”\nOraya özgü bir ayrıntı ekle: bir sokak, bir yemek, bir ağaç. Birkaç deneme yap, en iyisini seç."
             },
             {
               "tool": "canva",
               "plan": "free",
               "text": "Baskı boyutlarına yerleştir",
-              "how": "A4, A3, 30x40 gibi boyutlarda ayrı dosyalar hazırla; PDF/JPG indir."
+              "how": "A4 boyutunda dikey bir tasarım aç, görseli sayfaya yay, şehrin adını kendin yaz. “PDF Print” olarak indir.\nDosyayı %100 büyüklükte aç ve bak: bulanıksa daha büyüğünü satma. Netse A3 ve 30x40 için ayrı dosya hazırla."
             },
             {
               "tool": "etsy",
               "plan": "free",
-              "text": "Yükle, yapay zekâyı belirt",
-              "how": "Açıklamaya “yapay zekâ yardımıyla üretildi” yaz; başkasının tarzını ya da markasını kopyalama."
+              "text": "Etsy'ye yükle, yapay zekâyı belirt",
+              "how": "Mağazan yoksa önce onu aç: kimlik, banka hesabı ve bir kerelik açılış ücreti ister; ücreti ödemeden önce ekranda görürsün.\nDijital ürün seç, dosyalarını yükle (en çok 5 dosya, her biri en fazla 20 MB). İlana alıcının alacağı posterin görselini koy.\nAçıklamaya “yapay zekâ yardımıyla üretildi” yaz; başkasının tarzını ya da markasını kopyalama."
             }
           ],
           "upgrade": {
@@ -1130,6 +1147,12 @@
             "kind": "",
             "owner": "",
             "checked": ""
+          },
+          "dene": {
+            "url": "poster-fikri/",
+            "img": "content/media/poster-uclu.webp",
+            "title": "Önce örneğini gör: memleketini postere çevir",
+            "note": "Buradaki posterler kendin için. Satacağını aşağıdaki adımlarla sen yaparsın."
           }
         },
         {

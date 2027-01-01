@@ -126,6 +126,7 @@ body.in .wrap>header{--band:var(--cream);padding-bottom:4px}
 .opt b{display:block;font-weight:700;font-size:19px;line-height:1.22;letter-spacing:-.025em}
 .opt small{display:block;margin-top:4px;color:var(--mute);font-size:15px}
 .opt i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--org);font-size:20px;font-weight:700}
+.opt.oi{grid-template-columns:96px minmax(0,1fr) auto;padding-left:12px}.opt img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px}@media(max-width:360px){.opt.oi{grid-template-columns:72px minmax(0,1fr) auto;gap:10px}}
 .opt.picked{background:var(--ink);color:var(--cream)}.opt.picked small{color:#d9cec0}
 @media(hover:hover){.opt:hover{background:var(--ink);color:var(--cream)}.opt:hover small{color:#d9cec0}}
 .back{margin-top:10px;background:none;border:0;padding:10px 0;min-height:44px;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px}
@@ -346,7 +347,7 @@ const stepper = () => {
   const out = []; parts.forEach((p, i) => { out.push(p); if (i < 3) out.push(`<div class="track ${i < s.step ? "done" : ""}"></div>`); });
   return `<div class="stepper" aria-label="Adım ${s.step + 1} / 4">${out.join("")}</div>`;
 };
-const opt = (act, o) => `<button class="opt" data-${act}="${esc(o.id)}"><span><b>${esc(o.title)}</b>${o.desc ? `<small>${esc(o.desc)}</small>` : ""}</span><i aria-hidden="true">→</i></button>`;
+const opt = (act, o) => `<button class="opt${o.img ? " oi" : ""}" data-${act}="${esc(o.id)}">${o.img ? `<img src="${esc(o.img)}" width="480" height="270" alt="">` : ""}<span><b>${esc(o.title)}</b>${o.desc ? `<small>${esc(o.desc)}</small>` : ""}</span><i aria-hidden="true">→</i></button>`;
 // Soru ekranı: solda (telefonda üstte) seçilen işin görüntüsüyle soru, yanında seçenekler
 const ask = (title, opts) => { const it = intent(); return `<div class="q"><div class="ask2"><div class="qh"><div><p>${esc(it.title)}</p><h2>${esc(title)}</h2></div><div class="shot">${it.pic ? clip(it) : it.art ? `<img src="${esc(it.art)}" alt="">` : ""}</div></div><div class="opts">${opts}</div></div>${back}</div>`; };
 const back = `<button class="back" data-back>← Geri</button>`;
@@ -503,6 +504,7 @@ function cardHtml(c, i, top, other) {
     <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>${other ? `<span class="fit warn">${esc(other)}</span>` : ""}
     <div class="price"><b>${price}</b>${meta}</div>
     ${c.tutorial ? `<a class="tut" data-count="video/${esc(c.id)}" href="${esc(c.tutorial.url)}" target="_blank" rel="noopener noreferrer" aria-label="Eğitim videosunu YouTube'da izle${c.tutorial.length ? ", " + esc(c.tutorial.length) : ""}"><span class="th">${c.tutorial.thumb ? `<img src="${esc(c.tutorial.thumb)}" alt="" loading="lazy" width="640" height="360">` : ""}<span class="pl" aria-hidden="true"></span>${c.tutorial.length ? `<span class="ln">${esc(c.tutorial.length)}</span>` : ""}</span><span class="tx">Eğitim videosu<small>Bu yolu adım adım izle · YouTube'da açılır</small></span></a>` : ""}
+    ${c.dene ? `<a class="tut" href="${esc(c.dene.url)}?k=${SOURCE === "dogal" ? "satis-yolu" : SOURCE}"><span class="th"><img src="${esc(c.dene.img)}" alt="" loading="lazy" width="480" height="270"></span><span class="tx">${esc(c.dene.title)}<small>${esc(c.dene.note)}</small></span></a>` : ""}
     ${full ? `<div class="chain">${chain}</div>` : `<div class="tls" aria-label="Kullanacağın araçlar">${links}</div>`}</div>
     ${full ? `<div class="cb">` : `<details class="more-steps"><summary>Adımları gör (${all})</summary>`}
     <div class="meter"><span class="cnt">${done}/${all} adım</span><div class="track"><b style="width:${Math.round(done / all * 100)}%"></b></div></div>
