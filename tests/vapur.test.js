@@ -1,0 +1,20 @@
+// Vapur oyunu: sayfa bağlantıları, sayaç sınırı ve paylaşım kaydı.
+const test = require("node:test"), assert = require("node:assert"), fs = require("node:fs"), path = require("node:path");
+const kok = path.join(__dirname, ".."), oku = f => fs.readFileSync(path.join(kok, f), "utf8"), html = oku("vapur/index.html"), oyun = oku("vapur/oyun.js");
+
+test("sayfadaki bütün yerel dosyalar var, dışarıdan dosya yüklenmiyor", () => {
+  for (const [, f] of html.matchAll(/(?:src|href)="([^":#?]+)"/g)) assert.ok(fs.existsSync(path.join(kok, "vapur", f)), f);
+  for (const [, f] of html.matchAll(/url\(([^)]+)\)/g)) assert.ok(fs.existsSync(path.join(kok, "vapur", f)), f);
+  assert.doesNotMatch(html, /<script src="http|noindex|<form|<input|localStorage/);
+});
+test("kendi oyununu yap yönlendirmesi girişte ve sonuçta var", () => {
+  for (const id of ["nasil", "yap"]) assert.match(html, new RegExp(`id="${id}" href="\\.\\./yapay-zeka-ile-oyun-yapma/"`));
+});
+test("sayaç yalnız canlı adreste ve yalnız bilinen olaylarda çalışır, puan gönderilmez", () => {
+  assert.ok(html.includes('location.hostname !== "nasilyai.com" || navigator.globalPrivacyControl'));
+  assert.deepEqual([...html.matchAll(/[^.]count\("(\w+)"\)/g)].map(m => m[1]).sort(), ["yap", "ziyaret"]);
+  assert.deepEqual([...oyun.matchAll(/say_\(([^)]*)\)/g)].map(m => m[1]).sort(), ["'bitir'", "'oyna'", "'paylas'"]);
+});
+test("harita kaydı ve paylaşım görseli var", () => {
+  assert.ok(oku("sitemap.xml").includes("/vapur/<") && fs.existsSync(path.join(kok, "content/media/paylasim-vapur.jpg")));
+});
