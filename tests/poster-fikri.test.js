@@ -20,3 +20,12 @@ test("ana sayfadan gidiliyor; kart ve paylaşım görseli ile harita kaydı var"
   assert.ok(ana("index.html").includes('href="poster-fikri/') && ana("sitemap.xml").includes("/poster-fikri/<"));
   for (const f of ["paylasim-poster.jpg", "poster-kucuk.webp"]) assert.ok(fs.existsSync(path.join(__dirname, "../content/media", f)), f);
 });
+test("indirdikten sonra satış yoluna geçiş: kişisel kullanım ayrımı yazar, yol sitede var", () => {
+  const flow = JSON.parse(fs.readFileSync(path.join(__dirname, "../content/flow.json"), "utf8"));
+  assert.match(html, /class="sat"[^>]*hidden>.*Kendi yaptığın posteri satabilirsin.*kendin için, satılmaz/);
+  const p = flow.presets.find(x => x.id === "poster"), it = flow.intents.find(i => i.id === p.intent);
+  assert.ok(it.detail.options.some(o => o.id === p.detail));
+  const c = it.cards.find(x => x.fits.includes(p.detail));
+  assert.equal(c.dene.url, "poster-fikri/"); assert.match(c.dene.note, /kendin için/);
+  assert.ok(fs.existsSync(path.join(__dirname, "..", c.dene.img)));
+});

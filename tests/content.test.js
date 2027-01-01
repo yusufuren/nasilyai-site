@@ -11,7 +11,7 @@ const D = normalize(read("tools.json"), read("flow.json"));
 test("içerik dosyaları okunuyor ve beklenen sayılar korunuyor", () => {
   assert.strictEqual(D.intents.length, 12);
   assert.strictEqual(D.intents.reduce((n, i) => n + i.cards.length, 0), 55);
-  assert.strictEqual(D.presets.length, 10);
+  assert.strictEqual(D.presets.length, 11);
   assert.strictEqual(D.budgets.length, 3);
 });
 
