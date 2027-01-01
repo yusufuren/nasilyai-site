@@ -24,3 +24,7 @@ test("ana sayfada oyuna iki giriş var: üstteki düğme ve deneme kartı, resmi
   assert.match(ana, /class="pkb" href="vapur\/.*content\/media\/vapur-kucuk\.webp/);
   assert.ok(fs.existsSync(path.join(kok, "content/media/vapur-kucuk.webp")));
 });
+
+test("deneme kartlarının küçük görselleri tek oranda, kartlar eşit boyda", () => {
+  assert.match(oku("index.html"), /\.pkb img,\.pkb svg\{[^}]*aspect-ratio:308\/494;object-fit:cover\}/);
+});
