@@ -18,7 +18,9 @@ test("sayaç yalnız canlı adreste ve yalnız bilinen olaylarda çalışır, pu
 test("harita kaydı ve paylaşım görseli var", () => {
   assert.ok(oku("sitemap.xml").includes("/vapur/<") && fs.existsSync(path.join(kok, "content/media/paylasim-vapur.jpg")));
 });
-test("ana sayfanın başında oyuna giden satır var, resmi yerinde", () => {
-  assert.match(oku("index.html"), /<header>.*class="pkt vpr" href="vapur\/"><img src="content\/media\/vapur-kucuk\.webp".*<\/header>/);
+test("ana sayfada oyuna iki giriş var: üstteki düğme ve deneme kartı, resmi yerinde", () => {
+  const ana = oku("index.html");
+  assert.match(ana, /<header>.*class="vpr" href="vapur\/".*<\/header>/);
+  assert.match(ana, /class="pkb" href="vapur\/.*content\/media\/vapur-kucuk\.webp/);
   assert.ok(fs.existsSync(path.join(kok, "content/media/vapur-kucuk.webp")));
 });
