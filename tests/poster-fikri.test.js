@@ -21,7 +21,7 @@ test("akımlar özellikleriyle anlatılır, sanatçı adı geçmez", () => {
 test("sayfa: örnek ve Etsy uyarısı var, form ve dış istek yok, seçim sayaca gitmez", () => {
   for (const w of ["Bunlar ChatGPT çıktısı değil", "yapay zekâ kullandığını ilanda yazmanı", "Hemen satmayabilir", 'location.hostname !== "nasilyai.com"']) assert.ok(html.includes(w), w);
   assert.doesNotMatch(html, /<form|localStorage|fonts\.googleapis|para kazan/i);
-  assert.deepEqual([...html.matchAll(/count\(([^)]*)\)/g)].map(m => m[1]).sort(), ['"kopya"', '"satis"', '"sonuc"', '"ziyaret"']);
+  assert.deepEqual([...html.matchAll(/count\(([^)]*)\)/g)].map(m => m[1]).sort(), ['"cizdir"', '"satis"', '"sonuc"', '"ziyaret"']);
 });
 test("ana sayfadan gidiliyor; paylaşım görseli ve harita kaydı var", () => {
   const ana = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");

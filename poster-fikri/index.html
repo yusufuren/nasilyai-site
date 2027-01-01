@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Şehrini ve sanat akımını seç, yapay zekâya yapıştıracağın hazır poster isteğini al. 81 il, 6 sanat tarzı; ücretsiz, üyelik yok.">
+<meta name="description" content="Şehrini ve sanat akımını seç, posterini yapay zekâya çizdir. 81 il, 6 sanat tarzı; ücretsiz, üyelik yok.">
 <link rel="canonical" href="https://nasilyai.com/poster-fikri/">
 <title>Yapay zekâ ile şehir posteri yap · Nasıl YAI?</title>
 <link rel="icon" href="../favicon.ico" sizes="48x48">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://nasilyai.com/poster-fikri/">
 <meta property="og:title" content="Memleketini postere çevir">
-<meta property="og:description" content="Şehrini ve sanat akımını seç, hazır isteği ChatGPT'ye yapıştır.">
+<meta property="og:description" content="Şehrini ve tarzını seç, ChatGPT çizsin.">
 <meta property="og:image" content="https://nasilyai.com/content/media/paylasim-poster.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,25 +36,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 h1:focus,h2:focus{outline:none}
 .in{max-width:1000px;margin:0 auto;padding:0 18px}
-.top{background:var(--org);padding:16px 0 26px}
-.top.kisa{padding:6px 0}.top.kisa+main #s2{margin-top:10px}
+.top{background:var(--org);padding:8px 0 16px}
 .logo{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:22px;letter-spacing:-.04em;text-decoration:none}
 .logo span{color:var(--paper)}
-h1{margin-top:6px;font-size:clamp(35px,9.8vw,56px);line-height:1.03;letter-spacing:-.045em}
-.sub{margin-top:12px;font-weight:500;line-height:1.42;max-width:32em}
+h1{margin-top:2px;font-size:clamp(31px,8.9vw,52px);line-height:1.03;letter-spacing:-.045em}
+.sub{margin:8px 0 14px;font-weight:500;line-height:1.42;max-width:32em}
 h2{font-size:28px}
-section{margin-top:26px}
+section{margin-top:18px}
 svg{display:block;width:100%;height:auto}
 .kart{display:grid;gap:10px;margin-top:16px}
 .ince{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.sec{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;justify-content:space-between;margin-top:8px}
-.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--line)}
-.seg button{min-height:44px;padding:0 13px;border-radius:11px;font-weight:600;font-size:15px}
-.seg [aria-pressed=true]{background:var(--ink);color:var(--cream)}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:8px 24px;border-radius:16px;background:var(--ink);color:var(--cream);font-weight:700;font-size:19px;text-decoration:none;text-align:center}
 .btn.org{background:var(--org);color:var(--ink)}
-.btn.bos{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);font-size:17px;min-height:52px}
-.eylem{margin-top:12px}
 .not{margin-top:8px;font-size:15px;color:var(--mute);line-height:1.45}
 .kutu{padding:20px;border-radius:22px;background:var(--paper)}
 .kutu h2{font-size:21px;letter-spacing:-.03em}
@@ -66,36 +59,34 @@ textarea{width:100%;height:190px;margin-top:12px;padding:12px;border:2px solid v
 .foot p+p{margin-top:10px}
 .foot a{color:var(--ink);font-weight:600}.foot .git{display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
 
-.sehir{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.sehir>*{position:relative;display:flex;flex-direction:column;padding:10px 10px 0;border-radius:20px;background:var(--paper);text-align:center}
+.yol{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.yol li{flex:1;padding:7px 0 0;border-top:5px solid #1f1b1833;font-size:15px;font-weight:600;line-height:1.2}.yol .var{border-color:var(--ink)}.yol [aria-current]{font-weight:800}
+.sehir{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sehir>*{position:relative;display:flex;flex-direction:column;padding:6px 6px 0;border-radius:16px;background:var(--paper);text-align:center}
 .sehir img,.akim img{display:block;width:100%;height:auto;aspect-ratio:5/7;border-radius:10px}
-.sehir span,.sehir label{display:grid;place-items:center;min-height:48px;font-weight:700;font-size:18px;letter-spacing:-.02em}
-.diger{background:var(--ink)!important;color:var(--cream);justify-content:center;gap:12px;padding:16px 14px!important}
-.diger b{font-size:25px;line-height:1.1;letter-spacing:-.035em;text-align:left}
-.diger small{text-align:left;font-size:15px;line-height:1.35}
-select,input[type=text]{width:100%;min-height:52px;padding:0 12px;border:2px solid var(--line);border-radius:14px;background:var(--cream);color:var(--ink);font:500 16px/1.3 Inter,sans-serif}
+.sehir span{display:grid;place-items:center;min-height:44px;font-weight:700;font-size:16px;letter-spacing:-.03em}
+.diger{background:var(--ink)!important;color:var(--cream);justify-content:center;gap:8px;padding:10px 6px!important}
+.diger b{font-size:20px;line-height:1.1;letter-spacing:-.035em}.diger i{font-style:normal;font-weight:600;font-size:15px}
+.diger select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;color:var(--ink);background:var(--paper)}.diger:focus-within{outline:3px solid var(--org);outline-offset:3px}
+input[type=text]{width:100%;min-height:52px;margin-top:8px;padding:0 12px;border:2px solid var(--line);border-radius:14px;background:var(--cream);color:var(--ink);font:500 16px/1.3 Inter,sans-serif}
 .akim{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.akim button{display:flex;flex-direction:column;padding:10px 10px 13px;border-radius:20px;background:var(--paper);text-align:left}
-.akim b{display:block;margin-top:10px;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.15}.akim small{display:block;margin-top:3px;font-size:15px;color:var(--mute);line-height:1.3}
-.bilgi{margin-top:8px;padding:10px 14px;border-radius:14px;background:#ffd987;font-size:16px;line-height:1.4}
-.duvar{margin-top:8px;padding:26px 0 16px;border-radius:26px;background:linear-gradient(#ddcdb2,#cdb994)}
-.cerceve{width:min(70%,calc(52svh*5/7));margin:0 auto;padding:9px;background:linear-gradient(135deg,#7a5234,#4d301d);box-shadow:0 18px 26px -8px #3a281866,0 3px 6px #3a281855}
+.akim button{display:flex;flex-direction:column;padding:8px 8px 0;border-radius:20px;background:var(--paper)}
+.akim b{display:grid;place-items:center;width:100%;min-height:48px;font-size:18px;font-weight:700;letter-spacing:-.03em}
+.bilgi{margin-top:10px;padding:10px 14px;border-radius:14px;background:#ffd987;font-size:16px;line-height:1.4}
+.duvar{position:relative;margin-top:10px;padding:20px 0;border-radius:26px;background:linear-gradient(#ddcdb2,#cdb994)}
+.cerceve{width:min(74%,calc(46svh*5/7));margin:0 auto;padding:9px;background:linear-gradient(135deg,#7a5234,#4d301d);box-shadow:0 18px 26px -8px #3a281866,0 3px 6px #3a281855}
 .cerceve img{display:block;width:100%;height:auto;aspect-ratio:5/7}
-.duvar p{margin:16px 18px 0;font-size:15px;line-height:1.4;text-align:center}
-.serit{display:flex;gap:8px;margin:12px -18px 0;padding:0 18px 4px;overflow-x:auto;scrollbar-width:none}.serit::-webkit-scrollbar{display:none}
-.serit button{flex:none;min-height:46px;padding:0 15px;border-radius:13px;background:var(--line);font-weight:600;font-size:16px}
-.serit [aria-pressed=true]{background:var(--ink);color:var(--cream)}
-.kutu label{display:block;margin-top:14px;font-weight:700}.kutu label+.not{margin:2px 0 8px}
-ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:a}
-ol li{position:relative;padding:0 0 18px 48px;counter-increment:a}ol li:last-child{padding-bottom:0}
-ol li::before{content:counter(a);position:absolute;left:0;top:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--org);font-weight:800}
-ol li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:var(--line)}
-ol b{display:block;font-size:18px;letter-spacing:-.02em;line-height:1.3;padding-top:4px}
-ol p{font-size:16px;line-height:1.45}
+.etiket{position:absolute;left:12px;top:12px;padding:5px 11px;border-radius:10px;background:var(--ink);color:var(--cream);font-weight:700;font-size:15px}
+#s3b{margin-top:16px}.ana{flex-direction:column;gap:2px;margin-top:14px;padding:12px 20px;line-height:1.2;font-size:21px;letter-spacing:-.025em}.ana small{font-weight:600;font-size:15px;letter-spacing:0}
+.sonra{margin-top:16px;scroll-margin-top:12px}
+.sonra dl{margin:0}.sonra dt{margin-top:14px;font-weight:800;font-size:18px;letter-spacing:-.02em}.sonra dd{margin:2px 0 0;font-size:16px;line-height:1.45}
+.ekler{margin-top:16px;border-top:2px solid var(--line)}
+details{border-bottom:2px solid var(--line)}summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;font-weight:500}details[open] summary::after{content:"–"}
+details>div{padding:0 0 18px}details p{font-size:16px;line-height:1.45}details p+p{margin-top:8px}
 @media(hover:hover){.kart button:hover{background:#ffe3bd}}
 @media(min-width:760px){
-  .sehir{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.akim{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .iki{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.iki .sag{margin-top:8px}.serit{flex-wrap:wrap;margin:12px 0 0;padding:0}
+  .sehir{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.akim{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.yol{max-width:420px}
+  .iki{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}.iki #s3b{margin-top:10px}.cerceve{width:min(74%,calc(60svh*5/7))}
 }
 </style>
 </head>
@@ -103,54 +94,48 @@ ol p{font-size:16px;line-height:1.45}
 <header class="top"><div class="in">
   <a class="logo" href="../" aria-label="Nasıl YAI? ana sayfa">Nasıl YAI<span>?</span></a>
   <div id="giris"><h1 tabindex="-1">Memleketini postere çevir.</h1>
-  <p class="sub">Şehrini ve sanat akımını seç. ChatGPT'ye ne yazacağını hazır verelim, posteri o çizsin. Ücretsiz, üyelik yok.</p></div>
+  <p class="sub">Şehrini ve tarzını seç, yapay zekâ çizsin.</p></div>
+  <ol class="yol" id="yol"><li>Şehir</li><li>Tarz</li><li>Poster</li></ol>
 </div></header>
 <main class="in">
   <noscript><section class="kutu"><p>Bu sayfanın çalışması için tarayıcında JavaScript açık olmalı.</p></section></noscript>
   <section class="kutu" id="hata" hidden><p>Posterler yüklenemedi. Bağlantını kontrol edip sayfayı yenile.</p></section>
 
-  <section id="s1" hidden><h2>Neresinin posteri olsun?</h2>
+  <section id="s1" hidden><h2>Şehrine dokun</h2>
     <div class="kart sehir" id="sehirler"></div></section>
 
-  <section id="s2" hidden><a class="ince" href="#">← Şehri değiştir</a><h2 tabindex="-1" id="s2b"></h2>
+  <section id="s2" hidden><a class="ince" href="#">← Şehri değiştir</a><h2 tabindex="-1" id="s2b">En sevdiğin tarza dokun</h2>
     <p class="bilgi" id="s2n" hidden></p>
     <div class="kart akim" id="akimlar"></div></section>
 
-  <div id="s3" hidden>
-    <a class="ince" href="#">← Şehri değiştir</a>
-    <h2 tabindex="-1" id="s3b"></h2>
+  <section id="s3" hidden><a class="ince" id="geri" href="#">← Tarzı değiştir</a>
     <div class="iki">
+      <div class="duvar"><span class="etiket" id="ornekNot"></span><div class="cerceve"><img id="poster" width="760" height="1064" alt=""></div></div>
       <div>
-        <div class="serit" role="group" aria-label="Sanat akımı" id="serit"></div>
-        <div class="duvar"><div class="cerceve"><img id="poster" width="760" height="1064" alt=""></div><p id="ornekNot"></p></div>
-        <p class="not" id="nedir"></p>
-      </div>
-      <div class="sag">
-        <section class="kutu"><h2>Şimdi kendi posterini çizdir</h2>
-          <label for="ek">Senden bir ayrıntı</label>
-          <p class="not" id="ekNot">İstersen yaz, poster sana özel olsun. Yazdığın bize gelmez.</p>
-          <input type="text" id="ek" maxlength="90" autocomplete="off" enterkeyhint="done" aria-describedby="ekNot" placeholder="Örnek: dedemin mavi kayığı">
-          <button class="btn org" type="button" id="kopya" style="margin-top:14px">İsteği kopyala</button>
-          <a class="btn" id="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener" hidden>ChatGPT'yi aç, yapıştır</a>
-          <p class="not" id="kopyaNot" role="status"></p>
-          <textarea id="istek" readonly hidden aria-label="ChatGPT'ye yazılacak istek"></textarea>
-          <button class="ince" type="button" id="goster">Kopyalanacak isteği göster</button></section>
-        <section class="kutu"><h2>Sonra ne yapacaksın?</h2>
-          <ol>
-            <li><b>ChatGPT'ye yapıştır</b><p>Ücretsiz hesabınla giriş yap, yapıştır, gönder. Ücretsiz hesapta çizim hakkı sınırlıdır; dolunca ne zaman yenileneceğini yazar.</p></li>
-            <li><b>Beğenmediğini düzelttir</b><p>“Gökyüzünü sadeleştir” gibi tek bir şey iste. Şehrin adı yanlış çıktıysa “Yazı tam olarak <span id="buyukAd"></span> olsun” de.</p></li>
-            <li><b>Canva'da sayfaya yerleştir</b><p>20 x 30 cm boş tasarım aç, resmi sayfaya yay, PDF olarak indir.</p></li>
-            <li><b>Önce bir tane bastır</b><p>Bir kırtasiyede dene. Yakından bulanık duruyorsa daha küçük bastır.</p></li>
-          </ol></section>
-        <a class="satis" id="satis" href="../#etsy"><span><b>Bunu satabilir miyim?</b><small>Etsy'de dosya olarak satmanın adımları</small></span><i aria-hidden="true">→</i></a>
-        <p class="not">Hemen satmayabilir, denedikçe geliştirirsin. Etsy, yapay zekâ kullandığını ilanda yazmanı ve tarifin sana ait olmasını istiyor. Satacaksan hazır isteği olduğu gibi kullanma, kendi fikrinle değiştir.</p>
+        <h2 tabindex="-1" id="s3b"></h2>
+        <a class="btn org ana" id="cizdir" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span id="cizdirAd"></span><small>ChatGPT açılır, ücretsiz hesap yeter</small></a>
+        <div class="kutu sonra" id="sonra" role="status" hidden><h2>ChatGPT'de ne görüyorsun?</h2>
+          <dl>
+            <dt>Poster çiziliyor</dt><dd>Bekle, bitince resmi kaydet. Bu kadar.</dd>
+            <dt>Çizmedi ya da giriş istedi</dt><dd>Giriş yap, yazı kutusuna basılı tut, Yapıştır'a dokun, gönder. Yazıyı senin için kopyaladık. Ücretsiz hakkın dolduysa ne zaman yenileneceğini ChatGPT yazar.</dd>
+            <dt>Şehrin adı yanlış çıktı</dt><dd>“Yazı tam olarak <span id="buyukAd"></span> olsun” yaz.</dd>
+          </dl></div>
+        <div class="ekler">
+          <details><summary>Bana özel bir ayrıntı ekle</summary><div><label for="ek">Posterde ne olsun?</label>
+            <input type="text" id="ek" maxlength="90" autocomplete="off" enterkeyhint="done" placeholder="Örnek: dedemin mavi kayığı">
+            <p class="not">Yaz, sonra turuncu düğmeye dokun.</p></div></details>
+          <details><summary>ChatGPT'ye ne yazılacak?</summary><div><textarea id="istek" readonly aria-label="ChatGPT'ye yazılacak istek"></textarea></div></details>
+          <details><summary>Duvarıma nasıl asarım?</summary><div><p>Canva'da 20 x 30 cm boş tasarım aç, resmi sayfaya yay, PDF olarak indir.</p><p>Önce bir kırtasiyede tek tane bastır. Yakından bulanık duruyorsa daha küçük bastır.</p></div></details>
+          <details><summary>Satabilir miyim?</summary><div><p>Etsy'de dosya olarak satabilirsin. Etsy, yapay zekâ kullandığını ilanda yazmanı ve tarifin sana ait olmasını istiyor. Bu yüzden hazır tarifi olduğu gibi kullanma, kendi fikrinle değiştir.</p><p>Hemen satmayabilir, denedikçe geliştirirsin.</p>
+            <a class="satis" id="satis" href="../#etsy"><span><b>Satışın adımlarını gör</b></span><i aria-hidden="true">→</i></a></div></details>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <footer class="foot">
     <p>Buradaki posterleri örnek olsun diye biz hazırladık, çizerken yapay zekâdan yararlandık. Bunlar ChatGPT çıktısı değil; senin sonucun farklı olacak. Şehir çizimleri temsilîdir.</p>
-    <p>Seçimlerini ve yazdığını kaydetmeyiz. Bu sayfada çerez ve form yok. GoatCounter ile yalnızca sayfanın ve sonucun açılmasını, kopyala ve satış düğmelerine basılmasını sayarız; hangi şehri ya da akımı seçtiğini saymayız. Ayrıntısı <a href="../#seffaflik">ana sayfanın altındaki Gizlilik</a> bölümünde.</p>
+    <p>Seçimlerini ve yazdığını kaydetmeyiz. Çizdir düğmesine dokununca tarif, senin eklediğin ayrıntıyla birlikte ChatGPT'ye gider. Bu sayfada çerez ve form yok. GoatCounter ile yalnızca sayfanın ve sonucun açılmasını, çizdir ve satış düğmelerine basılmasını sayarız; hangi şehri ya da akımı seçtiğini saymayız. Ayrıntısı <a href="../#seffaflik">ana sayfanın altındaki Gizlilik</a> bölümünde.</p>
     <p><a class="git" href="../">Ana sayfa</a><a class="git" href="mailto:nasilyaiofficial@gmail.com">nasilyaiofficial@gmail.com</a></p></footer>
 </main>
 <script>
@@ -183,11 +168,10 @@ ol p{font-size:16px;line-height:1.45}
   const KAPAK = { riz: "kubizm", ist: "izlenim", kap: "pop", izm: "deco", mar: "baski" };
 
   $("sehirler").innerHTML = D.sehirler.map(s => `<button type="button" data-h="${kisa(s.ad)}"><img src="${img(s.id, KAPAK[s.id], "-k")}" width="300" height="420" alt=""><span>${s.ad}</span></button>`).join("")
-    + `<div class="diger"><b>Başka bir il</b><small>81 ilin isteği hazır.</small><select id="il" aria-label="İl seç"><option value="">İl seç</option>${D.iller.map(i => `<option value="${kisa(i.ad)}">${i.ad}</option>`).join("")}</select></div>`;
+    + `<div class="diger"><b>Başka il</b><i aria-hidden="true">81 il ▾</i><select id="il" aria-label="Başka il seç"><option value="">İl seç</option>${D.iller.map(i => `<option value="${kisa(i.ad)}">${i.ad}</option>`).join("")}</select></div>`;
   $("sehirler").onclick = e => { const b = e.target.closest("button"); if (b) location.hash = b.dataset.h; };
   $("il").onchange = e => { if (e.target.value) location.hash = e.target.value; };
   $("akimlar").onclick = e => { const b = e.target.closest("button"); if (b) location.hash = b.dataset.h; };
-  $("serit").onclick = e => { const b = e.target.closest("button"); if (b) { history.replaceState(null, "", "#" + b.dataset.h); goster(false); $("serit").querySelector("[aria-pressed=true]").focus({ preventScroll: true }); } };
 
   let simdi = null;
   const buyuk = y => y.ad.toLocaleUpperCase("tr");
@@ -195,38 +179,36 @@ ol p{font-size:16px;line-height:1.45}
     const { y, a } = simdi, ek = $("ek").value.trim().replace(/[.\s]+$/, "");
     return `Dikey bir duvar posteri çiz, en boy oranı 2:3.\nYer: ${y.ad}. Sahne: ${y.sahne}.\n${ek ? `Resimde şu ayrıntı da olsun: ${ek}.\n` : ""}Sanat akımı: ${a.tarif}\nPosterin altında sade bir boşluk bırak ve oraya büyük harflerle yalnız şunu yaz: ${buyuk(y)}\nBaşka yazı, logo ya da imza olmasın. Belirli bir sanatçının eserini kopyalama, özgün bir düzen kur.`;
   };
-  const sifirla = () => { $("kopya").textContent = "İsteği kopyala"; $("chatgpt").hidden = true; $("kopyaNot").textContent = ""; $("istek").value = simdi ? istekMetni() : ""; };
-  const ac = () => { $("istek").hidden = false; $("istek").value = istekMetni(); $("goster").hidden = true; };
-  $("ek").oninput = sifirla;
-  $("ek").onkeydown = e => { if (e.key === "Enter") e.target.blur(); };
-  $("goster").onclick = ac;
-  $("kopya").onclick = async () => {
-    count("kopya");
-    try { await navigator.clipboard.writeText(istekMetni()); $("kopya").textContent = "Kopyalandı ✓"; $("kopyaNot").textContent = "ChatGPT'de yazı kutusuna basılı tut, Yapıştır'a dokun, gönder."; }
-    catch (_) { ac(); $("istek").focus(); $("istek").select(); $("kopyaNot").textContent = "Otomatik kopyalanamadı. Aşağıdaki metni seçip kopyala."; }
-    $("chatgpt").hidden = false;
+  // ChatGPT ?q= ile gelen yazıyı kendisi gönderir (1 Ocak 2027'de web'de denendi). Resmî belgesi yok; çalışmazsa yazı panoda hazır durur.
+  const yenile = () => { $("istek").value = istekMetni(); $("cizdir").href = "https://chatgpt.com/?q=" + encodeURIComponent(istekMetni()); };
+  const kopyala = () => {
+    const t = document.createElement("textarea");
+    t.value = istekMetni(); t.readOnly = true; t.style.cssText = "position:fixed;top:0;opacity:0"; document.body.append(t); t.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+    t.remove(); if (!ok) navigator.clipboard?.writeText(istekMetni()).catch(() => {});
   };
+  $("ek").oninput = yenile;
+  $("ek").onkeydown = e => { if (e.key === "Enter") e.target.blur(); };
+  $("cizdir").onclick = () => { count("cizdir"); kopyala(); $("sonra").hidden = false; setTimeout(() => $("sonra").scrollIntoView({ block: "nearest" }), 50); };
 
   function goster(tasi = true) {
     const [yi, ai] = decodeURIComponent(location.hash.slice(1)).split("-");
     const y = Object.hasOwn(YER, yi) ? YER[yi] : null, a = y && D.akimlar.find(x => x.id === ai), adim = a ? 3 : y ? 2 : 1, c = y && (y.cizim || "riz");
-    $("giris").hidden = adim > 1; document.querySelector(".top").classList.toggle("kisa", adim > 1);
+    $("giris").hidden = adim > 1;
+    [...$("yol").children].forEach((li, i) => { li.classList.toggle("var", i < adim); if (i === adim - 1) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current"); });
     for (const x of [1, 2, 3]) $("s" + x).hidden = x !== adim;
     $("il").value = y && !y.cizim ? y.id : "";
     if (adim === 2) {
-      $("s2b").textContent = y.ad + " hangi sanat tarzında olsun?";
-      $("s2n").hidden = !!y.cizim; $("s2n").textContent = `Örneklerde Rize var, tarzı görmen için. ${y.ad} posterini ChatGPT'ye sen çizdireceksin.`;
-      $("akimlar").innerHTML = D.akimlar.map(x => `<button type="button" data-h="${y.id}-${x.id}"><img src="${img(c, x.id, "-k")}" width="300" height="420" alt=""><b>${x.ad}</b><small>${x.aciklama}</small></button>`).join("");
+      $("s2n").hidden = !!y.cizim; $("s2n").textContent = `Resimler Rize'den örnek. Seninkinde ${y.ad} olacak.`;
+      $("akimlar").innerHTML = D.akimlar.map(x => `<button type="button" data-h="${y.id}-${x.id}"><img src="${img(c, x.id, "-k")}" width="300" height="420" alt=""><b>${x.ad}</b></button>`).join("");
     }
     if (adim === 3) {
       simdi = { y, a };
-      $("s3b").textContent = `${y.ad} · ${a.ad}`;
-      $("serit").innerHTML = D.akimlar.map(x => `<button type="button" data-h="${y.id}-${x.id}" aria-pressed="${x === a}">${x.ad}</button>`).join("");
-      const b = $("serit").querySelector("[aria-pressed=true]"); $("serit").scrollLeft = b.offsetLeft - $("serit").offsetLeft - 18;
-      const orn = y.cizim ? y.ad : "Rize"; $("poster").src = img(c, a.id); $("poster").alt = `Örnek poster: ${orn}, ${a.ad}`;
-      $("ornekNot").textContent = y.cizim ? "Örnek çizim, bizden. Seninki farklı çıkacak." : `Bu örnek Rize. ${y.ad} posterini ChatGPT çizecek.`;
-      $("nedir").textContent = a.nedir; $("buyukAd").textContent = buyuk(y);
-      sifirla(); count("sonuc");
+      $("geri").href = "#" + y.id; $("s3b").textContent = `${y.ad}, ${a.ad.toLocaleLowerCase("tr").replace("japon", "Japon")}`;
+      $("poster").src = img(c, a.id); $("poster").alt = `Örnek poster: ${y.cizim ? y.ad : "Rize"}, ${a.ad}`;
+      $("ornekNot").textContent = y.cizim ? "Örnek" : "Örnek: Rize"; $("cizdirAd").textContent = y.ad + " posterimi çizdir";
+      $("buyukAd").textContent = buyuk(y); $("sonra").hidden = true;
+      yenile(); count("sonuc");
     }
     if (tasi) { scrollTo(0, 0); (adim === 1 ? document.querySelector("h1") : $("s" + adim + "b")).focus({ preventScroll: true }); }
   }
