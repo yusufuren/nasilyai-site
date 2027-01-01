@@ -132,6 +132,7 @@ li.ad1 p{margin-top:10px}
   <url><loc>${SITE}</loc></url>
 ${R.sayfalar.map(s => `  <url><loc>${SITE}${s.slug}/</loc><lastmod>${R.guncelleme}</lastmod></url>`).join("\n")}
   <url><loc>${SITE}tisort-fikri/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>${SITE}poster-fikri/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>${SITE}vapur/</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>
 `;

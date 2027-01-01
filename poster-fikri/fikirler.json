@@ -1,0 +1,83 @@
+{
+ "guncelleme": "2027-01-01",
+ "sehirler": [
+  {
+   "id": "istanbul",
+   "ad": "İstanbul"
+  },
+  {
+   "id": "ankara",
+   "ad": "Ankara"
+  },
+  {
+   "id": "izmir",
+   "ad": "İzmir"
+  },
+  {
+   "id": "antalya",
+   "ad": "Antalya"
+  },
+  {
+   "id": "bursa",
+   "ad": "Bursa"
+  },
+  {
+   "id": "tekirdag",
+   "ad": "Tekirdağ"
+  },
+  {
+   "id": "trabzon",
+   "ad": "Trabzon"
+  },
+  {
+   "id": "rize",
+   "ad": "Rize"
+  },
+  {
+   "id": "konya",
+   "ad": "Konya"
+  },
+  {
+   "id": "canakkale",
+   "ad": "Çanakkale"
+  },
+  {
+   "id": "mardin",
+   "ad": "Mardin"
+  },
+  {
+   "id": "kapadokya",
+   "ad": "Kapadokya"
+  },
+  {
+   "id": "bodrum",
+   "ad": "Bodrum"
+  }
+ ],
+ "akimlar": [
+  {
+   "id": "kubizm",
+   "ad": "Kübizm"
+  },
+  {
+   "id": "izlenim",
+   "ad": "İzlenimcilik"
+  },
+  {
+   "id": "baski",
+   "ad": "Japon baskısı"
+  },
+  {
+   "id": "pop",
+   "ad": "Pop art"
+  },
+  {
+   "id": "deco",
+   "ad": "Art deco"
+  },
+  {
+   "id": "mozaik",
+   "ad": "Mozaik"
+  }
+ ]
+}
