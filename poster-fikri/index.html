@@ -67,11 +67,18 @@ svg{display:block;width:100%;height:auto}
 #indir{margin-top:14px;min-height:64px;font-size:21px;letter-spacing:-.025em}
 .indi{margin-top:12px;padding:16px 18px;border-radius:18px;background:var(--paper);font-size:16px;line-height:1.45}.indi p+p{margin-top:8px}
 .sat{scroll-margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:14px 18px;border-radius:18px;background:#ffd987;font-weight:700;font-size:18px;line-height:1.25;letter-spacing:-.02em;text-decoration:none}.sat small{display:block;margin-top:4px;font-weight:500;font-size:15px;line-height:1.35;letter-spacing:0}
-.baska{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}
-@media(hover:hover){.grid button:hover{background:#ffe3bd}}
+.olcu{margin-top:8px;font-size:15px;color:var(--mute);text-align:center}
+.yan{display:flex;flex-direction:column}.yan h2{display:none}
+.tarzlar{margin-top:18px}.tarzlar h3{font-size:18px;letter-spacing:-.025em}
+.tarzlar .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.tarzlar a{display:block;padding:5px 5px 0;border-radius:14px;background:var(--paper);text-decoration:none}
+.tarzlar img{aspect-ratio:4/3;object-fit:cover;object-position:50% 34%;border-radius:10px}
+.tarzlar span{min-height:34px;font-size:14px;line-height:1.15;text-align:center}
+.tarzlar [aria-current]{background:var(--ink);color:var(--cream)}
+@media(hover:hover){.grid button:hover,.tarzlar a:not([aria-current]):hover{background:#ffe3bd}}
 @media(min-width:760px){
   .sehir{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.akim{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.yol{max-width:460px}
-  .iki{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}.cerceve{width:min(74%,calc(64svh*5/7))}
+  .iki{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}.yan{padding-top:10px}.yan h2{display:block;font-size:34px;order:-2}.tarzlar{order:-1;margin-top:14px}#indir{margin-top:16px}.tarzlar span{font-size:15px}.olcu{text-align:left}.cerceve{width:min(74%,calc(64svh*5/7))}
 }
 </style>
 </head>
@@ -93,11 +100,14 @@ svg{display:block;width:100%;height:auto}
 
   <section id="s3" hidden><div class="iki">
     <div class="duvar"><div class="cerceve"><img id="poster" width="760" height="1064" alt=""></div></div>
-    <div>
+    <div class="yan">
+      <h2 id="s3b"></h2>
       <a class="btn org" id="indir">Posterimi indir</a>
-      <div class="indi" id="indi" role="status" hidden><p>İndirilenler klasörüne bak. Orada yoksa yukarıdaki postere basılı tut, resmi kaydet.</p><p>Fotoğrafçıda 13 x 18 cm bastırabilirsin, kenarı kesilmez.</p></div>
+      <p class="olcu">13 x 18 cm baskıya uygun, kenarı kesilmez.</p>
+      <div class="indi" id="indi" role="status" hidden><p>İndirilenler klasörüne bak. Orada yoksa posterin üstüne basılı tut, resmi kaydet.</p></div>
       <a class="sat" data-satis href="../#poster" hidden><span>Kendi yaptığın posteri satabilirsin. Nasıl yapılır?<small>Bu indirdiğin kendin için, satılmaz.</small></span><span aria-hidden="true">→</span></a>
-      <div class="baska"><a class="ince" id="geri" href="#">Başka tarz dene</a><a class="ince" href="#">Başka şehir seç</a></div>
+      <div class="tarzlar"><h3>Tarzı değiştir</h3><div class="grid" id="tarzlar"></div></div>
+      <a class="ince" href="#">← Başka şehir seç</a>
     </div>
   </div></section>
 
@@ -151,7 +161,9 @@ svg{display:block;width:100%;height:auto}
     if (adim === 3) {
       const ad = s.id + "-" + t.id;
       $("poster").src = `poster/${ad}.webp`; $("poster").alt = `${s.ad} posteri, ${t.ad}`;
-      $("indir").href = `indir/${ad}.jpg`; $("indir").download = ad + ".jpg"; $("indi").hidden = sat.hidden = true; $("geri").href = "#" + s.id;
+      $("indir").href = `indir/${ad}.jpg`; $("indir").download = ad + ".jpg"; $("indi").hidden = sat.hidden = true;
+      $("s3b").textContent = s.ad + ", " + t.ad;
+      $("tarzlar").innerHTML = D.akimlar.map(x => `<a href="#${s.id}-${x.id}"${x === t ? ' aria-current="true"' : ""}><img src="kucuk/${s.id}-${x.id}.webp" width="240" height="336" alt=""><span>${x.ad}</span></a>`).join("");
       count("sonuc");
     }
     if (tasi) { scrollTo(0, 0); (adim === 1 ? document.querySelector("h1") : adim === 2 ? $("s2b") : $("indir")).focus({ preventScroll: true }); }

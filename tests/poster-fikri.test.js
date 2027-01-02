@@ -7,8 +7,8 @@ test("listedeki her şehrin her tarzda posteri ve indirme dosyası var; fazlası
   assert.ok(D.sehirler.length >= 13 && D.akimlar.length === 6);
   for (const x of [...D.sehirler, ...D.akimlar]) assert.match(x.id, /^[a-z]+$/);
   for (const a of D.akimlar) var_(`tarz/${a.id}.webp`);
-  for (const s of D.sehirler) { var_(`sehir/${s.id}.webp`); for (const a of D.akimlar) { var_(`poster/${s.id}-${a.id}.webp`); var_(`indir/${s.id}-${a.id}.jpg`); } }
-  for (const k of ["poster", "indir"]) assert.equal(fs.readdirSync(path.join(kok, k)).length, D.sehirler.length * 6);
+  for (const s of D.sehirler) { var_(`sehir/${s.id}.webp`); for (const a of D.akimlar) { var_(`poster/${s.id}-${a.id}.webp`); var_(`indir/${s.id}-${a.id}.jpg`); var_(`kucuk/${s.id}-${a.id}.webp`); } }
+  for (const k of ["poster", "indir", "kucuk"]) assert.equal(fs.readdirSync(path.join(kok, k)).length, D.sehirler.length * 6);
 });
 test("sayfa: posterin nasıl yapıldığı ve kullanım sınırı yazar; ana akışta ChatGPT yok", () => {
   for (const w of ["önceden biz hazırladık", "yapay zekâdan yararlandık", "satış için kullanma", 'location.hostname !== "nasilyai.com"']) assert.ok(html.includes(w), w);
