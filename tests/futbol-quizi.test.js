@@ -15,3 +15,9 @@ test("sayfa kaynak ve uydurma notunu yazar, sayaç yalnız sitede çalışır", 
   for (const w of ["Wikipedia'dan kontrol edildi", "Uydurma isimleri biz yazdık", 'location.hostname === "nasilyai.com"']) assert.ok(html.includes(w), w);
   assert.doesNotMatch(html, /<form|localStorage|fonts\.googleapis/);
 });
+test("yalnız linkle açılır: arama motoruna kapalı, ana sayfada ve site haritasında yok; paylaşım görseli var", () => {
+  const ana = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  assert.match(html, /name="robots" content="noindex"/);
+  for (const f of ["index.html", "sitemap.xml"]) assert.ok(!ana(f).includes("futbol-quizi"), f);
+  assert.ok(fs.existsSync(path.join(__dirname, "../content/media/paylasim-futbol.jpg")));
+});
